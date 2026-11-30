@@ -21,6 +21,16 @@
   list-style: none;
 }
 
+/* Dark surfaces: lighter state colours keep the contrast */
+[data-theme='dark'],
+[data-theme='project'] {
+  & .c-kpis,
+  & .c-meters {
+    --_good: var(--color-pastel-green-400);
+    --_alert: var(--color-ferocious-500);
+  }
+}
+
 /* Kennzahlen */
 .c-kpis {
   grid-template-columns: 1fr;
