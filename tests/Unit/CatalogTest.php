@@ -44,7 +44,11 @@ final class CatalogTest extends TestCase
 
             foreach ($entries as $entry) {
                 $this->assertNotSame('', $entry['label'], $type);
-                $this->assertNotEmpty($entry['content'], $type . ': ' . $entry['label']);
+                // searchbar has no fields; entries without real content carry a note
+                $this->assertTrue(
+                    isset($entry['missing']) || isset($entry['content']),
+                    $type . ': ' . $entry['label'],
+                );
             }
         }
     }
@@ -79,6 +83,10 @@ final class CatalogTest extends TestCase
 
         foreach (Catalog::entries($sample) as $type => $entries) {
             foreach ($entries as $entry) {
+                if (isset($entry['missing'])) {
+                    continue;
+                }
+
                 $html = $app->snippet('utilities/blocks', [
                     'blocks' => Catalog::blocks($type, $entry['content'], $sample),
                 ], true);
@@ -87,6 +95,42 @@ final class CatalogTest extends TestCase
                 $this->assertGreaterThan(100, strlen($html), $type . ': ' . $entry['label']);
             }
         }
+    }
+
+    public function testEveryBlockTypeHasAnExample(): void
+    {
+        $this->assertSame([], Catalog::NOT_SHOWN);
+    }
+
+    public function testBlocksWithFilesOrPagesUseRealContentOrSayWhatIsMissing(): void
+    {
+        $without = Catalog::entries();
+
+        foreach (['image', 'hero', 'gallery', 'download', 'card-list'] as $type) {
+            $this->assertArrayHasKey('missing', $without[$type][0], $type);
+        }
+
+        $page = new Page([
+            'slug' => 'beispiel',
+            'content' => ['uuid' => 'seite'],
+            'files' => [
+                ['filename' => 'a.jpg', 'content' => ['uuid' => 'bild-a']],
+                ['filename' => 'b.jpg', 'content' => ['uuid' => 'bild-b']],
+                ['filename' => 'c.pdf', 'content' => ['uuid' => 'dokument']],
+            ],
+        ]);
+        $with = Catalog::entries(null, [
+            'images' => [$page->file('a.jpg'), $page->file('b.jpg')],
+            'document' => $page->file('c.pdf'),
+            'pages' => [$page],
+        ]);
+
+        $this->assertStringContainsString('file://bild-a', $with['image'][0]['content']['image']);
+        $this->assertStringContainsString('file://bild-a', $with['hero'][0]['content']['image']);
+        $this->assertStringContainsString('file://bild-b', $with['gallery'][0]['content']['images']);
+        $this->assertStringContainsString('file://dokument', $with['download'][0]['content']['file']);
+        $this->assertStringContainsString('page://seite', $with['card-list'][0]['content']['pages']);
+        $this->assertStringContainsString('file://bild-b', $with['timeline'][0]['content']['entries'][1]['image']);
     }
 
     public function testTheCatalogPageIsTheDesignSystemAndNotIndexed(): void

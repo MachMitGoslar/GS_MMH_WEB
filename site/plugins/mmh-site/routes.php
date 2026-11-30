@@ -191,7 +191,7 @@ return [
 
             $sample = page('projects')?->children()->listed()->first();
 
-            return Catalog::page()->render(['groups' => Catalog::entries($sample)]);
+            return Catalog::page()->render(['groups' => Catalog::entries($sample, Catalog::samples())]);
         },
     ],
     [

@@ -225,7 +225,7 @@ $sections = [
     <!-- Blöcke -->
     <div class="grid-item ds-section" data-span="1/1" id="bloecke">
       <h2>Blöcke</h2>
-      <p class="ds-note">Jeder Blocktyp in jeder Variante, mit Beispieldaten (<code>Mmh\Site\Catalog</code>). Typen ohne Beispiel: <?= esc(implode(', ', array_keys(Catalog::NOT_SHOWN))) ?>.</p>
+      <p class="ds-note">Jeder Blocktyp in jeder Variante, mit Beispieldaten (<code>Mmh\Site\Catalog</code>). Bilder, Dateien und Seiten stammen aus dem vorhandenen Content.<?= Catalog::NOT_SHOWN !== [] ? ' Ohne Beispiel: ' . esc(implode(', ', array_keys(Catalog::NOT_SHOWN))) . '.' : '' ?></p>
     </div>
     <?php foreach ($groups as $type => $entries) : ?>
       <div class="grid-item" data-span="1/1" id="<?= esc($type, 'attr') ?>">
@@ -234,7 +234,11 @@ $sections = [
       <?php foreach ($entries as $entry) : ?>
         <div class="grid-item" data-span="1/1">
           <p class="ds-note"><?= esc($entry['label']) ?></p>
-          <?php snippet('utilities/blocks', ['blocks' => Catalog::blocks($type, $entry['content'], $page)]) ?>
+          <?php if (isset($entry['missing'])) : ?>
+            <?php snippet('utilities/badge', ['label' => $entry['missing'], 'theme' => 'warning', 'icon' => 'info']) ?>
+          <?php else : ?>
+            <?php snippet('utilities/blocks', ['blocks' => Catalog::blocks($type, $entry['content'], $page)]) ?>
+          <?php endif ?>
         </div>
       <?php endforeach ?>
     <?php endforeach ?>
