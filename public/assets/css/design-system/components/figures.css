@@ -1,0 +1,231 @@
+/* Block "Zahlen" (snippet blocks/figures): KPI cards (c-kpis) or meters
+   (c-meters, bars or gauges). The items arrange themselves by the width the
+   block gets – a layout column decides the placement, not the number of
+   values. Surfaces follow the block's Farbwelt (--surface-bg / --surface-fg
+   from theme.css); tones come from the state colours: good / warn / alert /
+   accent, bad (worse than the comparison). */
+
+.c-kpis,
+.c-meters {
+  --_good: var(--color-state-success-bg);
+  --_warn: var(--color-state-warning-bg);
+  --_alert: var(--color-state-error-bg);
+  --_accent: var(--color-fg-brand-primary);
+  --_panel: var(--surface-bg, var(--color-dead-pixel-100));
+  --_fg: var(--surface-fg, var(--color-fg-default));
+  --_muted: color-mix(in srgb, var(--_fg) 72%, transparent);
+  --_track: color-mix(in srgb, var(--_fg) 14%, transparent);
+
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Dark surfaces: lighter state colours keep the contrast */
+[data-theme='dark'],
+[data-theme='project'] {
+  & .c-kpis,
+  & .c-meters {
+    --_good: var(--color-pastel-green-400);
+    --_alert: var(--color-ferocious-500);
+  }
+}
+
+/* Kennzahlen */
+.c-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.c-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 1.25rem 1.25rem 1.125rem;
+  border-top: 0.25rem solid var(--color-ripe-mango-700);
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--_panel);
+  color: var(--_fg);
+}
+
+.c-kpi__label,
+.c-meter__label {
+  margin: 0;
+  font-size: var(--typo-size-80);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--_muted);
+}
+
+.c-kpi__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.25em;
+  margin: 0;
+  font-size: var(--typo-size-800);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.c-kpi__unit {
+  font-size: var(--typo-size-300);
+  font-weight: 700;
+  color: var(--_muted);
+}
+
+.c-kpi__compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5em;
+  margin: 0;
+  font-size: var(--typo-size-90);
+  font-weight: 600;
+  color: var(--_muted);
+
+  &[data-tone='good'] .c-kpi__delta {
+    color: var(--_good);
+  }
+
+  &[data-tone='bad'] .c-kpi__delta {
+    color: var(--_alert);
+  }
+}
+
+.c-kpi__delta {
+  font-weight: 800;
+}
+
+/* Auslastung */
+.c-meter {
+  --_tone: var(--_accent);
+
+  min-width: 0;
+  color: var(--_fg);
+
+  &[data-tone='good'] {
+    --_tone: var(--_good);
+  }
+
+  &[data-tone='warn'] {
+    --_tone: var(--_warn);
+  }
+
+  &[data-tone='alert'] {
+    --_tone: var(--_alert);
+  }
+}
+
+.c-meters[data-style='bars'] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.c-meter--bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--_panel);
+}
+
+.c-meter__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.c-meter__value {
+  font-size: var(--typo-size-300);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.c-meter__track {
+  position: relative;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--_track);
+}
+
+.c-meter__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--_tone);
+  transform: scaleX(var(--ratio, 0));
+  transform-origin: left center;
+}
+
+.c-meter__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--typo-size-80);
+  font-weight: 600;
+  color: var(--_muted);
+}
+
+.c-meters[data-style='gauges'] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+.c-meter--gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 1.25rem 1rem 1rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  background: var(--_panel);
+}
+
+.c-meter__gauge {
+  width: 100%;
+  max-width: 16rem;
+  overflow: visible;
+}
+
+.c-meter__gauge-track,
+.c-meter__gauge-fill {
+  fill: none;
+  stroke-width: 16;
+  stroke-linecap: round;
+}
+
+.c-meter__gauge-track {
+  stroke: var(--_track);
+}
+
+.c-meter__gauge-fill {
+  stroke: var(--_tone);
+}
+
+.c-meter__gauge-limit {
+  fill: var(--_muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.c-meter__gauge-value {
+  margin: -3.25rem 0 0.75rem;
+  font-size: var(--typo-size-600);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+
+  & small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: var(--typo-size-80);
+    font-weight: 700;
+    color: var(--_muted);
+  }
+}

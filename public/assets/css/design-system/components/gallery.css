@@ -1,3 +1,24 @@
+/* Image and gallery blocks (snippets blocks/image, blocks/gallery). Their
+   "Format" (data-ratio, --ratio) sets the frame; with "Zuschneiden"
+   (data-crop) the image fills it (the server already delivers it cut around
+   the focus point), without it the whole image fits into the frame. */
+.c-blog-image,
+.c-blog-gallery {
+  & figure[data-ratio]:not([data-ratio='auto']) img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+
+    /* no fill: logos and cut-outs stay transparent */
+    object-fit: contain;
+  }
+
+  & figure[data-ratio]:not([data-ratio='auto'])[data-crop] img {
+    object-fit: cover;
+  }
+}
+
 .c-gallery-image {
   border-radius: var(--border-radius-5);
   border: var(--color-dead-pixel-800);

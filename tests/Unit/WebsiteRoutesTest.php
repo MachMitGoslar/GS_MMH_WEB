@@ -28,6 +28,7 @@ final class WebsiteRoutesTest extends TestCase
             '"sitemap.xml"',
             '"robots.txt"',
             '["mediathek","mediathek\/(:all)"]',
+            '"designsystem"',
             '"catalog"',
             '"\/not-allowed"',
         ], $patterns);
