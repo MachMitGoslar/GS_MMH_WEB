@@ -213,10 +213,19 @@ final class Catalog
                 ['label' => 'Standard (16:9)', 'content' => ['image' => Yaml::encode([$ref($images[0])]), 'variant' => 'standard']],
             ],
             'gallery' => $images === [] ? [['label' => 'Galerie', 'missing' => 'Keine Bilder in der Mediathek gefunden – das Beispiel braucht echte Bilder.']] : [
-                // ratio and crop are stored but not styled yet (gallery.css has no rules for them)
-                ['label' => count($images) . ' Bilder aus der Mediathek, mit Bildunterschrift', 'content' => [
+                ['label' => count($images) . ' Bilder, Originalformat, mit Bildunterschrift', 'content' => [
                     'images' => $refs($images),
                     'caption' => 'Bildunterschrift der Galerie',
+                ]],
+                ['label' => count($images) . ' Bilder, 1:1 zugeschnitten', 'content' => [
+                    'images' => $refs($images),
+                    'ratio' => '1/1',
+                    'crop' => 'true',
+                ]],
+                ['label' => count($images) . ' Bilder, 1:1 eingepasst (nicht zugeschnitten)', 'content' => [
+                    'images' => $refs($images),
+                    'ratio' => '1/1',
+                    'crop' => 'false',
                 ]],
             ],
             'download' => $document === null ? [['label' => 'Download', 'missing' => 'Keine PDF-Datei im Content gefunden – das Beispiel braucht eine echte Datei.']] : [

@@ -10,7 +10,9 @@ $alt = $block->alt();
 $caption = $block->caption();
 $crop = $block->crop()->isTrue();
 $link = $block->link();
-$ratio = $block->ratio()->or('auto');
+$ratio = $block->ratio()->or('auto')->value();
+// "16/9" → "16:9" for utilities/image; only a cropped image gets cut on the server
+$cut = $crop && preg_match('!^(\d+)/(\d+)$!', $ratio, $m) ? $m[1] . ':' . $m[2] : null;
 $file = null;
 $src = null;
 
@@ -21,7 +23,11 @@ if ($block->location() == 'web') {
 }
 ?>
 <?php if ($file || $src) : ?>
-<figure<?= Html::attr(['data-ratio' => $ratio, 'data-crop' => $crop], null, ' ') ?>>
+<figure<?= Html::attr([
+    'data-ratio' => $ratio,
+    'data-crop' => $crop,
+    'style' => $ratio !== 'auto' ? '--ratio: ' . $ratio : null,
+], null, ' ') ?>>
     <?php if ($link->isNotEmpty()) : ?>
   <a href="<?= Str::esc($link->toUrl()) ?>">
     <?php endif ?>
@@ -32,6 +38,7 @@ if ($block->location() == 'web') {
           'sizes' => '(min-width: 1200px) 1200px, 100vw',
           'alt' => $alt->value(),
           'focus' => $block->image_focus()->value() ?: null,
+          'ratio' => $cut,
       ]) ?>
     <?php else : ?>
       <img src="<?= $src ?>" alt="<?= $alt->esc() ?>" loading="lazy" decoding="async">
