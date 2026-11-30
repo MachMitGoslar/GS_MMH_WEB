@@ -120,6 +120,43 @@ final class Catalog
                     ],
                 ]],
             ],
+            'kpis' => [
+                ['label' => 'Drei Zahlen mit Vergleich', 'content' => [
+                    'items' => [
+                        ['label' => 'Besucher', 'value' => '1.240', 'unit' => 'Personen', 'compare_value' => '980', 'compare_label' => 'Vorjahr', 'higher_is_better' => 'true'],
+                        ['label' => 'Veranstaltungen', 'value' => '38', 'unit' => '', 'compare_value' => '42', 'compare_label' => 'Oktober', 'higher_is_better' => 'true'],
+                        ['label' => 'Reparierte Geräte', 'value' => '87,5', 'unit' => '%', 'compare_value' => '80', 'compare_label' => 'Ziel', 'higher_is_better' => 'true'],
+                    ],
+                ]],
+                ['label' => 'Eine Zahl, Farbwelt dunkel', 'content' => [
+                    'theme' => 'dark',
+                    'items' => [
+                        ['label' => 'Besucher', 'value' => '1.240', 'unit' => 'Personen', 'compare_value' => '980', 'compare_label' => 'Vorjahr', 'higher_is_better' => 'true'],
+                    ],
+                ]],
+            ],
+            'meters' => [
+                ['label' => 'Balken, Auslastung', 'content' => [
+                    'style' => 'bars',
+                    'scale' => 'load',
+                    'items' => [
+                        ['label' => 'Werkstatt', 'value' => 12, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
+                        ['label' => 'Café', 'value' => 31, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
+                        ['label' => 'Saal', 'value' => 118, 'min' => 0, 'max' => 120, 'unit' => 'Plätze', 'display' => 'absolute'],
+                        ['label' => 'Coworking', 'value' => 6, 'min' => 0, 'max' => 10, 'unit' => '', 'display' => 'percent'],
+                    ],
+                ]],
+                ['label' => 'Tachos, Auslastung, Farbwelt hell', 'content' => [
+                    'style' => 'gauges',
+                    'scale' => 'load',
+                    'theme' => 'soft',
+                    'items' => [
+                        ['label' => 'Werkstatt', 'value' => 12, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
+                        ['label' => 'Café', 'value' => 31, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
+                        ['label' => 'Saal', 'value' => 118, 'min' => 0, 'max' => 120, 'unit' => 'Plätze', 'display' => 'absolute'],
+                    ],
+                ]],
+            ],
         ];
     }
 

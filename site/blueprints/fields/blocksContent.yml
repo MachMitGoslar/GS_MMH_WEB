@@ -111,6 +111,16 @@ fieldsets:
         fields:
           publish_date: fields/blockPublishDate
           end_date: fields/blockEndDate
+      kpis:
+        extends: blocks/kpis
+        fields:
+          publish_date: fields/blockPublishDate
+          end_date: fields/blockEndDate
+      meters:
+        extends: blocks/meters
+        fields:
+          publish_date: fields/blockPublishDate
+          end_date: fields/blockEndDate
       card-list:
         extends: blocks/card-list
         fields:

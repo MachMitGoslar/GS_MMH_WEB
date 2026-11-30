@@ -71,10 +71,10 @@ class BlueprintLayoutTest extends TestCase
     {
         // template, field, label, rows, block types, settings
         return [
-            'default' => ['default', 'layout', 'Inhalt', 6, 20, ['publish_date', 'end_date']],
+            'default' => ['default', 'layout', 'Inhalt', 6, 22, ['publish_date', 'end_date']],
             'about' => ['about', 'layout', 'Inhalt', 3, 2, []],
-            'project' => ['project', 'text', 'Text', 6, 20, ['highlight']],
-            'theme' => ['theme', 'text', 'Einleitung', 6, 20, []],
+            'project' => ['project', 'text', 'Text', 6, 22, ['highlight']],
+            'theme' => ['theme', 'text', 'Einleitung', 6, 22, []],
         ];
     }
 
