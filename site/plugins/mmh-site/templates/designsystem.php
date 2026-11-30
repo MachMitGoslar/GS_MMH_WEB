@@ -1,0 +1,248 @@
+<?php
+
+/**
+ * Design system: tokens, type, spacing, icons, atoms and every block in every
+ * variant on one page (Mmh\Site\DesignSystem, Mmh\Site\Catalog). Only on debug
+ * systems, not linked, not indexed. Tokens and icons come from their sources.
+ *
+ * @var \Kirby\Cms\Site $site
+ * @var \Kirby\Cms\Page $page
+ * @var array $groups Mmh\Site\Catalog::entries()
+ */
+
+use Mmh\Site\Catalog;
+use Mmh\Site\DesignSystem;
+
+$colors = DesignSystem::colors();
+$sections = [
+    'farben' => 'Farben',
+    'farbwelten' => 'Farbwelten',
+    'typografie' => 'Typografie',
+    'abstaende' => 'Abstände & Raster',
+    'icons' => 'Icons',
+    'bausteine' => 'Bausteine',
+    'bloecke' => 'Blöcke',
+];
+?>
+<?php snippet('layout/head'); ?>
+<?php snippet('layout/header'); ?>
+
+<style>
+  /* Only for this page (debug systems), not part of the site's stylesheet */
+  .ds-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .ds-section { scroll-margin-top: 7rem; padding-top: 2rem; border-top: 1px solid var(--color-dead-pixel-200); }
+  .ds-note { color: var(--color-fg-muted); font-size: var(--typo-size-90); }
+  .ds-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
+  .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 0.375rem; }
+  .ds-swatch { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.6875rem; line-height: 1.2; }
+  .ds-swatch__color { height: 2.5rem; border-radius: 0.375rem; border: 1px solid rgb(0 0 0 / 8%); }
+  .ds-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.5rem 1rem; }
+  .ds-token { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; align-items: center; font-size: var(--typo-size-80); }
+  .ds-token code, .ds-swatch code, .ds-label { font-family: ui-monospace, monospace; font-size: 0.6875rem; color: var(--color-fg-muted); word-break: break-all; }
+  .ds-token .ds-swatch__color { height: 2.5rem; }
+  .ds-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+  .ds-theme { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; padding: 1.25rem; border-radius: 0.75rem; border: 1px solid rgb(0 0 0 / 8%); background: var(--surface-bg, var(--color-white)); color: var(--surface-fg, inherit); }
+  .ds-type { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: baseline; padding: 0.5rem 0; border-bottom: 1px dashed var(--color-dead-pixel-200); }
+  .ds-space { display: grid; grid-template-columns: 9rem 6rem 1fr; gap: 1rem; align-items: center; margin-bottom: 0.375rem; }
+  .ds-space__bar { height: 0.75rem; background: var(--color-ripe-mango-700); border-radius: 0.25rem; }
+  .ds-span { padding: 0.75rem; border-radius: 0.5rem; background: var(--color-dead-pixel-100); font-size: var(--typo-size-80); text-align: center; }
+  .ds-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.5rem; }
+  .ds-icon { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding: 0.75rem 0.25rem; border-radius: 0.5rem; background: var(--color-dead-pixel-100); }
+  .ds-atoms { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
+  .ds-avatar { display: inline-flex; width: 4rem; height: 4rem; overflow: hidden; border-radius: 50%; }
+</style>
+
+<main class="main">
+  <section class="grid content mb-7">
+    <div class="grid-item" data-span="1/1">
+      <?php snippet('utilities/page-title', [
+          'eyebrow' => 'Nur auf Entwicklungs- und Testsystemen',
+          'title' => 'Design-System',
+          'subtitle' => 'Farben, Schrift, Abstände, Icons, Bausteine und jeder Block mit Beispieldaten – direkt aus dem Code gelesen.',
+      ]) ?>
+      <nav class="ds-nav" aria-label="Abschnitte">
+        <?php foreach ($sections as $id => $label) : ?>
+          <?php snippet('utilities/chip', ['label' => $label, 'href' => '#' . $id]) ?>
+        <?php endforeach ?>
+      </nav>
+    </div>
+
+    <!-- Farben -->
+    <div class="grid-item ds-section" data-span="1/1" id="farben">
+      <h2>Farben</h2>
+      <p class="ds-note">Palette und semantische Tokens aus <code>tokens/colors.css</code>. Im Code immer die semantischen Tokens verwenden.</p>
+      <h3>Palette</h3>
+      <?php foreach ($colors['palette'] as $family => $steps) : ?>
+        <div class="ds-row">
+          <span class="ds-label"><?= esc($family) ?></span>
+          <div class="ds-swatches">
+            <?php foreach ($steps as $step => $value) : ?>
+              <div class="ds-swatch" title="--color-<?= esc($family, 'attr') ?>-<?= esc($step, 'attr') ?>: <?= esc($value, 'attr') ?>">
+                <span class="ds-swatch__color" style="background: var(--color-<?= esc($family, 'css') ?>-<?= esc($step, 'css') ?>)"></span>
+                <code><?= esc($step) ?></code>
+              </div>
+            <?php endforeach ?>
+          </div>
+        </div>
+      <?php endforeach ?>
+      <h3 class="mt-5">Semantische Tokens</h3>
+      <div class="ds-tokens">
+        <?php foreach ($colors['semantic'] as $token => $value) : ?>
+          <?php $isShadow = str_starts_with($token, '--shadow-'); ?>
+          <div class="ds-token">
+            <span class="ds-swatch__color" style="<?= $isShadow ? 'background: var(--color-white); box-shadow: var(' . esc($token, 'css') . ')' : 'background: var(' . esc($token, 'css') . ')' ?>"></span>
+            <span><code><?= esc($token) ?></code><br><code><?= esc($value) ?></code></span>
+          </div>
+        <?php endforeach ?>
+      </div>
+    </div>
+
+    <!-- Farbwelten -->
+    <div class="grid-item ds-section" data-span="1/1" id="farbwelten">
+      <h2>Farbwelten</h2>
+      <p class="ds-note">Feld „Farbwelt“ der Blöcke (<code>fields/blockTheme.yml</code>): setzt nur Flächen-Tokens, die Bausteine darin übernehmen sie.</p>
+      <div class="ds-themes">
+        <?php foreach (['default' => 'Normal (weiß)', 'soft' => 'Hell (grau)', 'brand' => 'Akzent (gold)', 'dark' => 'Dunkel', 'project' => 'Projektfarbe'] as $theme => $label) : ?>
+          <div class="ds-theme"<?= $theme !== 'default' ? ' data-theme="' . $theme . '"' : '' ?>>
+            <strong><?= esc($label) ?></strong>
+            <span>Text auf der Fläche, <code>data-theme="<?= $theme ?>"</code></span>
+            <?php snippet('utilities/button', ['label' => 'Mitmachen', 'variant' => 'tertiary', 'icon' => 'arrow-right']) ?>
+          </div>
+        <?php endforeach ?>
+      </div>
+    </div>
+
+    <!-- Typografie -->
+    <div class="grid-item ds-section" data-span="1/1" id="typografie">
+      <h2>Typografie</h2>
+      <p class="ds-note">Textstile (<code>.font-*</code>) und Schriftgrößen (<code>--typo-size-*</code>) aus <code>tokens/fonts.css</code>.</p>
+      <?php foreach (DesignSystem::typeStyles() as $style) : ?>
+        <div class="ds-type">
+          <code class="ds-label">.<?= esc($style) ?></code>
+          <span class="<?= esc($style, 'attr') ?>">Gemeinsam Goslar gestalten</span>
+        </div>
+      <?php endforeach ?>
+      <h3 class="mt-5">Schriftgrößen</h3>
+      <?php foreach (DesignSystem::typeSizes() as $token => $value) : ?>
+        <div class="ds-type">
+          <code class="ds-label"><?= esc($token) ?><br><?= esc($value) ?></code>
+          <span style="font-size: var(<?= esc($token, 'css') ?>); line-height: 1.2">MachMit!Haus</span>
+        </div>
+      <?php endforeach ?>
+    </div>
+
+    <!-- Abstände & Raster -->
+    <div class="grid-item ds-section" data-span="1/1" id="abstaende">
+      <h2>Abstände & Raster</h2>
+      <p class="ds-note">Abstandsklassen aus <code>layout/spacing.css</code> (<code>mb-*</code>, ebenso <code>mt-*</code>) und Spaltenbreiten des Rasters (<code>.grid-item[data-span]</code>).</p>
+      <?php foreach (DesignSystem::spacing() as $class => $value) : ?>
+        <div class="ds-space">
+          <code class="ds-label">.<?= esc($class) ?></code>
+          <code class="ds-label"><?= esc($value) ?></code>
+          <?php // drawn 8× larger so small steps stay visible; values are plain lengths from spacing.css?>
+          <span class="ds-space__bar" style="width: <?= preg_match('/^[0-9.]+(rem|px)?$/', $value) && $value !== '0' ? 'calc(' . $value . ' * 8)' : '2px' ?>"></span>
+        </div>
+      <?php endforeach ?>
+    </div>
+    <?php foreach (['1/1', '1/2', '1/2', '1/3', '2/3', '1/4', '3/4', '1/3', '1/3', '1/3'] as $span) : ?>
+      <div class="grid-item" data-span="<?= $span ?>"><div class="ds-span">data-span="<?= $span ?>"</div></div>
+    <?php endforeach ?>
+
+    <!-- Icons -->
+    <div class="grid-item ds-section" data-span="1/1" id="icons">
+      <h2>Icons</h2>
+      <p class="ds-note">Alle Icons aus <code>snippets/utilities/icon.php</code>, Aufruf: <code>snippet('utilities/icon', ['name' => '…'])</code>.</p>
+      <div class="ds-icons">
+        <?php foreach (DesignSystem::icons() as $icon) : ?>
+          <div class="ds-icon">
+            <?php snippet('utilities/icon', ['name' => $icon, 'size' => 24]) ?>
+            <code class="ds-label"><?= esc($icon) ?></code>
+          </div>
+        <?php endforeach ?>
+      </div>
+    </div>
+
+    <!-- Bausteine -->
+    <div class="grid-item ds-section" data-span="1/1" id="bausteine">
+      <h2>Bausteine</h2>
+      <p class="ds-note">Die Atome aus <code>snippets/utilities</code>. Markup nie von Hand schreiben, immer den Baustein verwenden.</p>
+
+      <h3>Buttons <code class="ds-label">utilities/button</code></h3>
+      <?php foreach (['primary', 'secondary', 'tertiary'] as $variant) : ?>
+        <div class="ds-atoms">
+          <?php foreach (['small', 'regular', 'large'] as $size) : ?>
+            <?php snippet('utilities/button', ['label' => ucfirst($variant) . ' ' . $size, 'variant' => $variant, 'size' => $size]) ?>
+          <?php endforeach ?>
+          <?php snippet('utilities/button', ['label' => 'Mit Icon', 'variant' => $variant, 'icon' => 'calendar']) ?>
+        </div>
+      <?php endforeach ?>
+      <div class="ds-atoms">
+        <?php snippet('utilities/button', ['label' => 'Löschen', 'role' => 'destructive', 'icon' => 'x-circle']) ?>
+        <?php snippet('utilities/button', ['label' => 'Gespeichert', 'role' => 'success', 'icon' => 'check']) ?>
+        <?php snippet('utilities/button', ['label' => 'Abgerundet', 'shape' => 'rounded-corners', 'variant' => 'secondary']) ?>
+        <?php snippet('utilities/button', ['label' => 'Eckig', 'shape' => 'square', 'variant' => 'secondary']) ?>
+      </div>
+
+      <h3 class="mt-5">Badges <code class="ds-label">utilities/badge</code></h3>
+      <div class="ds-atoms">
+        <?php snippet('utilities/badge', ['label' => 'default']) ?>
+        <?php foreach (DesignSystem::themes('badge') as $theme) : ?>
+          <?php snippet('utilities/badge', ['label' => $theme, 'theme' => $theme]) ?>
+        <?php endforeach ?>
+        <?php snippet('utilities/badge', ['label' => 'In Planung', 'theme' => 'project-planning', 'to' => 'Aktiv', 'themeTo' => 'project-active']) ?>
+        <?php snippet('utilities/badge', ['label' => 'Mit Icon', 'theme' => 'primary', 'icon' => 'lightbulb', 'size' => 'large']) ?>
+      </div>
+
+      <h3 class="mt-5">Chips <code class="ds-label">utilities/chip</code></h3>
+      <div class="ds-atoms">
+        <?php snippet('utilities/chip', ['label' => 'default']) ?>
+        <?php foreach (DesignSystem::themes('chip') as $theme) : ?>
+          <?php snippet('utilities/chip', ['label' => $theme, 'theme' => $theme]) ?>
+        <?php endforeach ?>
+        <?php snippet('utilities/chip', ['label' => 'klein', 'size' => 'small']) ?>
+        <?php snippet('utilities/chip', ['label' => 'als Link', 'href' => '#bausteine']) ?>
+      </div>
+
+      <h3 class="mt-5">Meta-Zeile <code class="ds-label">utilities/meta-line</code></h3>
+      <?php snippet('utilities/meta-line', slots: true) ?>
+        <?php slot('start') ?><?php snippet('utilities/badge', ['label' => 'Aktiv', 'theme' => 'project-active']) ?><?php endslot() ?>
+        <?php slot('end') ?><span>12. Dezember 2026</span><?php endslot() ?>
+      <?php endsnippet() ?>
+
+      <h3 class="mt-5">Fakten <code class="ds-label">utilities/fact, utilities/facts</code></h3>
+      <?php snippet('utilities/facts', ['columns' => 2, 'surface' => 'card'], slots: true) ?>
+        <?php snippet('utilities/fact', ['icon' => 'calendar', 'label' => 'Wann', 'value' => 'Jeden Donnerstag, 18 Uhr']) ?>
+        <?php snippet('utilities/fact', ['icon' => 'map-pin', 'label' => 'Wo', 'value' => 'MachMit!Haus, Markt 7']) ?>
+      <?php endsnippet() ?>
+
+      <h3 class="mt-5">Avatar und Bild-Platzhalter <code class="ds-label">utilities/avatar, utilities/imagePlaceholder</code></h3>
+      <div class="ds-atoms">
+        <span class="ds-avatar"><?php snippet('utilities/avatar', ['name' => 'Beispiel Person', 'size' => 64]) ?></span>
+        <div style="width: 16rem"><?php snippet('utilities/imagePlaceholder') ?></div>
+      </div>
+    </div>
+
+    <!-- Blöcke -->
+    <div class="grid-item ds-section" data-span="1/1" id="bloecke">
+      <h2>Blöcke</h2>
+      <p class="ds-note">Jeder Blocktyp in jeder Variante, mit Beispieldaten (<code>Mmh\Site\Catalog</code>). Bilder, Dateien und Seiten stammen aus dem vorhandenen Content.<?= Catalog::NOT_SHOWN !== [] ? ' Ohne Beispiel: ' . esc(implode(', ', array_keys(Catalog::NOT_SHOWN))) . '.' : '' ?></p>
+    </div>
+    <?php foreach ($groups as $type => $entries) : ?>
+      <div class="grid-item" data-span="1/1" id="<?= esc($type, 'attr') ?>">
+        <h3><?= esc($type) ?></h3>
+      </div>
+      <?php foreach ($entries as $entry) : ?>
+        <div class="grid-item" data-span="1/1">
+          <p class="ds-note"><?= esc($entry['label']) ?></p>
+          <?php if (isset($entry['missing'])) : ?>
+            <?php snippet('utilities/badge', ['label' => $entry['missing'], 'theme' => 'warning', 'icon' => 'info']) ?>
+          <?php else : ?>
+            <?php snippet('utilities/blocks', ['blocks' => Catalog::blocks($type, $entry['content'], $page)]) ?>
+          <?php endif ?>
+        </div>
+      <?php endforeach ?>
+    <?php endforeach ?>
+  </section>
+</main>
+<?php snippet('layout/footer'); ?>
+<?php snippet('layout/foot'); ?>

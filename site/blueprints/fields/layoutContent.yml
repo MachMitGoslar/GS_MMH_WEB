@@ -48,6 +48,8 @@ fieldsets:
         extends: blocks/table
       facts:
         extends: blocks/facts
+      figures:
+        extends: blocks/figures
       card-list:
         extends: blocks/card-list
       divider:

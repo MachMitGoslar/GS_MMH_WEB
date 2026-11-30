@@ -90,9 +90,9 @@ return [
             ],
         ],
     ],
-    // Template of the block catalog (route in routes.php)
+    // Template of the design system page (route in routes.php)
     'templates' => [
-        'catalog' => __DIR__ . '/templates/catalog.php',
+        'designsystem' => __DIR__ . '/templates/designsystem.php',
     ],
     // Block types with logic of their own (blueprints/blocks/<type>.yml)
     'blockModels' => [

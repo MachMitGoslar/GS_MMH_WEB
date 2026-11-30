@@ -111,6 +111,11 @@ fieldsets:
         fields:
           publish_date: fields/blockPublishDate
           end_date: fields/blockEndDate
+      figures:
+        extends: blocks/figures
+        fields:
+          publish_date: fields/blockPublishDate
+          end_date: fields/blockEndDate
       card-list:
         extends: blocks/card-list
         fields:
