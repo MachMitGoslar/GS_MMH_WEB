@@ -6,11 +6,10 @@ namespace Mmh\Site;
 
 use Kirby\Cms\Blocks;
 use Kirby\Cms\Page;
-use Kirby\Cms\User;
 
 /**
- * Sample content for the block catalog (/catalog, editors only): every block
- * type in every variant, as virtual blocks. The catalog shows how the blocks
+ * Sample content for the block catalog (section "Blöcke" of /designsystem,
+ * debug systems only): every block type in every variant, as virtual blocks. The catalog shows how the blocks
  * look and is the basis for visual tests and the "where does what belong"
  * documentation. Add an entry whenever a block type or variant is added.
  */
@@ -195,22 +194,16 @@ final class Catalog
     }
 
     /**
-     * Only admins and editors see the catalog.
-     */
-    public static function allowedFor(?User $user): bool
-    {
-        return $user !== null && in_array($user->role()->name(), ['admin', 'editor'], true);
-    }
-
-    /**
-     * The virtual page the catalog template renders on: not indexed.
+     * The virtual page of the design system (template designsystem, section
+     * "Blöcke" shows the catalog); also the parent of panel block previews.
+     * Not indexed.
      */
     public static function page(): Page
     {
         return Page::factory([
-            'slug' => 'catalog',
-            'template' => 'catalog',
-            'content' => ['title' => 'Block-Katalog', 'robots' => 'noindex'],
+            'slug' => 'designsystem',
+            'template' => 'designsystem',
+            'content' => ['title' => 'Design-System', 'robots' => 'noindex'],
         ]);
     }
 }

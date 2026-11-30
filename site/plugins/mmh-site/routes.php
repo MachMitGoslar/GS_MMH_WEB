@@ -11,6 +11,7 @@ use Kirby\Cms\Response;
 use Kirby\Http\Exceptions\NextRouteException;
 use Kirby\Toolkit\Escape;
 use Mmh\Site\Catalog;
+use Mmh\Site\DesignSystem;
 use Mmh\Site\MergedProjects;
 use Mmh\Site\Oveda\EventDetail;
 use Mmh\Site\Oveda\Events;
@@ -177,19 +178,31 @@ return [
     ],
 
     /**
-     * Block catalog: every block type in every variant, for editors only
-     * (guests get the normal 404). Not linked anywhere and not indexed.
+     * Design system: tokens, type, icons, atoms and every block in every
+     * variant (Mmh\Site\DesignSystem, Catalog). Only on debug systems,
+     * otherwise the normal 404. Not linked anywhere and not indexed.
      */
     [
-        'pattern' => 'catalog',
+        'pattern' => 'designsystem',
         'action' => function () {
-            if (!Catalog::allowedFor(kirby()->user())) {
+            if (!DesignSystem::isEnabled()) {
                 throw new NextRouteException();
             }
 
             $sample = page('projects')?->children()->listed()->first();
 
             return Catalog::page()->render(['groups' => Catalog::entries($sample)]);
+        },
+    ],
+    [
+        // the block catalog lived here before
+        'pattern' => 'catalog',
+        'action' => function () {
+            if (!DesignSystem::isEnabled()) {
+                throw new NextRouteException();
+            }
+
+            return Response::redirect(url('designsystem') . '#bloecke');
         },
     ],
 

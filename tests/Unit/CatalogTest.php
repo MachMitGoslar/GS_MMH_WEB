@@ -1,7 +1,6 @@
 <?php
 
 use Kirby\Cms\Page;
-use Kirby\Http\Exceptions\NextRouteException;
 use Mmh\Site\Catalog;
 use PHPUnit\Framework\TestCase;
 
@@ -90,40 +89,13 @@ final class CatalogTest extends TestCase
         }
     }
 
-    public function testGuestsDoNotSeeTheCatalog(): void
-    {
-        $routes = require self::root() . '/site/plugins/mmh-site/routes.php';
-        $route = array_values(array_filter($routes, fn (array $r) => $r['pattern'] === 'catalog'))[0];
-
-        kirby()->impersonate(null);
-
-        $this->expectException(NextRouteException::class);
-
-        $route['action']();
-    }
-
-    public function testOnlyAdminsAndEditorsMaySeeTheCatalog(): void
-    {
-        $app = kirby()->clone([
-            'users' => [
-                ['email' => 'a@example.org', 'role' => 'admin'],
-                ['email' => 'e@example.org', 'role' => 'editor'],
-                ['email' => 'k@example.org', 'role' => 'nobody'],
-            ],
-        ]);
-
-        $this->assertFalse(Catalog::allowedFor(null));
-        $this->assertTrue(Catalog::allowedFor($app->user('a@example.org')));
-        $this->assertFalse(Catalog::allowedFor($app->user('k@example.org')));
-    }
-
-    public function testTheCatalogPageIsNotIndexed(): void
+    public function testTheCatalogPageIsTheDesignSystemAndNotIndexed(): void
     {
         $page = Catalog::page();
 
-        $this->assertSame('catalog', $page->intendedTemplate()->name());
+        $this->assertSame('designsystem', $page->intendedTemplate()->name());
         $this->assertSame('noindex', $page->content()->get('robots')->value());
-        $this->assertSame('Block-Katalog', $page->title()->value());
+        $this->assertSame('Design-System', $page->title()->value());
     }
 
     public function testTheTemplateRendersEverySampleInsideTheSiteLayout(): void
@@ -158,7 +130,10 @@ final class CatalogTest extends TestCase
             Kirby\Cms\App::instance($original);
         }
 
-        $this->assertStringContainsString('Block-Katalog', $html);
+        $this->assertStringContainsString('Design-System', $html);
+        foreach (['farben', 'farbwelten', 'typografie', 'abstaende', 'icons', 'bausteine', 'bloecke'] as $section) {
+            $this->assertStringContainsString('id="' . $section . '"', $html, $section);
+        }
         $this->assertSame(3, substr_count($html, 'Beispielkarte'), 'three cards with their own content');
         $this->assertGreaterThanOrEqual(2, substr_count($html, 'Projekt Eins'), 'two cards from the sample page');
         $this->assertStringContainsString('c-blog-divider', $html);
