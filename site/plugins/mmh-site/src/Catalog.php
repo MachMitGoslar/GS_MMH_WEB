@@ -120,37 +120,39 @@ final class Catalog
                     ],
                 ]],
             ],
-            'kpis' => [
-                ['label' => 'Drei Zahlen mit Vergleich', 'content' => [
-                    'items' => [
+            'figures' => [
+                ['label' => 'Kennzahlen: drei Zahlen mit Vergleich', 'content' => [
+                    'kind' => 'kpis',
+                    'kpis' => [
                         ['label' => 'Besucher', 'value' => '1.240', 'unit' => 'Personen', 'compare_value' => '980', 'compare_label' => 'Vorjahr', 'higher_is_better' => 'true'],
                         ['label' => 'Veranstaltungen', 'value' => '38', 'unit' => '', 'compare_value' => '42', 'compare_label' => 'Oktober', 'higher_is_better' => 'true'],
                         ['label' => 'Reparierte Geräte', 'value' => '87,5', 'unit' => '%', 'compare_value' => '80', 'compare_label' => 'Ziel', 'higher_is_better' => 'true'],
                     ],
                 ]],
-                ['label' => 'Eine Zahl, Farbwelt dunkel', 'content' => [
+                ['label' => 'Kennzahlen: eine Zahl, Farbwelt dunkel', 'content' => [
+                    'kind' => 'kpis',
                     'theme' => 'dark',
-                    'items' => [
+                    'kpis' => [
                         ['label' => 'Besucher', 'value' => '1.240', 'unit' => 'Personen', 'compare_value' => '980', 'compare_label' => 'Vorjahr', 'higher_is_better' => 'true'],
                     ],
                 ]],
-            ],
-            'meters' => [
-                ['label' => 'Balken, Auslastung', 'content' => [
+                ['label' => 'Auslastung als Balken', 'content' => [
+                    'kind' => 'meters',
                     'style' => 'bars',
                     'scale' => 'load',
-                    'items' => [
+                    'meters' => [
                         ['label' => 'Werkstatt', 'value' => 12, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
                         ['label' => 'Café', 'value' => 31, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
                         ['label' => 'Saal', 'value' => 118, 'min' => 0, 'max' => 120, 'unit' => 'Plätze', 'display' => 'absolute'],
                         ['label' => 'Coworking', 'value' => 6, 'min' => 0, 'max' => 10, 'unit' => '', 'display' => 'percent'],
                     ],
                 ]],
-                ['label' => 'Tachos, Auslastung, Farbwelt hell', 'content' => [
+                ['label' => 'Auslastung als Tachos, Farbwelt hell', 'content' => [
+                    'kind' => 'meters',
                     'style' => 'gauges',
                     'scale' => 'load',
                     'theme' => 'soft',
-                    'items' => [
+                    'meters' => [
                         ['label' => 'Werkstatt', 'value' => 12, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
                         ['label' => 'Café', 'value' => 31, 'min' => 0, 'max' => 40, 'unit' => 'Plätze', 'display' => 'absolute'],
                         ['label' => 'Saal', 'value' => 118, 'min' => 0, 'max' => 120, 'unit' => 'Plätze', 'display' => 'absolute'],

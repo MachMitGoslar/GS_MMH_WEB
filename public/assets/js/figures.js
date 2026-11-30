@@ -1,5 +1,5 @@
 /**
- * Blocks "Kennzahlen" and "Auslastung" (snippets blocks/kpis, blocks/meters):
+ * Block "Zahlen" (snippet blocks/figures, kinds Kennzahlen and Auslastung):
  * once a block scrolls into view, numbers count up and bars/gauges fill.
  * The markup already shows the final values, so without JavaScript, with
  * reduced motion or in the panel preview nothing is missing.

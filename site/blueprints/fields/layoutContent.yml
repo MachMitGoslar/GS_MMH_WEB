@@ -48,10 +48,8 @@ fieldsets:
         extends: blocks/table
       facts:
         extends: blocks/facts
-      kpis:
-        extends: blocks/kpis
-      meters:
-        extends: blocks/meters
+      figures:
+        extends: blocks/figures
       card-list:
         extends: blocks/card-list
       divider:

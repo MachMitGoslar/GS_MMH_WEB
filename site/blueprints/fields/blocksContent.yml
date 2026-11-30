@@ -111,13 +111,8 @@ fieldsets:
         fields:
           publish_date: fields/blockPublishDate
           end_date: fields/blockEndDate
-      kpis:
-        extends: blocks/kpis
-        fields:
-          publish_date: fields/blockPublishDate
-          end_date: fields/blockEndDate
-      meters:
-        extends: blocks/meters
+      figures:
+        extends: blocks/figures
         fields:
           publish_date: fields/blockPublishDate
           end_date: fields/blockEndDate

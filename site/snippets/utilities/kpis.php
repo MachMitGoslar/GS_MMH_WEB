@@ -1,25 +1,16 @@
 <?php
 
 /**
- * Block "Kennzahlen": big numbers with unit, label and the change against a
- * comparison value (Mmh\Site\Figures). The numbers count up once the block
- * scrolls into view (assets/js/figures.js); without JavaScript they simply
- * stand there.
+ * KPI cards of the block "Zahlen" (blocks/figures): big numbers with unit,
+ * label and the change against a comparison value. The cards fill the width
+ * they get (layout column) and wrap.
  *
- * @var \Kirby\Cms\Block $block
+ * @var array<int, array<string, mixed>> $kpis from Mmh\Site\Figures::kpis()
  */
-
-use Mmh\Site\Figures;
-
-$kpis = Figures::kpis($block->items()->toStructure());
-
-if ($kpis === []) {
-    return;
-}
 
 $arrows = ['up' => '▲', 'down' => '▼', 'flat' => '▶'];
 ?>
-<ul class="c-kpis" data-count="<?= count($kpis) ?>" data-figures>
+<ul class="c-kpis" data-figures>
     <?php foreach ($kpis as $kpi) : ?>
         <?php $compare = trim($kpi['compare_label'] . ' ' . $kpi['compare_value']); ?>
         <li class="c-kpi">
@@ -43,4 +34,3 @@ $arrows = ['up' => '▲', 'down' => '▼', 'flat' => '▶'];
         </li>
     <?php endforeach ?>
 </ul>
-<?php snippet('utilities/figures-script') ?>

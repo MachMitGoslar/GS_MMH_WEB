@@ -1,7 +1,9 @@
-/* Blocks "Kennzahlen" (c-kpis) and "Auslastung" (c-meters), snippets
-   blocks/kpis and blocks/meters. Surfaces follow the block's Farbwelt
-   (--surface-bg / --surface-fg from theme.css); tones come from the state
-   colours: good / warn / alert / accent, bad (worse than the comparison). */
+/* Block "Zahlen" (snippet blocks/figures): KPI cards (c-kpis) or meters
+   (c-meters, bars or gauges). The items arrange themselves by the width the
+   block gets – a layout column decides the placement, not the number of
+   values. Surfaces follow the block's Farbwelt (--surface-bg / --surface-fg
+   from theme.css); tones come from the state colours: good / warn / alert /
+   accent, bad (worse than the comparison). */
 
 .c-kpis,
 .c-meters {
@@ -33,23 +35,7 @@
 
 /* Kennzahlen */
 .c-kpis {
-  grid-template-columns: 1fr;
-
-  @media (width > 489px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    &[data-count='1'] {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (width > 899px) {
-    &[data-count='3'],
-    &[data-count='5'],
-    &[data-count='6'] {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
 
 .c-kpi {
@@ -84,10 +70,6 @@
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-
-  .c-kpis[data-count='1'] & {
-    font-size: var(--typo-size-1000);
-  }
 }
 
 .c-kpi__unit {
@@ -139,15 +121,7 @@
 }
 
 .c-meters[data-style='bars'] {
-  @media (width > 899px) {
-    &[data-count='5'],
-    &[data-count='6'],
-    &[data-count='7'],
-    &[data-count='8'] {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 1.5rem;
-    }
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
 
 .c-meter--bar {
@@ -199,25 +173,7 @@
 }
 
 .c-meters[data-style='gauges'] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-
-  &[data-count='1'] {
-    grid-template-columns: minmax(0, 24rem);
-  }
-
-  @media (width > 899px) {
-    &[data-count='3'],
-    &[data-count='5'],
-    &[data-count='6'] {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    &[data-count='4'],
-    &[data-count='7'],
-    &[data-count='8'] {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
 }
 
 .c-meter--gauge {

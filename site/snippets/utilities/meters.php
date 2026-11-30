@@ -1,25 +1,15 @@
 <?php
 
 /**
- * Block "Auslastung": values between min and max as bars or half-circle
- * gauges, coloured by load (green, from 70 % amber, from 90 % red), progress
- * or neutral (Mmh\Site\Figures). Bars and gauges fill once the block scrolls
- * into view (assets/js/figures.js); without JavaScript they show their value.
+ * Bars or half-circle gauges of the block "Zahlen" (blocks/figures): values
+ * between min and max, coloured by load (green, from 70 % amber, from 90 %
+ * red), progress or neutral. They fill the width they get and wrap.
  *
- * @var \Kirby\Cms\Block $block
+ * @var array<int, array<string, mixed>> $meters from Mmh\Site\Figures::meters()
+ * @var string $style bars|gauges
  */
-
-use Mmh\Site\Figures;
-
-$meters = Figures::meters($block->items()->toStructure(), $block->scale()->or('load')->value());
-
-if ($meters === []) {
-    return;
-}
-
-$style = $block->style()->value() === 'gauges' ? 'gauges' : 'bars';
 ?>
-<ul class="c-meters" data-style="<?= $style ?>" data-count="<?= count($meters) ?>" data-figures>
+<ul class="c-meters" data-style="<?= $style ?>" data-figures>
     <?php foreach ($meters as $meter) : ?>
         <?php $summary = $meter['label'] . ': ' . $meter['text'] . ' (' . $meter['percent'] . ' %)'; ?>
         <?php if ($style === 'gauges') : ?>
@@ -59,4 +49,3 @@ $style = $block->style()->value() === 'gauges' ? 'gauges' : 'bars';
         <?php endif ?>
     <?php endforeach ?>
 </ul>
-<?php snippet('utilities/figures-script') ?>
