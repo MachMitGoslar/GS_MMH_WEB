@@ -139,7 +139,8 @@ $sections = [
         <div class="ds-space">
           <code class="ds-label">.<?= esc($class) ?></code>
           <code class="ds-label"><?= esc($value) ?></code>
-          <span class="ds-space__bar" style="width: <?= esc($value, 'css') === '0' ? '2px' : esc($value, 'css') ?>"></span>
+          <?php // drawn 8× larger so small steps stay visible; values are plain lengths from spacing.css?>
+          <span class="ds-space__bar" style="width: <?= preg_match('/^[0-9.]+(rem|px)?$/', $value) && $value !== '0' ? 'calc(' . $value . ' * 8)' : '2px' ?>"></span>
         </div>
       <?php endforeach ?>
     </div>

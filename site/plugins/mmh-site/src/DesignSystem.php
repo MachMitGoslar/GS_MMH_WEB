@@ -40,6 +40,10 @@ final class DesignSystem
             }
         }
 
+        foreach ($palette as &$steps) {
+            ksort($steps, SORT_NUMERIC);
+        }
+
         return ['palette' => $palette, 'semantic' => $semantic];
     }
 
