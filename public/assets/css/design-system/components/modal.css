@@ -1,12 +1,11 @@
-/* Base modal component — works on native <dialog> elements.
-   Customize per-variant via CSS custom properties on the modifier class. */
+/* Dialog (Design System „Dialog“) auf <dialog>: weiße Karte mit radius-24,
+   „Schließen“ als Textaktion, Abdunklung overlayRgba ohne Weichzeichner.
+   Unter 768px öffnet er von unten als Blatt (App: Screens als Karte von unten).
+   Breite pro Variante über --modal-width. */
 
 .gs-c-modal {
   --modal-width: min(90vw, 40rem);
-  --modal-border-radius: 1rem;
-  --modal-close-bg: rgb(200 200 200 / 90%);
-  --modal-close-bg-hover: rgb(0 0 0 / 35%);
-  --modal-close-color: var(--color-dead-pixel-1300);
+  --modal-border-radius: var(--radius-24);
 
   inset: 0;
   margin: auto;
@@ -15,13 +14,23 @@
   padding: 0;
   border: none;
   border-radius: var(--modal-border-radius);
-  box-shadow: 0 25px 50px rgb(0 0 0 / 40%);
+  background: var(--surface);
+  color: var(--darkText);
+  box-shadow: var(--web-shadow-dialog);
   overflow-y: auto;
+
+  @media (width < 768px) {
+    & {
+      width: 100%;
+      max-width: 100%;
+      margin: auto 0 0;
+      border-radius: var(--modal-border-radius) var(--modal-border-radius) 0 0;
+    }
+  }
 }
 
 .gs-c-modal::backdrop {
-  background: rgb(0 0 0 / 55%);
-  backdrop-filter: blur(4px);
+  background: var(--overlayRgba);
 }
 
 /* Sticky zero-height bar — keeps close button visible during scroll
@@ -36,33 +45,30 @@
   justify-content: flex-end;
 }
 
+/* „Schließen“ als Textaktion wie im App-Header (header-action, 17px);
+   auf einer weißen Pille, damit sie auch über dem Titelbild lesbar bleibt. */
 .gs-c-modal__close {
   position: relative;
-  top: 0.75rem;
-  margin-inline-end: 0.75rem;
-  width: 2rem;
-  height: 2rem;
+  top: var(--space-12);
+  margin-inline-end: var(--space-12);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-16);
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: var(--modal-close-bg);
-  color: var(--modal-close-color);
+  background: var(--surface);
+  color: var(--web-primaryText);
   border: none;
-  border-radius: 50%;
-  font-size: 0.875rem;
+  border-radius: var(--radius-100);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
   line-height: 1;
-  transition: background 0.2s ease;
 }
 
 .gs-c-modal__close:hover {
-  background: var(--modal-close-bg-hover);
-}
-
-.gs-c-modal__close:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Hero: full-bleed at top, rounded upper corners matching the dialog */
@@ -82,7 +88,7 @@
 /* No hero: push content below the close button area
    (close-bar is height:0, so without a hero the button overlaps body content) */
 .gs-c-modal:not(.gs-c-modal--has-hero) .gs-c-modal__body {
-  padding-top: 3.5rem;
+  padding-top: 4.5rem;
 }
 
 /* Footer: standardized action row with separator */
@@ -93,5 +99,5 @@
   gap: 1rem;
   padding-top: 1rem;
   margin-top: 1.5rem;
-  border-top: 1px solid rgb(0 0 0 / 10%);
+  border-top: 1px solid var(--borderRgba);
 }

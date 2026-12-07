@@ -2,14 +2,12 @@
 
 /* Featured newsletter item */
 .c-newsletterTeaserCard.newsletter-item--featured {
-  border-color: var(--color-cornflower-300);
-  background: linear-gradient(135deg, #fef7ff 0%, #f0f9ff 100%);
+  background: var(--color-ripe-mango-100);
 }
 
 /* Subscription modal */
 .newsletter-subscribe-modal {
   --modal-width: min(90vw, 36rem);
-  --modal-border-radius: 1rem;
 }
 
 .newsletter-subscribe-form__fields {
@@ -91,7 +89,6 @@
 /* Entry modal — base styles via gs-c-modal, only overrides here */
 .newsletter-entry-modal {
   --modal-width: min(90vw, 680px);
-  --modal-border-radius: 0.75rem;
 }
 
 .newsletter-entry-modal__text {
@@ -131,19 +128,18 @@
 .newsletter-empty,
 .newsletter-cta {
   padding: var(--size-6);
-  border-radius: var(--border-radius-5);
+  border-radius: var(--radius-24);
   text-align: center;
 }
 
 .newsletter-empty {
-  background: var(--color-dead-pixel-25);
-  border: 1px solid var(--color-dead-pixel-300);
-  color: var(--color-fg-muted);
+  background: var(--gray20);
+  color: var(--placeholder);
 }
 
 .newsletter-cta {
-  background: var(--color-ripe-mango-200);
-  border: 1px solid var(--color-ripe-mango-300);
+  background: var(--yellow);
+  color: var(--darkText);
 }
 
 .newsletter-cta__text {

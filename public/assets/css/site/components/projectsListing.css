@@ -1,16 +1,18 @@
 /* Themenfeld-Gruppierung und Filter auf der Projektübersicht */
 
-.projects-listing .section-title,
-.project-archive .section-title {
-  margin-bottom: var(--spacing-4, 1.5rem);
-  padding-bottom: var(--spacing-2, 0.5rem);
-  border-bottom: 2px solid var(--color-primary, #000);
+.projects-listing .c-section-header,
+.project-archive .c-section-header {
+  margin-bottom: var(--space-16);
+}
+
+.projects-listing .c-section-header__title,
+.project-archive .c-section-header__title {
   scroll-margin-top: 6rem;
 }
 
 /* Abstand zwischen zwei Themenblöcken, aber nicht über dem ersten */
-.projects-listing .section-title:not(:first-child) {
-  margin-top: var(--spacing-6, 3rem);
+.projects-listing .c-section-header:not(:first-child) {
+  margin-top: var(--web-space-48);
 }
 
 .projects-filter-row {
@@ -45,11 +47,6 @@
   .projects-filter-row::-webkit-scrollbar {
     display: none;
   }
-}
-
-/* Themenfeld-Buttons auf der Projektdetailseite */
-.project-topic-chip:hover {
-  transform: translateY(-2px);
 }
 
 /* Tag-Pills auf der Projektübersicht: gleiche Filter-Mechanik wie die

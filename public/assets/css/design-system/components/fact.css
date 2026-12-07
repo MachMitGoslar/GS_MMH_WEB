@@ -15,11 +15,12 @@
   }
 
   &[data-surface='card'] {
-    padding: 1.25rem;
-    border: 1px solid rgb(0 0 0 / 10%);
-    border-radius: 0.75rem;
-    background: var(--surface-bg, var(--color-white));
+    padding: var(--space-20);
+    border: 1px solid var(--shadowRgba);
+    border-radius: var(--radius-24);
+    background: var(--surface-bg, var(--surface));
     color: var(--surface-fg, inherit);
+    box-shadow: var(--shadow-card);
   }
 }
 
@@ -35,11 +36,11 @@
   align-self: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: 50%;
-  background: var(--color-fg-brand-primary);
-  color: var(--color-white);
+  background: var(--primary);
+  color: var(--lightestText);
 }
 
 .c-fact__body {
@@ -52,14 +53,14 @@
 
 .c-fact__label {
   font-size: var(--typo-size-80);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-dead-pixel-1100);
+  line-height: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--placeholder);
 }
 
 .c-fact__value {
-  font-size: var(--typo-size-90);
-  line-height: var(--typo-line-height-regular);
+  font-size: var(--typo-size-100);
+  line-height: 1.375rem;
   overflow-wrap: anywhere;
   color: inherit;
   text-decoration: none;
@@ -75,7 +76,8 @@
   gap: 0.25rem;
   margin-top: 0.25rem;
   font-size: var(--typo-size-80);
-  color: var(--color-fg-brand-primary);
+  font-weight: var(--font-weight-bold);
+  color: var(--web-primaryText);
 
   &:hover {
     text-decoration: underline;

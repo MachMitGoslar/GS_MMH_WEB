@@ -1,6 +1,6 @@
 .c-hero {
-  background: var(--color-bg-brand-primary);
-  border-bottom: 1px solid var(--color-bg-brand-primary);
+  background: var(--secondary);
+  border-bottom: 1px solid var(--secondary);
 }
 
 .has-project-accent .c-hero {

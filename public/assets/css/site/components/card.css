@@ -19,24 +19,30 @@
   height: 100%;
   flex-direction: column;
   flex-shrink: 0;
-  border-radius: 0.5rem;
-  border: 1px solid rgb(0 0 0 / 10%);
-  background: var(--surface-bg, #fff);
-  color: var(--surface-fg, inherit);
+  border-radius: var(--radius-24);
+  border: 1px solid var(--shadowRgba);
+  background: var(--surface-bg, var(--surface));
+  color: var(--surface-fg, var(--darkText));
+  box-shadow: var(--shadow-card);
   overflow: hidden;
   contain: content;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: box-shadow 200ms ease-in-out;
 
+  /* Hover: stärkerer Schatten und goldene Unterstreichung, kein Anheben */
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgb(0 0 0 / 15%);
+    box-shadow: var(--web-shadow-card-hover);
   }
 
   & .c-card__title {
     overflow-wrap: anywhere;
     hyphens: auto;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 200ms ease-in-out;
+  }
+
+  &:hover .c-card__title {
+    text-decoration-color: var(--primary);
   }
 
   & a:not(.gs-c-btn) {
@@ -81,18 +87,12 @@
 }
 
 .c-card__image {
-  --aspected-ration: 24/9;
+  --aspected-ration: 2/1;
 
   display: block;
   width: 100%;
   aspect-ratio: var(--aspected-ration);
   overflow: hidden;
-
-  @media (width > 489px) {
-    & {
-      --aspected-ration: 21/9;
-    }
-  }
 
   /* the brand logo of the placeholder keeps its own size */
   & img:not(.c-image-placeholder img) {
@@ -109,15 +109,6 @@
 
 .c-card[data-size='featured'] .c-card__image {
   --aspected-ration: 21/9;
-
-  /* darken the lower edge of a large image */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(0 0 0 / 40%) 0%, transparent 50%);
-    pointer-events: none;
-  }
 }
 
 /* Overlay sits on the lower edge of the image, half outside (avatars) */
@@ -129,11 +120,9 @@
   transform: translateY(50%);
 }
 
-/* Badge laid on the image, top right */
+/* Status-Pille auf dem Bild, oben links */
 .c-card__overlay:has(.c-badge) {
-  top: 0.75rem;
-  right: 0.75rem;
-  bottom: auto;
+  inset: var(--space-12) auto auto var(--space-12);
   transform: none;
 }
 
@@ -143,23 +132,18 @@
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  padding: 0 1rem 1.25rem;
+  padding: 0 var(--space-16) var(--space-20);
 
   & > * + * {
     margin-top: 0.5rem;
   }
 
-  /* Title and text */
-  & .c-card__title a:hover {
-    color: var(--color-fg-brand-primary);
-  }
-
   & .c-card__subtitle {
-    color: var(--color-fg-muted);
+    color: var(--placeholder);
   }
 
   & .c-card__text {
-    color: var(--color-gray-700);
+    color: var(--gray90);
   }
 
   /* Call to action stays on the bottom edge so buttons line up across a row */
@@ -234,7 +218,7 @@
     height: 5rem;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #fff;
+    background: var(--surface);
   }
 
   & .c-card__body {
@@ -247,12 +231,12 @@
   & .c-card__title {
     font-size: var(--typo-size-200);
     font-weight: var(--font-weight-bold);
-    color: var(--color-black);
+    color: var(--darkText);
   }
 
   & .c-card__subtitle {
     font-size: var(--typo-size-90);
-    color: var(--color-cornflower-1000);
+    color: var(--placeholder);
   }
 
   & .c-card__text {

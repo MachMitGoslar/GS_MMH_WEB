@@ -1,9 +1,10 @@
 <?php
 
 /**
- * Page title: the one heading block of a page. Built from the type system
- * (fonts.css): title font-titleXXL, subtitle font-subheadline, eyebrow
- * font-subheadline. Spacing and tone live in page-title.css; callers only fill text.
+ * Page title: the one heading block of a page (Design System, PageTitle).
+ * Overtitel headline-smallest in Versalien, Titel web-display-48 ab 768px
+ * (darunter headline-biggest), Lead text-big. Größen, Abstände und Ton stehen
+ * in page-title.css; Aufrufer füllen nur Text.
  * The block carries no grid or margin classes: the surrounding layout places it
  * (e.g. <div class="grid-item" data-span="1/1">), the same way on every page.
  *
@@ -32,11 +33,11 @@ $after ??= null;
     <div class="c-page-title__meta c-page-title__meta--before"><?php $before() ?></div>
   <?php endif ?>
   <?php if ($eyebrow) : ?>
-    <p class="c-page-title__eyebrow font-subheadline"><?= $eyebrow ?></p>
+    <p class="c-page-title__eyebrow"><?= $eyebrow ?></p>
   <?php endif ?>
-  <h1 class="c-page-title__title font-titleXXL"><?= $title ?></h1>
+  <h1 class="c-page-title__title"><?= $title ?></h1>
   <?php if ($subtitle) : ?>
-    <<?= $subtitleTag ?> class="c-page-title__subtitle font-subheadline"><?= $subtitle ?></<?= $subtitleTag ?>>
+    <<?= $subtitleTag ?> class="c-page-title__subtitle"><?= $subtitle ?></<?= $subtitleTag ?>>
   <?php endif ?>
   <?php if ($after) : ?>
     <div class="c-page-title__meta c-page-title__meta--after"><?php $after() ?></div>

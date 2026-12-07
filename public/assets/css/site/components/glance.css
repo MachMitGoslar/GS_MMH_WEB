@@ -3,8 +3,8 @@
 
 .c-glance {
   --glance-gap: 1.5rem;
-  --glance-radius: 0.75rem;
-  --glance-border: 1px solid rgb(0 0 0 / 10%);
+  --glance-radius: var(--radius-24);
+  --glance-border: 1px solid var(--shadowRgba);
 
   display: grid;
   gap: var(--glance-gap);

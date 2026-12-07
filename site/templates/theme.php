@@ -41,14 +41,14 @@ $archivedProjects = $page->archivedProjects();
         <section class="grid-item projects-listing" data-span="1/1">
 
             <?php if ($activeProjects->count()) : ?>
-                <h2 class="font-title2 section-title">Laufende Projekte</h2>
+                <?php snippet('utilities/section-header', ['title' => 'Laufende Projekte', 'size' => 'big']) ?>
                 <div class="mb-6">
                     <?php snippet('utilities/card-list', ['pages' => $activeProjects]) ?>
                 </div>
             <?php endif ?>
 
             <?php if ($archivedProjects->count()) : ?>
-                <h2 class="font-title2 section-title">Abgeschlossene Projekte</h2>
+                <?php snippet('utilities/section-header', ['title' => 'Abgeschlossene Projekte', 'size' => 'big']) ?>
                 <div class="mb-4">
                     <?php snippet('utilities/card-list', ['pages' => $archivedProjects]) ?>
                 </div>

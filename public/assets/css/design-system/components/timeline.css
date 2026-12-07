@@ -616,9 +616,9 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  background: var(--color-dead-pixel-1300);
-  color: var(--color-dead-pixel-10);
-  border-radius: 10px;
+  background: var(--secondary);
+  color: var(--lightestText);
+  border-radius: var(--radius-16);
   padding: 16px;
 }
 
@@ -785,11 +785,7 @@
   bottom: 0;
   width: 2px;
   transform: translateX(-50%);
-  background: linear-gradient(
-    180deg,
-    var(--color-ripe-mango-800) 0%,
-    var(--color-ripe-mango-600) 100%
-  );
+  background: var(--primary);
   z-index: 0;
 }
 
@@ -853,11 +849,7 @@
 }
 
 .has-project-accent .project-step-timeline-container::before {
-  background: linear-gradient(
-    180deg,
-    var(--color-project) 0%,
-    color-mix(in srgb, var(--color-project) 55%, white) 100%
-  );
+  background: var(--color-project);
 }
 
 .has-project-accent .project-step-timeline-connector {

@@ -41,7 +41,7 @@ $classes = trim('gs-c-modal ' . $modifier . ($heroUrl ? ' gs-c-modal--has-hero' 
   <?= $autoOpen !== null ? 'data-modal-auto-open="' . (int) $autoOpen . '"' : '' ?>
 >
   <div class="gs-c-modal__close-bar">
-    <button class="gs-c-modal__close" type="button" data-modal-close aria-label="Schließen"><?php snippet('utilities/icon', ['name' => 'x']) ?></button>
+    <button class="gs-c-modal__close" type="button" data-modal-close>Schließen</button>
   </div>
 
   <?php if ($heroUrl) : ?>

@@ -10,21 +10,18 @@ header,
   align-items: center;
   flex-direction: row;
   padding: 0 2rem;
-  height: 3rem;
+  height: var(--web-header-height);
   overflow: hidden;
-  background-color: var(--color-dead-pixel-10);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--shadowRgba);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow:
-    0 8px 32px 0 rgb(0 0 0 / 8%),
-    0 4px 8px 0 rgb(0 0 0 / 4%),
-    0 2px 4px 0 rgb(0 0 0 / 2%);
-  transition: all 0.25s ease;
+  box-shadow: var(--shadow-card);
 
   @media (width < 960px) {
     & {
-      padding: 0.5rem 1rem 0;
+      padding: 1rem 1rem 0;
       flex-direction: column;
       justify-content: flex-start;
     }
@@ -62,26 +59,48 @@ header,
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
+    gap: var(--space-4);
     flex-wrap: nowrap;
 
     & .mainNav-list-item {
       flex-grow: 0;
+      font-weight: var(--font-weight-bold);
 
-      &:hover {
-        text-decoration: underline var(--color-fg-brand-primary) 2px;
+      & a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--touch-target);
+        padding: 0 var(--space-12);
+        border-radius: var(--radius-100);
+        color: var(--darkText);
+        transition: background-color 200ms ease-in-out;
+
+        &:hover {
+          background: var(--gray20);
+        }
+      }
+
+      /* aktiv: Gold als Text, darunter ein 3px-Balken wie der aktive Tab der App */
+      & a.active {
+        color: var(--web-primaryText);
+
+        &::after {
+          content: '';
+          position: absolute;
+          left: var(--space-12);
+          right: var(--space-12);
+          bottom: 2px;
+          height: 3px;
+          border-radius: var(--radius-100);
+          background: var(--primary);
+        }
       }
 
       @media (width < 960px) {
         & {
           font-size: var(--typo-size-500);
-          font-weight: var(--font-weight-bold);
         }
-      }
-
-      & a.active {
-        color: var(--color-fg-brand-primary);
-        font-weight: var(--font-weight-medium);
       }
     }
 
@@ -119,7 +138,7 @@ header,
   /* Einheitliche Zurück-Navigation, nur in der mobilen Ansicht */
   & .header-back {
     display: none;
-    color: var(--color-dead-pixel-1200);
+    color: var(--darkText);
 
     @media (width < 960px) {
       & {
@@ -133,7 +152,7 @@ header,
 
     &:hover,
     &:focus-visible {
-      color: var(--color-fg-brand-primary);
+      color: var(--web-primaryText);
     }
   }
 
@@ -163,5 +182,5 @@ header,
   height: 100vh;
   width: 100%;
   position: absolute;
-  padding: 0.5rem 1rem 0;
+  padding: 1rem 1rem 0;
 }

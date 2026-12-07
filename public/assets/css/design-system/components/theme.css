@@ -4,18 +4,19 @@
    own dark or gold variant. "default" sets nothing. */
 
 [data-theme='soft'] {
-  --surface-bg: var(--color-dead-pixel-100);
-  --surface-fg: var(--color-fg-default);
+  --surface-bg: var(--gray20);
+  --surface-fg: var(--darkText);
 }
 
 [data-theme='brand'] {
-  --surface-bg: var(--color-ripe-mango-700);
-  --surface-fg: var(--color-ripe-mango-1400);
+  --surface-bg: var(--yellow);
+  --surface-fg: var(--darkText);
 }
 
+/* dunkel = secondary (Goldbraun), Entscheidung 07.12.2026 */
 [data-theme='dark'] {
-  --surface-bg: var(--color-dead-pixel-1200);
-  --surface-fg: var(--color-dead-pixel-10);
+  --surface-bg: var(--secondary);
+  --surface-fg: var(--lightestText);
 }
 
 [data-theme='project'] {

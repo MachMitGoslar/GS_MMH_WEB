@@ -2,7 +2,7 @@
 /**
  * @var \Kirby\Cms\Site $site
  * @var \Kirby\Cms\Page $page
- * @var bool $placeholder Show the brand placeholder when there is no image (default: random photo)
+ * @var bool $placeholder Heller Marken-Platzhalter statt des dunklen Bands, wenn es kein Bild gibt
  * @var \Kirby\Cms\File|null $image Image to show instead of the page's cover (hero block)
  * @var string|null $variant wide (default) or standard (16:9)
  * @var string|null $focus Focus point of the image for this usage ("x% y%")
@@ -34,6 +34,7 @@ $heroImages = $image ?? $page->cover(); // check if cover() exists and then run 
         <?php snippet('utilities/imagePlaceholder') ?>
 
     <?php else : ?>
-        <img src="<?= $url ?? 'https://picsum.photos/1600/800?' ?>" alt="Ein zufällig ausgewähltes Bild" width="1600" height="800">
+        <?php // Ohne Bild: secondary mit dem inversen Zeichen (kein Zufallsfoto von außen) ?>
+        <?php snippet('utilities/imagePlaceholder', ['class' => 'c-image-placeholder--inverse', 'logo' => 'assets/svg/RZ-RGB_MM!2_iv.svg']) ?>
     <?php endif; ?>
 </div>

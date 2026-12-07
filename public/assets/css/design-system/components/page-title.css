@@ -1,12 +1,11 @@
-/* Page title (snippet utilities/page-title): the same heading block on every
-   page. Type comes from the type system (fonts.css: font-titleXXL for the
-   title, font-subheadline for subtitle and eyebrow); this file only sets the
-   tight spacing between the lines, alignment and the tone on hero images. */
+/* Page title (snippet utilities/page-title), Design System „PageTitle“:
+   Overtitel headline-smallest in Versalien (die einzige Stelle mit Versalien),
+   Titel headline-biggest, ab 768px web-display-48, Lead text-big in placeholder. */
 
 .c-page-title {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--space-8);
 
   &[data-align='center'] {
     align-items: center;
@@ -14,7 +13,7 @@
   }
 
   &[data-tone='inverse'] {
-    color: var(--color-fg-light, #fff);
+    color: var(--lightestText);
   }
 }
 
@@ -26,7 +25,35 @@
 }
 
 .c-page-title__eyebrow {
-  color: var(--color-fg-muted);
+  color: var(--placeholder);
+  font-size: 0.8125rem;
+  line-height: 0.9375rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.c-page-title__title {
+  font-size: 2.0625rem;
+  line-height: 2.5625rem;
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+
+  @media (width >= 768px) {
+    & {
+      font-size: 3rem;
+      line-height: 3.375rem;
+      letter-spacing: -0.022em;
+    }
+  }
+}
+
+.c-page-title__subtitle {
+  color: var(--placeholder);
+  font-size: 1.25rem;
+  line-height: 1.625rem;
+  font-weight: var(--font-weight-regular);
 }
 
 .c-page-title[data-tone='inverse'] .c-page-title__eyebrow,
@@ -44,8 +71,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--color-fg-muted);
+  gap: var(--space-8);
+  color: var(--placeholder);
 }
 
 .c-page-title__meta--before {

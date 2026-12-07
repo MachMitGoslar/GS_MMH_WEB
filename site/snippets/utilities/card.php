@@ -111,7 +111,7 @@ $titleClass = $size === 'featured' ? 'font-titleXL' : 'font-headline';
         <div class="c-card__actions"><?php $actions() ?></div>
       <?php elseif ($action) : ?>
         <div class="c-card__actions">
-          <?php snippet('utilities/button', ['label' => $action['label'], 'href' => $action['href'], 'variant' => 'secondary']) ?>
+          <?php snippet('utilities/button', ['label' => $action['label'], 'href' => $action['href'], 'variant' => 'tertiary', 'iconEnd' => 'arrow-right']) ?>
         </div>
       <?php endif ?>
     </div>

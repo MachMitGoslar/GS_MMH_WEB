@@ -54,12 +54,12 @@
 /* Opt-in row highlight ("Hervorhebung" row setting in the Panel). */
 .project-layout-grid[data-highlight]:not([data-highlight='none']) {
   padding: var(--size-5) var(--size-6);
-  border-radius: var(--border-radius-4);
+  border-radius: var(--radius-24);
 }
 
 .project-layout-grid[data-highlight='dark'] {
-  background: var(--color-dead-pixel-1300);
-  color: var(--color-dead-pixel-10);
+  background: var(--secondary);
+  color: var(--lightestText);
 }
 
 .project-layout-grid[data-highlight='primary'] {

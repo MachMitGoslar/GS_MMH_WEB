@@ -1,0 +1,24 @@
+/* Abschnittskopf (snippet utilities/section-header), App-Vorbild SectionHeader:
+   Titel links, Textaktion rechts, 8px vertikal, ohne eigenen Hintergrund. */
+.c-section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-8);
+}
+
+.c-section-header__title {
+  margin: 0;
+  color: var(--darkText);
+}
+
+.c-section-header[data-size='display'] .c-section-header__title {
+  @media (width < 768px) {
+    & {
+      font-size: 1.6875rem;
+      line-height: 2.125rem;
+      letter-spacing: normal;
+    }
+  }
+}

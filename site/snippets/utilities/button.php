@@ -13,6 +13,7 @@
  * @var string|null $shape veraltet: es gibt nur noch die Pille, der Wert wird ignoriert
  * @var string|null $role destructive (error); success wird ignoriert, Erfolg zeigt die Status-Pille
  * @var string|null $icon Icon key placed before the label, see utilities/icon.php
+ * @var string|null $iconEnd Icon key placed after the label (z. B. arrow-right bei Textaktionen)
  * @var string|null $type Button type when there is no href (default: button)
  * @var string|null $class Extra classes
  * @var array $attrs Further attributes, e.g. ['target' => '_blank', 'rel' => 'noopener']; true = bare attribute, false/null = left out
@@ -25,6 +26,7 @@ $size ??= 'regular';
 $shape ??= 'pill';
 $role ??= null;
 $icon ??= null;
+$iconEnd ??= null;
 $type ??= 'button';
 $class ??= null;
 $attrs ??= [];
@@ -46,4 +48,6 @@ $target = $href !== null ? ' href="' . esc($href) . '"' : ' type="' . esc($type)
 ?>
 <<?= $tag ?><?= $target ?><?= $common ?><?= $attrHtml ?>><?php if ($icon) :
     snippet('utilities/icon', ['name' => $icon, 'size' => 16]);
-endif ?><?= $label ?></<?= $tag ?>>
+endif ?><?= $label ?><?php if ($iconEnd) :
+    snippet('utilities/icon', ['name' => $iconEnd, 'size' => 16]);
+endif ?></<?= $tag ?>>

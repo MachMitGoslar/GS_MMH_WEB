@@ -97,13 +97,12 @@
                     <?php $themePage = $themeRoot
                         ? $themeRoot->children()->listed()->findBy('topic', $slug)
                         : null; ?>
-                    <h2 id="<?= esc($slug) ?>" class="font-title2 section-title">
-                        <?php if ($themePage) : ?>
-                            <a href="<?= $themePage->url() ?>"><?= esc($group['label']) ?></a>
-                        <?php else : ?>
-                            <?= esc($group['label']) ?>
-                        <?php endif ?>
-                    </h2>
+                    <?php snippet('utilities/section-header', [
+                        'title' => esc($group['label']),
+                        'id' => $slug,
+                        'size' => 'big',
+                        'action' => $themePage ? ['label' => 'Zum Themenfeld', 'href' => $themePage->url()] : null,
+                    ]) ?>
                     <div class="mb-6">
                         <?php snippet('utilities/card-list', ['pages' => $group['projects']]) ?>
                     </div>
@@ -116,7 +115,7 @@
 
         <?php if ($archivePage && !$page->show_archive()->toBool()) : ?>
                         <section class="grid-item project-archive" data-span="1/1">
-                    <h2 id="archive" class="font-title2 section-title">Projektarchiv</h2>
+                    <?php snippet('utilities/section-header', ['title' => 'Projektarchiv', 'id' => 'archive', 'size' => 'big']) ?>
 
                     <ul class="grid mb-4">
                         <?php snippet('utilities/card', [
