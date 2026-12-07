@@ -48,6 +48,43 @@ final class DesignSystem
     }
 
     /**
+     * Tokens named like the Goslar App (tokens/app.css) and the website's own
+     * additions (tokens/web.css), each with how to preview it.
+     *
+     * @return array<string, array<string, array{value: string, kind: string}>>
+     *         file => token => value and kind (color, shadow, radius or value)
+     */
+    public static function namedTokens(): array
+    {
+        $tokens = [];
+
+        foreach (['tokens/app.css', 'tokens/web.css'] as $file) {
+            foreach (self::customProperties($file) as $name => $value) {
+                $tokens[$file][$name] = ['value' => $value, 'kind' => self::tokenKind($name, $value)];
+            }
+        }
+
+        return $tokens;
+    }
+
+    private static function tokenKind(string $name, string $value): string
+    {
+        if (preg_match('/^--(web-)?shadow-/', $name) === 1) {
+            return 'shadow';
+        }
+
+        if (str_starts_with($name, '--radius-')) {
+            return 'radius';
+        }
+
+        if (preg_match('/^(#|rgb|var\(--(color-|[a-zA-Z]+\)$))/', $value) === 1) {
+            return 'color';
+        }
+
+        return 'value';
+    }
+
+    /**
      * Type scale tokens (--typo-size-*) from tokens/fonts.css.
      *
      * @return array<string, string>

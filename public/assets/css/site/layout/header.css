@@ -72,10 +72,6 @@ header,
         text-decoration: underline var(--color-fg-brand-primary) 2px;
       }
 
-      & a:focus {
-        opacity: 0.3;
-      }
-
       @media (width < 960px) {
         & {
           font-size: var(--typo-size-500);

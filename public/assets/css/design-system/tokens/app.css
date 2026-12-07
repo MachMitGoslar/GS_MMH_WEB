@@ -1,0 +1,83 @@
+/*
+ * App-Tokens: Namen und Werte wie im Design System „Goslar App“.
+ * Quelle: Design-System-Artifact „MachMit!Haus Web“ (tokens.json). Werte dort ändern, nicht hier.
+ * Palettenstufen kommen aus colors.css.
+ */
+
+:root {
+  /* Farben */
+  --primary: #ab7c00;
+  --yellow: var(--color-ripe-mango-700);
+  --refreshControl: var(--color-ripe-mango-900);
+  --secondary: #392a01;
+  --darkYellow: var(--color-ripe-mango-1400);
+  --blue: var(--color-cornflower-800);
+  --darkerBlue: var(--color-cornflower-1500);
+  --purple: var(--color-violaceous-greti-1000);
+  --error: #ae001d;
+  --errorRgba: rgb(174 0 29 / 10%);
+  --positive: var(--color-pastel-green-500);
+  --negative: var(--color-ferocious-500);
+  --darkText: #141414;
+  --lightestText: #fff;
+  --placeholder: var(--color-dead-pixel-1000);
+  --surface: #fff;
+  --gray20: var(--color-dead-pixel-25);
+  --gray40: #dbdbe6;
+  --gray50: var(--color-dead-pixel-400);
+  --gray60: var(--color-dead-pixel-800);
+  --gray90: var(--color-dead-pixel-1200);
+  --shadowRgba: rgb(188 187 193 / 40%);
+  --borderRgba: rgb(162 162 162 / 75%);
+  --backgroundRgba: rgb(162 162 162 / 8%);
+  --overlayRgba: rgb(20 20 20 / 70%);
+  --status-pruefung-bg: #fecdca;
+  --status-pruefung-text: #b42318;
+  --status-bearbeitung-bg: #fef0c7;
+  --status-bearbeitung-text: #b54708;
+  --status-abgeschlossen-bg: #d1fadf;
+  --status-abgeschlossen-text: #027a48;
+  --status-disabled-bg: #ebebeb;
+  --status-disabled-text: var(--placeholder);
+
+  /* Abstände */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+
+  /* Ecken */
+  --radius-3: 3px;
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-22: 22px;
+  --radius-24: 24px;
+  --radius-100: 100px;
+
+  /* Schatten */
+  --shadow-card: 0 6px 8px rgb(188 187 193 / 40%);
+  --shadow-chip: 0 3px 3px rgb(188 187 193 / 20%);
+  --shadow-fab: 0 2px 4px rgb(127 127 127 / 40%);
+  --shadow-dropdown: 0 5px 3px rgb(127 127 127 / 50%);
+
+  /* Größen */
+  --button-height-big: 56px;
+  --button-height: 48px;
+  --button-height-small: 40px;
+  --button-height-smallest: 32px;
+  --input-height: 42px;
+  --search-height: 52px;
+  --icon-size: 24px;
+  --touch-target: 44px;
+
+  /* Deckkraft */
+  --opacity-deactivated: 0.6;
+  --opacity-press: 0.8;
+}

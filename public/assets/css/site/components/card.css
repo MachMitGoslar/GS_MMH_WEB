@@ -246,7 +246,7 @@
 
   & .c-card__title {
     font-size: var(--typo-size-200);
-    font-weight: var(--font-weight-semiBold);
+    font-weight: var(--font-weight-bold);
     color: var(--color-black);
   }
 

@@ -41,7 +41,7 @@
   font-family: var(--font-family-sans);
   font-size: 1.25rem;
   font-style: italic;
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-regular);
   line-height: 1.45;
   color: var(--testimonial-ink);
 
@@ -104,7 +104,7 @@
 }
 
 .c-testimonial__name {
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
   font-size: 1rem;
 }
 

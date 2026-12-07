@@ -178,7 +178,7 @@
 
 .c-event__organizer {
   font-size: var(--typo-size-90);
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
 }
 
 .c-event__organizerMeta {

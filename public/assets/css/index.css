@@ -8,6 +8,39 @@
 :root {
 }
 
+/* Fokus: ein sichtbarer Ring für Tastatur, überall gleich (Design System, Zustände). */
+:focus-visible {
+  outline: 2px solid var(--web-focus);
+  outline-offset: 2px;
+}
+
+/* Auf dunklen Flächen ist der Ring hell, auf der Projektfarbe folgt er der Schrift. */
+[data-theme='dark'],
+.project-layout-grid[data-highlight='dark'],
+.project-layout-grid[data-highlight='primary'],
+.c-hero,
+.c-newsletter-teaser,
+.newsletter-author-section,
+.timeline-container--constrained .timeline-item__container {
+  --web-focus: var(--lightestText);
+}
+
+[data-theme='project'] {
+  --web-focus: var(--surface-fg);
+}
+
+/* Wer reduzierte Bewegung wünscht, bekommt keine Übergänge und Animationen. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 .divider {
   width: 100%;
   height: 1px;

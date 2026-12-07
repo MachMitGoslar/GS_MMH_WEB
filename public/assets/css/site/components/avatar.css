@@ -18,6 +18,6 @@
 
 .c-avatar-initial {
   font-size: 45cqmin;
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
   line-height: 1;
 }

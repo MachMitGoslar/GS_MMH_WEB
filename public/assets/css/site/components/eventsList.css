@@ -48,7 +48,7 @@
 .eventsListItem time {
   display: block;
   color: var(--color-ripe-mango-1000);
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
 }
 
 .eventsListItem h3,
@@ -150,14 +150,14 @@
 
 .main--events .events-calendar-shell__reset {
   color: var(--events-gold);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .main--events .events-calendar-picker__toggle {
   color: var(--events-gold);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 

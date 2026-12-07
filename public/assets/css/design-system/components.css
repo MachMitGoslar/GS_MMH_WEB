@@ -4,6 +4,8 @@
 
 /* Design Tokens */
 @import url('./tokens/colors.css');
+@import url('./tokens/app.css');
+@import url('./tokens/web.css');
 @import url('./tokens/fonts.css');
 
 /* UI Components */

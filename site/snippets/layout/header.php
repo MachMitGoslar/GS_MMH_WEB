@@ -20,7 +20,7 @@ $backLink = mmhBackLink($page ?? null, $back ?? null);
                     <?php snippet('utilities/icon', ['name' => 'chevron-left', 'size' => 24]) ?>
                 </a>
             <?php endif ?>
-            <a class="logo font-body font-weight-semiBold block" href="<?=$site->url()?>">
+            <a class="logo font-body font-weight-bold block" href="<?=$site->url()?>">
                 <?=svg('assets/svg/machmit-logo.svg')?>
             </a>
         </div>

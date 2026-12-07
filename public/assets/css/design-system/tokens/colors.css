@@ -126,17 +126,21 @@
   --color-violaceous-greti-1500: #270728ff;
 }
 
+/*
+ * Alte Rollen: Übergangs-Aliasse auf die App-Tokens (tokens/app.css, tokens/web.css).
+ * Neue Regeln nutzen die App-Namen direkt; die Aliasse fallen in Phase 5 weg.
+ */
 :root {
-  --color-fg-brand-primary: var(--color-ripe-mango-1200);
+  --color-fg-brand-primary: var(--web-primaryText);
   --color-bg-brand-primary: var(--color-ripe-mango-1300);
   --color-bg-brand-secondary: var(--color-ripe-mango-200);
   --color-accent-light: var(--color-ripe-mango-200);
 
   /* Semantische Rollen */
-  --color-fg-default: var(--color-dead-pixel-1400);
-  --color-fg-emphasis: var(--color-dead-pixel-1500);
-  --color-fg-muted: var(--color-dead-pixel-1000);
-  --color-bg-default: var(--color-white);
+  --color-fg-default: var(--darkText);
+  --color-fg-emphasis: var(--darkText);
+  --color-fg-muted: var(--placeholder);
+  --color-bg-default: var(--surface);
   --color-border-default: var(--color-dead-pixel-300);
   --color-state-success-bg: var(--color-pastel-green-900);
   --color-state-success-fg: var(--color-white);

@@ -2,7 +2,7 @@ blockquote {
   hanging-punctuation: first last;
   display: grid;
   font-size: 1.5rem;
-  font-weight: 200;
+  font-weight: 400;
   line-height: 1.5;
   padding-left: 1rem;
   border-left: solid var(--color-fg-brand-primary) 2px;

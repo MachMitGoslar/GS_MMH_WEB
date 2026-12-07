@@ -67,7 +67,7 @@
   gap: 0 0.25em;
   margin: 0;
   font-size: var(--typo-size-800);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -84,7 +84,7 @@
   gap: 0 0.5em;
   margin: 0;
   font-size: var(--typo-size-90);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--_muted);
 
   &[data-tone='good'] .c-kpi__delta {
@@ -97,7 +97,7 @@
 }
 
 .c-kpi__delta {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* Auslastung */
@@ -142,7 +142,7 @@
 
 .c-meter__value {
   font-size: var(--typo-size-300);
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -168,7 +168,7 @@
   display: flex;
   justify-content: space-between;
   font-size: var(--typo-size-80);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--_muted);
 }
 
@@ -211,13 +211,13 @@
 .c-meter__gauge-limit {
   fill: var(--_muted);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .c-meter__gauge-value {
   margin: -3.25rem 0 0.75rem;
   font-size: var(--typo-size-600);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 

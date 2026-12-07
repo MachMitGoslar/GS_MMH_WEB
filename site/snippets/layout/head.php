@@ -20,6 +20,9 @@
     <?php endif ?>
     
     <?= $slots->head() ?>
+    <?php foreach (['regular', 'bold'] as $weight) : ?>
+        <link rel="preload" href="<?= url('assets/fonts/inter-' . $weight . '.woff2') ?>" as="font" type="font/woff2" crossorigin>
+    <?php endforeach ?>
     <?= css(\Mmh\Site\Stylesheet::bundle()) ?>
 
 </head>

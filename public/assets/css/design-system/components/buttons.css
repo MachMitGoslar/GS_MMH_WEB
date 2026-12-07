@@ -12,7 +12,7 @@
 
   /* Font */
   --_font-size: 0.875rem;
-  --_font-weight: 600;
+  --_font-weight: 700;
 
   /* Padding */
   --_padding-horizontal: 1rem;
@@ -39,7 +39,7 @@
     --_foreground: var(--color-ripe-mango-1200);
   }
 
-  &:focus {
+  &:active {
     --_background: var(--color-ripe-mango-200);
     --_foreground: var(--color-ripe-mango-700);
   }
@@ -79,7 +79,7 @@ can be
       --_foreground: var(--_foreground-primary-hover);
     }
 
-    &:focus {
+    &:active {
       --_background: var(--_background-primary-pressed);
       --_foreground: var(--_foreground-primary-pressed);
     }

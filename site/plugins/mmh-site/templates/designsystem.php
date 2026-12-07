@@ -95,6 +95,23 @@ $sections = [
           </div>
         <?php endforeach ?>
       </div>
+      <?php foreach (DesignSystem::namedTokens() as $file => $tokens) : ?>
+        <h3 class="mt-5"><?= $file === 'tokens/app.css' ? 'App-Tokens' : 'Web-Tokens' ?> <code><?= esc($file) ?></code></h3>
+        <div class="ds-tokens">
+          <?php foreach ($tokens as $token => $info) : ?>
+            <div class="ds-token">
+              <?php if ($info['kind'] === 'color') : ?>
+                <span class="ds-swatch__color" style="background: var(<?= esc($token, 'css') ?>)"></span>
+              <?php elseif ($info['kind'] === 'shadow') : ?>
+                <span class="ds-swatch__color" style="background: var(--surface); box-shadow: var(<?= esc($token, 'css') ?>)"></span>
+              <?php elseif ($info['kind'] === 'radius') : ?>
+                <span class="ds-swatch__color" style="background: var(--gray40); border-radius: var(<?= esc($token, 'css') ?>)"></span>
+              <?php endif ?>
+              <span><code><?= esc($token) ?></code><br><code><?= esc($info['value']) ?></code></span>
+            </div>
+          <?php endforeach ?>
+        </div>
+      <?php endforeach ?>
     </div>
 
     <!-- Farbwelten -->

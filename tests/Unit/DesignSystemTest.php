@@ -80,6 +80,20 @@ final class DesignSystemTest extends TestCase
         });
     }
 
+    public function testAppAndWebTokensAreListed(): void
+    {
+        $this->withDebug(true, function () {
+            $tokens = DesignSystem::namedTokens();
+
+            $this->assertSame('color', $tokens['tokens/app.css']['--darkText']['kind']);
+            $this->assertSame('color', $tokens['tokens/app.css']['--yellow']['kind']);
+            $this->assertSame('shadow', $tokens['tokens/app.css']['--shadow-card']['kind']);
+            $this->assertSame('radius', $tokens['tokens/app.css']['--radius-24']['kind']);
+            $this->assertSame('value', $tokens['tokens/app.css']['--space-8']['kind']);
+            $this->assertSame('var(--color-ripe-mango-1200)', $tokens['tokens/web.css']['--web-primaryText']['value']);
+        });
+    }
+
     public function testIconsAreReadFromTheIconSnippet(): void
     {
         $icons = $this->withDebug(true, fn () => DesignSystem::icons());

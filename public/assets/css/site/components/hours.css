@@ -52,13 +52,13 @@
   }
 
   & dt {
-    font-weight: var(--font-weight-semiBold);
+    font-weight: var(--font-weight-bold);
   }
 
   & dd {
     margin: 0;
     font-size: var(--typo-size-140);
-    font-weight: var(--font-weight-semiBold);
+    font-weight: var(--font-weight-bold);
     line-height: 1.3;
   }
 

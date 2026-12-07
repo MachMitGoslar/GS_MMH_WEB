@@ -30,5 +30,4 @@
 .searchbar input[type='search']:hover,
 .searchbar input[type='search']:focus {
   border-color: var(--color-dead-pixel-800, var(--color-dead-pixel-25));
-  outline: none;
 }

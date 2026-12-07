@@ -88,7 +88,7 @@
   display: block;
   font-family: var(--font-family-sans);
   font-size: var(--typo-size-90);
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
   line-height: var(--typo-line-height-regular);
   color: var(--color-dead-pixel-1300);
   margin-bottom: var(--size-2);
@@ -118,8 +118,7 @@
     box-shadow 0.2s ease;
 
   &:focus {
-    outline: none;
-    border-color: var(--color-ripe-mango-1000);
+    border-color: var(--primary);
   }
 
   &:hover {
@@ -198,11 +197,6 @@
   color: var(--color-ripe-mango-1400);
 }
 
-.dreamform-checkbox input[type='checkbox']:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px rgb(252 206 46 / 25%);
-}
-
 .dreamform-checkbox input[type='checkbox']::after {
   content: '';
   width: 0.45rem;
@@ -265,7 +259,7 @@
     --_border: var(--_border-primary-hover);
   }
 
-  &:focus {
+  &:active {
     --_background: var(--_background-primary-pressed);
     --_foreground: var(--_foreground-primary-pressed);
     --_border: var(--_border-primary-pressed);
