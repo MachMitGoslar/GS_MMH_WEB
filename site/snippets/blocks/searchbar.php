@@ -2,10 +2,10 @@
     <input
         type="search"
         name="q"
-        placeholder="Projekte durchsuchen..."
+        placeholder="Projekte, Schlagworte, Orte"
         value="<?= esc(get('q') ?? '') ?>"
         aria-label="Projekte durchsuchen"
     >
-    <?php snippet('utilities/button', ['label' => 'Suchen', 'variant' => 'secondary', 'type' => 'submit']) ?>
+    <button type="submit" class="searchbar__submit" aria-label="Suchen"><?php snippet('utilities/icon', ['name' => 'search', 'size' => 24]) ?></button>
 </form>
 

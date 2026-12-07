@@ -1,33 +1,64 @@
+/*
+ * Suche nach App-Search: Feld 52px mit radius-8, daneben ein quadratischer
+ * Suchknopf in primary (Icon lightestText, 3,74:1 reicht für Icons).
+ */
 .searchbar {
   display: flex;
   width: 100%;
-  gap: 0.5rem;
+  gap: var(--space-8);
   align-items: center;
 }
 
 .searchbar input[type='search'] {
   flex-grow: 1;
   min-width: 0;
-  padding: var(--_padding-vertical, 0.5rem) var(--_padding-horizontal, 1rem);
-  font-size: var(--_font-size, 0.875rem);
-  font-weight: var(--_font-weight, 600);
-  color: var(--_foreground, var(--color-ripe-mango-1400));
-  border: var(
-    --_border-primary-enabled,
-    1px solid var(--color-dead-pixel-1200)
-  );
-  border-radius: var(--_border-radius, var(--border-radius-pill));
-  background: var(--_background, none);
-  transition: border-color 0.3s ease;
-  height: var(--_height, 2.25rem);
-  box-sizing: border-box;
+  height: var(--search-height);
+  padding: 0 var(--space-16);
+  border: 1px solid var(--gray40);
+  border-radius: var(--radius-8);
+  background: var(--surface);
+  color: var(--darkText);
+  font-family: var(--font-family-sans);
+  font-size: var(--typo-size-90);
+  font-weight: var(--font-weight-regular);
+  transition: border-color 200ms ease-in-out;
+
+  @media (width < 768px) {
+    & {
+      font-size: var(--typo-size-100);
+    }
+  }
 }
 
 .searchbar input[type='search']::placeholder {
-  color: var(--color-dead-pixel-400);
+  color: var(--placeholder);
 }
 
-.searchbar input[type='search']:hover,
+.searchbar input[type='search']:hover {
+  border-color: var(--gray60);
+}
+
 .searchbar input[type='search']:focus {
-  border-color: var(--color-dead-pixel-800, var(--color-dead-pixel-25));
+  border-color: var(--primary);
+}
+
+.searchbar__submit {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--search-height);
+  height: var(--search-height);
+  border-radius: var(--radius-3);
+  background: var(--primary);
+  color: var(--lightestText);
+  transition: background-color 200ms ease-in-out;
+
+  &:hover {
+    background: var(--web-primaryText);
+  }
+
+  &:active {
+    opacity: var(--opacity-press);
+  }
 }

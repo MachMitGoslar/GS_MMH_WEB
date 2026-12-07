@@ -76,7 +76,7 @@ final class DesignSystemTest extends TestCase
             $this->assertArrayHasKey('--typo-size-100', DesignSystem::typeSizes());
             $this->assertContains('font-titleXXL', DesignSystem::typeStyles());
             $this->assertArrayHasKey('mb-3', DesignSystem::spacing());
-            $this->assertContains('success', DesignSystem::themes('badge'));
+            $this->assertContains('fertig', DesignSystem::themes('badge'));
         });
     }
 

@@ -43,14 +43,14 @@
                     <?php if ($selectedDay !== '') : ?>
                         <input type="hidden" name="day" value="<?= esc($selectedDay) ?>">
                     <?php endif ?>
-                    <input type="search" name="keyword" value="<?= esc($keyword) ?>" placeholder="Termine durchsuchen...">
-                    <?php snippet('utilities/button', ['label' => 'Suchen', 'variant' => 'secondary', 'size' => 'small', 'type' => 'submit']) ?>
+                    <input type="search" name="keyword" value="<?= esc($keyword) ?>" placeholder="Termine, Orte, Themen" aria-label="Termine durchsuchen">
+                    <button type="submit" class="searchbar__submit" aria-label="Suchen"><?php snippet('utilities/icon', ['name' => 'search', 'size' => 24]) ?></button>
                 </form>
 
                 <div class="events-filter-row">
                     <?php foreach ($filters as $filter) : ?>
                         <a
-                            class="events-filter-pill gs-c-btn"
+                            class="events-filter-pill c-chip-filter gs-c-btn"
                             data-active="<?= $filter['is_active'] ? 'true' : 'false' ?>"
                             data-category-slug="<?= esc($filter['slug']) ?>"
                             data-type="<?= $filter['is_active'] ? 'primary' : 'secondary' ?>"

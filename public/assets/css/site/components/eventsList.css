@@ -106,8 +106,6 @@
 }
 
 .events-toolbar-chip:hover,
-.events-filter-pill:hover,
-.events-day-chip:hover,
 .eventsListItem__link:hover {
   transform: translateY(-2px);
 }
@@ -172,6 +170,8 @@
 }
 
 .events-day-chip {
+  --_radius: var(--radius-16);
+
   flex: 0 0 auto;
   display: grid;
   justify-items: center;
@@ -399,10 +399,6 @@
 
   .main--events .events-toolbar > * {
     min-width: 0;
-  }
-
-  .main--events .events-toolbar .searchbar {
-    flex-wrap: wrap;
   }
 
   .main--events .events-toolbar .searchbar > * {

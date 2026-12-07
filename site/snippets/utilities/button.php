@@ -8,10 +8,10 @@
  *
  * @var string $label Text (HTML allowed)
  * @var string|null $href Renders a link
- * @var string|null $variant primary (default), secondary or tertiary
- * @var string|null $size small, regular (default) or large
- * @var string|null $shape pill (default), rounded-corners or square
- * @var string|null $role destructive or success (state colors from the tokens)
+ * @var string|null $variant primary (default, gelb), secondary („invert“, Goldkontur) or tertiary (Textaktion)
+ * @var string|null $size small (40px), regular (default, 48px) or large (56px)
+ * @var string|null $shape veraltet: es gibt nur noch die Pille, der Wert wird ignoriert
+ * @var string|null $role destructive (error); success wird ignoriert, Erfolg zeigt die Status-Pille
  * @var string|null $icon Icon key placed before the label, see utilities/icon.php
  * @var string|null $type Button type when there is no href (default: button)
  * @var string|null $class Extra classes

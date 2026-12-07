@@ -44,8 +44,8 @@
 
                     <div class="projects-filter-row mb-3">
                         <a
-                            class="projects-filter-pill gs-c-btn"
-                            data-active="<?= $activeTopic === null ? 'true' : 'false' ?>"
+                            class="projects-filter-pill c-chip-filter gs-c-btn"
+                            data-active="<?= $activeTopic === null ? 'true' : 'false' ?>"<?= $activeTopic === null ? ' aria-current="true"' : '' ?>
                             data-type="<?= $activeTopic === null ? 'primary' : 'secondary' ?>"
                             data-size="small"
                             data-style="pill"
@@ -56,8 +56,8 @@
                         </a>
                         <?php foreach ($topicFilters as $slug => $filter) : ?>
                             <a
-                                class="projects-filter-pill gs-c-btn"
-                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"
+                                class="projects-filter-pill c-chip-filter gs-c-btn"
+                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"<?= $filter['isActive'] ? ' aria-current="true"' : '' ?>
                                 data-topic-slug="<?= esc($slug) ?>"
                                 data-type="<?= $filter['isActive'] ? 'primary' : 'secondary' ?>"
                                 data-size="small"
@@ -78,8 +78,8 @@
 
                         <?php foreach ($tagFilters as $tag => $filter) : ?>
                             <a
-                                class="projects-filter-pill projects-filter-pill--tag gs-c-btn"
-                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"
+                                class="projects-filter-pill projects-filter-pill--tag c-chip-filter gs-c-btn"
+                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"<?= $filter['isActive'] ? ' aria-current="true"' : '' ?>
                                 data-type="<?= $filter['isActive'] ? 'primary' : 'secondary' ?>"
                                 data-style="pill"
                                 href="<?= $filter['url'] ?>"

@@ -29,10 +29,6 @@
   gap: 0.6rem;
 }
 
-.projects-filter-pill:hover {
-  transform: translateY(-2px);
-}
-
 .projects-filter-pill__count {
   font-weight: 700;
 }
@@ -59,21 +55,19 @@
 /* Tag-Pills auf der Projektübersicht: gleiche Filter-Mechanik wie die
    Themenfeld-Pills, aber bewusst kleiner/unauffälliger, damit die Themen die
    primäre Navigation bleiben und die Tags als Verfeinerung danebenstehen. */
-.projects-filter-pill--tag {
-  --_height: 1.5rem;
-  --_font-size: 0.6875rem;
-  --_font-weight: 500;
-  --_padding-horizontal: 0.625rem;
-  --_padding-vertical: 0.25rem;
+.gs-c-btn.c-chip-filter.projects-filter-pill--tag {
+  --_height: 28px;
+  --_padding-horizontal: var(--space-12);
+  --_font-size: var(--typo-size-90);
 
-  opacity: 0.8;
+  font-weight: var(--font-weight-regular);
 
-  &::before {
-    content: '#';
-  }
-
-  &:hover,
-  &[data-active='true'] {
-    opacity: 1;
+  &:not([data-active='true']) {
+    --_background: var(--gray20);
+    --_foreground: var(--darkText);
+    --_border-color: transparent;
+    --_background-hover: var(--gray20);
+    --_foreground-hover: var(--web-primaryText);
+    --_border-color-hover: var(--primary);
   }
 }

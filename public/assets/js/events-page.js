@@ -190,7 +190,7 @@
 
         return `
           <a
-            class="events-filter-pill gs-c-btn"
+            class="events-filter-pill c-chip-filter gs-c-btn"
             data-active="${isActive}"
             data-category-slug="${escapeHtml(slug)}"
             data-type="${isActive ? 'primary' : 'secondary'}"

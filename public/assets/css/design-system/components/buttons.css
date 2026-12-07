@@ -1,222 +1,142 @@
+/*
+ * Button (Design System „MachMit!Haus Web“, Regeln der Goslar App)
+ *
+ * data-type
+ * - primary   Hauptaktion: yellow mit darkText. Pro Ansicht genau einer.
+ * - secondary „invert“: surface mit Goldkontur, Titel web-primaryText.
+ * - tertiary  Textaktion: web-primaryText ohne Fläche, Unterstreichung bei Hover.
+ * data-role
+ * - destructive  error mit lightestText (nie darkText auf Rot)
+ * - success      entfällt, sieht aus wie die jeweilige Art
+ * data-size   small 40px · regular 48px · large 56px (mit radius-8)
+ * data-style  nur noch Pille; rounded-corners und square werden ignoriert.
+ *
+ * Zustände: Hover eine Stufe dunkler, gedrückt opacity-press, Fokus nur über
+ * den globalen Ring (index.css), nie über einen Farbwechsel.
+ */
 .gs-c-btn {
-  /* Background */
-  --_background: var(--color-ripe-mango-700);
+  --_background: var(--yellow);
+  --_foreground: var(--darkText);
+  --_border-color: transparent;
+  --_background-hover: var(--refreshControl);
+  --_foreground-hover: var(--darkText);
+  --_border-color-hover: transparent;
+  --_height: var(--button-height);
+  --_padding-horizontal: var(--space-24);
+  --_font-size: 0.9375rem; /* App „button“: 15/20 */
+  --_radius: var(--radius-100);
 
-  /* Foreground */
-  --_foreground: var(--color-ripe-mango-1400);
-
-  /* Border */
-  --_border-width: 1px;
-  --_border: var(--_border-width) solid rgb(0 0 0 / 0%);
-  --_border-radius: var(--border-radius-pill);
-
-  /* Font */
-  --_font-size: 0.875rem;
-  --_font-weight: 700;
-
-  /* Padding */
-  --_padding-horizontal: 1rem;
-  --_padding-vertical: 0.5rem;
-  --_height: 2.25rem;
-
-  text-align: center;
-  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
+  min-height: var(--_height);
+  padding: 0 var(--_padding-horizontal);
+  border: 1px solid var(--_border-color);
+  border-radius: var(--_radius);
   background: var(--_background);
   color: var(--_foreground);
-  border: var(--_border);
-  border-radius: var(--_border-radius);
-  padding: var(--_padding-vertical) var(--_padding-horizontal);
+  font-family: var(--font-family-sans);
   font-size: var(--_font-size);
-  font-weight: var(--_font-weight);
-  height: var(--_height);
+  line-height: 1.25rem;
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease-in-out,
+    color 200ms ease-in-out,
+    border-color 200ms ease-in-out,
+    opacity 200ms ease-in-out;
 
   &:hover {
-    --_background: var(--color-ripe-mango-300);
-    --_foreground: var(--color-ripe-mango-1200);
+    background: var(--_background-hover);
+    color: var(--_foreground-hover);
+    border-color: var(--_border-color-hover);
   }
 
   &:active {
-    --_background: var(--color-ripe-mango-200);
-    --_foreground: var(--color-ripe-mango-700);
+    opacity: var(--opacity-press);
   }
 
   &.disabled,
-  &[disabled] {
-    --_background: var(--color-dead-pixel-25);
-    --_foreground: var(--color-dead-pixel-400);
-
+  &[disabled],
+  &[aria-disabled='true'] {
+    opacity: var(--opacity-deactivated);
     pointer-events: none;
   }
-} /* Type 
-can be
-- primary
-- secondary
-- tertiary
-*/
-.gs-c-btn {
-  &[data-type='primary'] {
-    --_background-primary-enabled: var(--color-ripe-mango-700);
-    --_background-primary-hover: var(--color-ripe-mango-300);
-    --_background-primary-pressed: var(--color-ripe-mango-200);
-    --_background-primary-disabled: var(--color-dead-pixel-25);
-    --_foreground-primary-enabled: var(--color-ripe-mango-1400);
-    --_foreground-primary-hover: var(--color-ripe-mango-1200);
-    --_foreground-primary-pressed: var(--color-ripe-mango-700);
-    --_foreground-primary-disabled: var(--color-dead-pixel-400);
-    --_border-primary-enabled: var(--_border-width) solid rgb(0 0 0 / 0%);
-    --_border-primary-hover: var(--_border-width) solid rgb(0 0 0 / 0%);
-    --_border-primary-pressed: var(--_border-width) solid rgb(0 0 0 / 0%);
-    --_border-primary-disabled: var(--_border-width) solid rgb(0 0 0 / 0%);
-    --_background: var(--_background-primary-enabled);
-    --_foreground: var(--_foreground-primary-enabled);
 
-    &:hover {
-      --_background: var(--_background-primary-hover);
-      --_foreground: var(--_foreground-primary-hover);
-    }
-
-    &:active {
-      --_background: var(--_background-primary-pressed);
-      --_foreground: var(--_foreground-primary-pressed);
-    }
-
-    &.disabled,
-    &[disabled] {
-      --_background: var(--_background-primary-disabled);
-      --_foreground: var(--_foreground-primary-disabled);
-    }
-
-    &[data-role='destructive'] {
-      --_background-primary-enabled: var(--color-state-error-bg);
-      --_background-primary-hover: var(--color-ferocious-500);
-      --_background-primary-pressed: var(--color-state-error-border);
-      --_background-primary-disabled: var(--color-state-error-soft-bg);
-      --_foreground-primary-enabled: var(--color-state-error-fg);
-      --_foreground-primary-hover: var(--color-state-error-fg);
-      --_foreground-primary-pressed: var(--color-state-error-fg);
-      --_foreground-primary-disabled: var(--color-ferocious-600);
-    }
-
-    &[data-role='success'] {
-      --_background-primary-enabled: var(--color-state-success-bg);
-      --_background-primary-hover: var(--color-pastel-green-1000);
-      --_background-primary-pressed: var(--color-state-success-border);
-      --_background-primary-disabled: var(--color-state-success-soft-bg);
-      --_foreground-primary-enabled: var(--color-state-success-fg);
-      --_foreground-primary-hover: var(--color-state-success-fg);
-      --_foreground-primary-pressed: var(--color-state-success-soft-fg);
-      --_foreground-primary-disabled: var(--color-pastel-green-300);
-    }
-  }
-
+  /* invert: zweite Aktion */
   &[data-type='secondary'] {
-    --_background-primary-enabled: none;
-    --_background-primary-hover: var(--color-dead-pixel-1200);
-    --_background-primary-pressed: none;
-    --_background-primary-disabled: none;
-    --_foreground-primary-enabled: var(--color-dead-pixel-1200);
-    --_foreground-primary-hover: var(--color-dead-pixel-25);
-    --_foreground-primary-pressed: var(--color-dead-pixel-500);
-    --_foreground-primary-disabled: var(--color-dead-pixel-400);
-    --_border-primary-enabled: var(--_border-width) solid
-      var(--color-dead-pixel-1200);
-    --_border-primary-hover: var(--_border-width) solid
-      var(--_background-primary-hover);
-    --_border-primary-pressed: var(--_border-width) solid
-      var(--color-dead-pixel-400);
-    --_border-primary-disabled: var(--_border-width) solid
-      var(--color-dead-pixel-300);
-    --_background: var(--_background-primary-enabled);
-    --_foreground: var(--_foreground-primary-enabled);
-    --_border: var(--_border-primary-enabled);
-
-    &:hover {
-      --_background: var(--_background-primary-hover);
-      --_foreground: var(--_foreground-primary-hover);
-      --_border: var(--_border-primary-hover);
-    }
-
-    /* Focus state is intentionally omitted for secondary buttons - Visual to close to disabled state */
-
-    &.disabled,
-    &[disabled] {
-      --_background: var(--_background-primary-disabled);
-      --_foreground: var(--_foreground-primary-disabled);
-      --_border: var(--_border-primary-disabled);
-    }
-
-    &[data-role='destructive'] {
-      --_background-primary-enabled: none;
-      --_background-primary-hover: var(--color-state-error-bg);
-      --_background-primary-pressed: none;
-      --_background-primary-disabled: none;
-      --_foreground-primary-enabled: var(--color-state-error-bg);
-      --_foreground-primary-hover: var(--color-state-error-fg);
-      --_foreground-primary-pressed: var(--color-ferocious-500);
-      --_foreground-primary-disabled: var(--color-ferocious-500);
-      --_border-primary-enabled: var(--_border-width) solid
-        var(--color-state-error-bg);
-      --_border-primary-hover: var(--_border-width) solid
-        var(--_background-primary-hover);
-      --_border-primary-pressed: var(--_border-width) solid
-        var(--color-ferocious-500);
-      --_border-primary-disabled: var(--_border-width) solid
-        var(--color-ferocious-300);
-    }
+    --_background: var(--surface);
+    --_foreground: var(--web-primaryText);
+    --_border-color: var(--primary);
+    --_background-hover: var(--yellow);
+    --_foreground-hover: var(--darkText);
+    --_border-color-hover: var(--yellow);
   }
 
+  /* Textaktion: alles Weitere */
   &[data-type='tertiary'] {
-    --_background: none;
-    --_border: none;
-    --_foreground: var(--color-ripe-mango-1200);
+    --_background: transparent;
+    --_foreground: var(--web-primaryText);
+    --_background-hover: transparent;
+    --_foreground-hover: var(--web-primaryText);
+    --_padding-horizontal: 0;
 
     &:hover {
-      text-decoration-line: underline;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
   }
-} /* Style 
-can be
-- pill
-- rounded-corners
-- square
-*/
-.gs-c-btn {
-  &[data-style='pill'] {
-    border-radius: var(--border-radius-pill);
+
+  &[data-role='destructive'] {
+    --_background: var(--error);
+    --_foreground: var(--lightestText);
+    --_border-color: transparent;
+    --_background-hover: var(--color-ferocious-1100);
+    --_foreground-hover: var(--lightestText);
+    --_border-color-hover: transparent;
   }
 
-  &[data-style='rounded-corners'] {
-    border-radius: var(--border-radius-3);
+  &[data-type='secondary'][data-role='destructive'] {
+    --_background: var(--surface);
+    --_foreground: var(--error);
+    --_border-color: var(--error);
+    --_background-hover: var(--error);
+    --_foreground-hover: var(--lightestText);
+    --_border-color-hover: var(--error);
   }
 
-  &[data-style='square'] {
-    border-radius: var(--border-radius-0);
+  &[data-type='tertiary'][data-role='destructive'] {
+    --_background: transparent;
+    --_foreground: var(--error);
+    --_background-hover: transparent;
+    --_foreground-hover: var(--error);
   }
-} /* Size 
-can be
-- small
-- regular
-- large
-*/
-.gs-c-btn {
+
   &[data-size='small'] {
-    --_height: 1.75rem;
-    --_font-size: 0.75rem;
-  }
-
-  &[data-size='regular'] {
-    --_height: 2.25rem;
+    --_height: var(--button-height-small);
+    --_padding-horizontal: var(--space-16);
     --_font-size: 0.875rem;
   }
 
   &[data-size='large'] {
-    --_height: 2.75rem;
-    --_font-size: 1rem;
+    --_height: var(--button-height-big);
+    --_radius: var(--radius-8);
   }
+
+  &[data-type='tertiary'][data-size] {
+    --_padding-horizontal: 0;
+  }
+}
+
+/* Auf gelber Fläche wird die Hauptaktion dunkel (Gelb auf Gelb verschwindet). */
+[data-theme='brand'] .gs-c-btn[data-type='primary']:not([data-role]) {
+  --_background: var(--darkText);
+  --_foreground: var(--lightestText);
+  --_background-hover: var(--secondary);
+  --_foreground-hover: var(--lightestText);
 }
 
 button {

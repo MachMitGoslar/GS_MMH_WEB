@@ -47,6 +47,7 @@ $icons = [
     'book-open' => '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>',
     'newspaper' => '<path d="M4 5h13a1 1 0 0 1 1 1v13a2 2 0 0 0 2 2H5a1 1 0 0 1-1-1z"></path><path d="M18 9h2a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2"></path><line x1="7" y1="9" x2="15" y2="9"></line><line x1="7" y1="13" x2="15" y2="13"></line><line x1="7" y1="17" x2="12" y2="17"></line>',
     'zap' => '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
+    'search' => '<circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>',
     'eye' => '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle>',
 
     // Status

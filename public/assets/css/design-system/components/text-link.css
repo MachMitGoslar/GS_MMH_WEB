@@ -1,0 +1,30 @@
+/*
+ * Textlink (Design System „MachMit!Haus Web“): Links im Fließtext aus dem CMS
+ * fett in web-primaryText, unterstrichen erst bei Hover. Der Fettschnitt
+ * unterscheidet sie auch ohne Farbe vom Text. Gilt für Absätze, Listen und
+ * Tabellen in Blöcken; .c-text-link setzt dieselbe Optik von Hand.
+ */
+[class*='c-blog-'] :is(p, li, td, dd, blockquote) > a:not([class]),
+.c-text-link {
+  color: var(--web-primaryText);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+[data-theme='dark'] :is(p, li, td, dd, blockquote) > a:not([class]),
+[data-theme='dark'] .c-text-link {
+  color: var(--yellow);
+}
+
+[data-theme='brand'] :is(p, li, td, dd, blockquote) > a:not([class]),
+[data-theme='brand'] .c-text-link,
+[data-theme='project'] :is(p, li, td, dd, blockquote) > a:not([class]),
+[data-theme='project'] .c-text-link {
+  color: inherit;
+  text-decoration: underline;
+}

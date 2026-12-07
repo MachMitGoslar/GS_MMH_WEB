@@ -195,14 +195,28 @@ $sections = [
       <?php endforeach ?>
       <div class="ds-atoms">
         <?php snippet('utilities/button', ['label' => 'Löschen', 'role' => 'destructive', 'icon' => 'x-circle']) ?>
-        <?php snippet('utilities/button', ['label' => 'Gespeichert', 'role' => 'success', 'icon' => 'check']) ?>
-        <?php snippet('utilities/button', ['label' => 'Abgerundet', 'shape' => 'rounded-corners', 'variant' => 'secondary']) ?>
-        <?php snippet('utilities/button', ['label' => 'Eckig', 'shape' => 'square', 'variant' => 'secondary']) ?>
+        <?php snippet('utilities/button', ['label' => 'Löschen', 'role' => 'destructive', 'variant' => 'secondary']) ?>
+        <?php snippet('utilities/button', ['label' => 'Gesperrt', 'attrs' => ['disabled' => true]]) ?>
+      </div>
+      <div class="ds-atoms" data-theme="brand" style="padding: var(--space-16); border-radius: var(--radius-24); background: var(--surface-bg)">
+        <?php snippet('utilities/button', ['label' => 'Auf Gelb']) ?>
+        <?php snippet('utilities/button', ['label' => 'Zweite Aktion', 'variant' => 'secondary']) ?>
+      </div>
+
+      <h3 class="mt-5">Filter <code class="ds-label">.c-chip-filter</code></h3>
+      <div class="ds-atoms">
+        <a class="c-chip-filter gs-c-btn" data-active="true" aria-current="true" href="#bausteine">Alle Themen</a>
+        <a class="c-chip-filter gs-c-btn" data-active="false" href="#bausteine">Digitale Stadt</a>
+        <a class="c-chip-filter gs-c-btn" data-active="false" href="#bausteine">Klima &amp; Nachhaltigkeit</a>
+      </div>
+
+      <h3 class="mt-5">Suche <code class="ds-label">blocks/searchbar</code></h3>
+      <div class="ds-atoms" style="max-width: 40rem">
+        <?php snippet('blocks/searchbar') ?>
       </div>
 
       <h3 class="mt-5">Badges <code class="ds-label">utilities/badge</code></h3>
       <div class="ds-atoms">
-        <?php snippet('utilities/badge', ['label' => 'default']) ?>
         <?php foreach (DesignSystem::themes('badge') as $theme) : ?>
           <?php snippet('utilities/badge', ['label' => $theme, 'theme' => $theme]) ?>
         <?php endforeach ?>

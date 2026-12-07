@@ -43,13 +43,15 @@
 [data-theme='project'] {
   & .gs-c-btn[data-type='tertiary'] {
     --_foreground: var(--surface-fg);
+    --_foreground-hover: var(--surface-fg);
   }
 
   & .gs-c-btn[data-type='secondary'] {
-    --_foreground-primary-enabled: var(--surface-fg);
-    --_border-primary-enabled: var(--_border-width) solid var(--surface-fg);
-    --_background-primary-hover: var(--surface-fg);
-    --_foreground-primary-hover: var(--surface-bg);
-    --_border-primary-hover: var(--_border-width) solid var(--surface-fg);
+    --_background: transparent;
+    --_foreground: var(--surface-fg);
+    --_border-color: var(--surface-fg);
+    --_background-hover: var(--surface-fg);
+    --_foreground-hover: var(--surface-bg);
+    --_border-color-hover: var(--surface-fg);
   }
 }
