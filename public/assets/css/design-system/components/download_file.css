@@ -23,7 +23,7 @@
 .c-downloadBlock__icon svg {
   width: 2rem;
   height: 2rem;
-  color: var(--color-dead-pixel-1500);
+  color: var(--primary);
 }
 
 /* Textbereich */

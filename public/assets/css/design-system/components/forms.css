@@ -137,7 +137,7 @@
 .dreamform-select {
   appearance: none;
   cursor: pointer;
-  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath fill='%236b7280' d='M16.59 8.58L18 9.98L12 15.98L6 9.98L7.41 8.58L12 13.17L16.59 8.58Z'/%3e%3c/svg%3e");
   background-position: right var(--size-3) center;
   background-repeat: no-repeat;
   background-size: 1.5em 1.5em;
@@ -301,13 +301,13 @@
 }
 
 .dreamform-error::before {
-  /* Icon as a mask so it takes the text colour, like the svg icon set does */
+  /* Material-Icon „warning“ als Maske, damit es die Textfarbe übernimmt */
   content: '';
   flex-shrink: 0;
   width: 1.15em;
   height: 1.15em;
   background: currentcolor;
-  mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.75%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z%22/%3E%3Cline x1=%2212%22 y1=%229%22 x2=%2212%22 y2=%2213%22/%3E%3Cline x1=%2212%22 y1=%2217%22 x2=%2212.01%22 y2=%2217%22/%3E%3C/svg%3E')
+  mask: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M12.98 14.02L12.98 9.98L11.02 9.98L11.02 14.02L12.98 14.02ZM12.98 18L12.98 15.98L11.02 15.98L11.02 18L12.98 18ZM0.98 21L12 2.02L23.02 21L0.98 21Z%22/%3E%3C/svg%3E')
     center / contain no-repeat;
 }
 

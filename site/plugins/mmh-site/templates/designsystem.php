@@ -168,7 +168,7 @@ $sections = [
     <!-- Icons -->
     <div class="grid-item ds-section" data-span="1/1" id="icons">
       <h2>Icons</h2>
-      <p class="ds-note">Alle Icons aus <code>snippets/utilities/icon.php</code>, Aufruf: <code>snippet('utilities/icon', ['name' => '…'])</code>.</p>
+      <p class="ds-note">Material Icons (gefüllt, 24px wie in der Goslar App) aus <code>snippets/utilities/icon.php</code>; Social-Logos bleiben Linien. Aufruf: <code>snippet('utilities/icon', ['name' => '…'])</code>.</p>
       <div class="ds-icons">
         <?php foreach (DesignSystem::icons() as $icon) : ?>
           <div class="ds-icon">
