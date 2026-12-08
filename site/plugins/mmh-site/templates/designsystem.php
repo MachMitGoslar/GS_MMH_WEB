@@ -31,14 +31,14 @@ $sections = [
   /* Only for this page (debug systems), not part of the site's stylesheet */
   .ds-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .ds-section { scroll-margin-top: 7rem; padding-top: 2rem; border-top: 1px solid var(--color-dead-pixel-200); }
-  .ds-note { color: var(--color-fg-muted); font-size: var(--typo-size-90); }
+  .ds-note { color: var(--placeholder); font-size: var(--typo-size-90); }
   .ds-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
   .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 0.375rem; }
   .ds-swatch { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.6875rem; line-height: 1.2; }
   .ds-swatch__color { height: 2.5rem; border-radius: 0.375rem; border: 1px solid rgb(0 0 0 / 8%); }
   .ds-tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.5rem 1rem; }
   .ds-token { display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.75rem; align-items: center; font-size: var(--typo-size-80); }
-  .ds-token code, .ds-swatch code, .ds-label { font-family: ui-monospace, monospace; font-size: 0.6875rem; color: var(--color-fg-muted); word-break: break-all; }
+  .ds-token code, .ds-swatch code, .ds-label { font-family: ui-monospace, monospace; font-size: 0.6875rem; color: var(--placeholder); word-break: break-all; }
   .ds-token .ds-swatch__color { height: 2.5rem; }
   .ds-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
   .ds-theme { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; padding: 1.25rem; border-radius: 0.75rem; border: 1px solid rgb(0 0 0 / 8%); background: var(--surface-bg, var(--color-white)); color: var(--surface-fg, inherit); }
@@ -70,7 +70,7 @@ $sections = [
     <!-- Farben -->
     <div class="grid-item ds-section" data-span="1/1" id="farben">
       <h2>Farben</h2>
-      <p class="ds-note">Palette und semantische Tokens aus <code>tokens/colors.css</code>. Im Code immer die semantischen Tokens verwenden.</p>
+      <p class="ds-note">Palette aus <code>tokens/colors.css</code>, Rollen aus den App- und Web-Tokens. Im Code immer die Rollen verwenden (<code>--darkText</code>, <code>--surface</code>, <code>--web-primaryText</code> …), Palettenstufen nur, wo es keine Rolle gibt.</p>
       <h3>Palette</h3>
       <?php foreach ($colors['palette'] as $family => $steps) : ?>
         <div class="ds-row">
@@ -85,7 +85,7 @@ $sections = [
           </div>
         </div>
       <?php endforeach ?>
-      <h3 class="mt-5">Semantische Tokens</h3>
+      <h3 class="mt-5">Grundfarben</h3>
       <div class="ds-tokens">
         <?php foreach ($colors['semantic'] as $token => $value) : ?>
           <?php $isShadow = str_starts_with($token, '--shadow-'); ?>

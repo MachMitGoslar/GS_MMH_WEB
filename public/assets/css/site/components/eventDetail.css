@@ -34,8 +34,8 @@
   color: var(--color-dead-pixel-1300);
 
   &[data-tone='critical'] {
-    background: #fdecec;
-    color: #8a1f1f;
+    background: var(--errorRgba);
+    color: var(--error);
   }
 
   &[data-tone='warning'] {
@@ -77,7 +77,7 @@
   gap: 0.25rem;
   margin-top: 0.25rem;
   font-size: var(--typo-size-80);
-  color: var(--color-fg-brand-primary);
+  color: var(--web-primaryText);
 
   &:hover {
     text-decoration: underline;
@@ -131,7 +131,7 @@
   font-size: var(--typo-size-90);
 
   &:hover {
-    border-color: var(--color-fg-brand-primary);
+    border-color: var(--web-primaryText);
   }
 }
 
@@ -200,7 +200,7 @@
     overflow-wrap: anywhere;
 
     &:hover {
-      color: var(--color-fg-brand-primary);
+      color: var(--web-primaryText);
     }
   }
 }

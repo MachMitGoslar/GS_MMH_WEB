@@ -2,7 +2,7 @@
    The card keeps its own white fill and text color on highlighted rows. */
 
 .c-testimonial {
-  --testimonial-ink: var(--color-fg-default);
+  --testimonial-ink: var(--darkText);
 
   display: flex;
   flex-direction: column;
@@ -10,10 +10,10 @@
   height: 100%;
   margin: 0;
   padding: 1.5rem 1rem 2rem;
-  border: 1px solid rgb(0 0 0 / 10%);
+  border: 1px solid var(--shadowRgba);
   border-radius: 0.5rem;
-  background: #fff;
-  color: var(--color-fg-default);
+  background: var(--surface);
+  color: var(--darkText);
   overflow: hidden;
   overflow-wrap: anywhere;
 
@@ -83,7 +83,7 @@
   height: 3rem;
   border-radius: 50%;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
 
   & img {
     width: 100%;
@@ -109,5 +109,5 @@
 }
 
 .c-testimonial__role {
-  color: var(--color-fg-muted);
+  color: var(--placeholder);
 }

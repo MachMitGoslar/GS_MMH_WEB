@@ -18,13 +18,13 @@
 }
 
 .newsletter-unsubscribe__notice[data-type='success'] {
-  background: var(--color-state-success-soft-bg);
-  color: var(--color-state-success-soft-fg);
+  background: var(--color-pastel-green-100);
+  color: var(--color-pastel-green-1100);
 }
 
 .newsletter-unsubscribe__notice[data-type='error'] {
-  background: var(--color-state-error-soft-bg);
-  color: var(--color-state-error-soft-fg);
+  background: var(--color-ferocious-100);
+  color: var(--color-ferocious-1100);
 }
 
 .newsletter-unsubscribe__intro {

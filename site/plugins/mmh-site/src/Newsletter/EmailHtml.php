@@ -87,6 +87,7 @@ final class EmailHtml
             'tag' => "\u{1F3F7}",
             'camera' => "\u{1F4F7}",
             'download' => "\u{2B07}",
+            'cloud-download' => "\u{2B07}",
             'arrow-left' => "\u{2190}",
             'arrow-right' => "\u{2192}",
         ];
@@ -150,9 +151,9 @@ final class EmailHtml
                 return '<table role="presentation" align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;margin:0 auto 40px;">'
                     . '<tr>'
                     . '<td align="center" style="text-align:center;">'
-                    . '<table role="presentation" class="newsletter-cover-email" align="center" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#5d4e37" style="width:600px;max-width:600px;margin:0 auto;background:#5d4e37;background-color:#5d4e37;border-collapse:collapse;table-layout:fixed;">'
+                    . '<table role="presentation" class="newsletter-cover-email" align="center" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#392a01" style="width:600px;max-width:600px;margin:0 auto;background:#392a01;background-color:#392a01;border-collapse:collapse;table-layout:fixed;">'
                     . '<tr>'
-                    . '<td align="center" bgcolor="#5d4e37" style="background:#5d4e37;background-color:#5d4e37;text-align:center;padding:72px 20px;">'
+                    . '<td align="center" bgcolor="#392a01" style="background:#392a01;background-color:#392a01;text-align:center;padding:72px 20px;">'
                     . '<table role="presentation" align="center" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;margin:0 auto;border-collapse:collapse;">'
                     . '<tr><td align="center" style="text-align:center;">'
                     . $matches[1]
@@ -259,7 +260,7 @@ final class EmailHtml
       max-width: none;
       margin: 0 auto;
       overflow-x: hidden;
-      background: var(--color-white, #fff);
+      background: var(--surface);
     }
 
     body.newsletter-mobile-export .main {
@@ -361,15 +362,13 @@ final class EmailHtml
     body.newsletter-mobile-export .newsletter-static-map {
       min-height: 220px;
       border-radius: var(--border-radius-4);
-      background:
-        linear-gradient(135deg, rgb(251 198 46 / 20%), rgb(93 78 55 / 16%)),
-        var(--color-dead-pixel-100, #f4f4f4);
-      border: 1px solid var(--color-dead-pixel-300, #ddd);
+      background: var(--gray20);
+      border: 1px solid var(--gray40);
       display: grid;
       place-items: center;
       gap: var(--size-3);
       text-align: center;
-      color: var(--color-dead-pixel-1200, #333);
+      color: var(--darkText);
       padding: var(--size-5);
     }
 
@@ -380,7 +379,7 @@ final class EmailHtml
     }
 
     body.newsletter-mobile-export .timeline-container {
-      border-left: 2px solid #fbc62e !important;
+      border-left: 2px solid #ab7c00 !important;
       margin-left: 18px !important;
       padding-left: 28px !important;
       position: relative !important;
@@ -538,37 +537,37 @@ final class EmailHtml
     public static function inlineCriticalEmailStyles(string $html): string
     {
         $classStyles = [
-            'main' => 'display:block;width:100%;max-width:600px;margin:0 auto;overflow:hidden;background:#ffffff;color:#1f1f1f;font-family:Arial,Helvetica,sans-serif;line-height:1.45;',
-            'newsletter-cover' => 'display:block;width:100%;max-width:600px;min-height:0;background:#5d4e37;color:#ffffff;text-align:center;padding:72px 20px;margin:0 auto 40px;box-sizing:border-box;',
+            'main' => 'display:block;width:100%;max-width:600px;margin:0 auto;overflow:hidden;background:#ffffff;color:#141414;font-family:Arial,Helvetica,sans-serif;line-height:1.45;',
+            'newsletter-cover' => 'display:block;width:100%;max-width:600px;min-height:0;background:#392a01;color:#ffffff;text-align:center;padding:72px 20px;margin:0 auto 40px;box-sizing:border-box;',
             'newsletter-cover-content' => 'display:block;width:100%;max-width:560px;margin:0 auto;text-align:center;',
             'newsletter-logo' => 'display:block;width:180px;max-width:180px;height:auto;margin:0 auto 48px;',
             'newsletter-title' => 'display:block;color:#ffffff !important;font-size:34px;line-height:1.1;font-weight:700;margin:0 0 24px;text-align:center;text-shadow:0 2px 4px rgba(0,0,0,.35);',
-            'newsletter-date' => 'display:block;color:#fbc62e !important;font-size:24px;line-height:1.2;font-weight:700;margin:0;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.35);',
+            'newsletter-date' => 'display:block;color:#fcce4c !important;font-size:24px;line-height:1.2;font-weight:700;margin:0;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.35);',
             'content' => 'display:block;width:100%;max-width:600px;margin:0 auto 48px;padding:0 20px;box-sizing:border-box;',
             'grid' => 'display:block;width:100%;box-sizing:border-box;',
             'grid-item' => 'display:block;width:100%;box-sizing:border-box;margin:0 0 20px;',
-            'newsletter-author-section' => 'display:block;background:#4a4a4a;color:#ffffff;border-radius:16px;padding:28px;margin:0 0 24px;box-sizing:border-box;',
+            'newsletter-author-section' => 'display:block;background:#392a01;color:#ffffff;border-radius:24px;padding:28px;margin:0 0 24px;box-sizing:border-box;',
             'newsletter-author-content' => 'display:block;width:100%;',
             'newsletter-author-profile' => 'display:block;width:100%;margin:0 0 20px;text-align:left;',
             'author-avatar' => 'display:block;width:64px;max-width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 16px 12px 0;',
             'author-name' => 'display:block;color:#ffffff;font-size:20px;line-height:1.25;font-weight:700;margin:0 0 4px;',
             'author-role' => 'display:block;color:#dddddd;font-size:13px;line-height:1.3;margin:0;',
             'newsletter-author-message' => 'display:block;color:#ffffff;font-size:16px;line-height:1.55;margin:0;',
-            'c-newsletter-teaser' => 'display:block;width:100%;background:#4a4a4a;color:#ffffff;border-radius:16px;padding:28px;margin:0 0 24px;box-sizing:border-box;',
+            'c-newsletter-teaser' => 'display:block;width:100%;background:#392a01;color:#ffffff;border-radius:24px;padding:28px;margin:0 0 24px;box-sizing:border-box;',
             'color-fg-light' => 'color:#ffffff !important;',
-            'weekly-calendar' => 'display:block;width:100%;background:#ffffff;border:1px solid #dddddd;border-radius:16px;padding:24px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.08);',
+            'weekly-calendar' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:24px;box-sizing:border-box;box-shadow:0 6px 8px rgba(188,187,193,.4);',
             'calendar-grid' => 'display:block;width:100%;',
             'calendar-day' => 'display:block;width:100%;margin:0 0 18px;',
-            'calendar-day-label' => 'display:block;background:#c58b00;color:#ffffff;border-radius:8px;padding:10px 12px;font-weight:700;text-align:center;margin:0 0 10px;',
-            'calendar-event' => 'display:block;background:#fff6d9;border-left:4px solid #d69a00;border-radius:8px;padding:12px;margin:0 0 10px;box-sizing:border-box;',
+            'calendar-day-label' => 'display:block;background:#866811;color:#ffffff;border-radius:8px;padding:10px 12px;font-weight:700;text-align:center;margin:0 0 10px;',
+            'calendar-event' => 'display:block;background:#fff9e9;border-left:4px solid #ab7c00;border-radius:8px;padding:12px;margin:0 0 10px;box-sizing:border-box;',
             'newsletter-months-grid' => 'display:block;width:100%;',
             'newsletter-month-item' => 'display:block;width:100%;margin:0 0 28px;',
             'events-list' => 'display:block;width:100%;list-style:none;margin:0;padding:0;',
-            'eventsListItem' => 'display:block;width:100%;background:#ffffff;border:1px solid #dddddd;border-left:4px solid #d69a00;border-radius:12px;padding:18px;margin:0 0 16px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.06);',
+            'eventsListItem' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:18px;margin:0 0 16px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.06);',
             'newsletter-grid' => 'display:block;width:100%;list-style:none;margin:0;padding:0;',
-            'c-newsletterTeaserCard' => 'display:block;width:100%;background:#ffffff;border:1px solid #dddddd;border-radius:12px;overflow:hidden;margin:0 0 28px;padding:0 0 24px;box-sizing:border-box;',
-            'c-newsletterEntryCard' => 'display:block;width:100%;background:#ffffff;border:1px solid #dddddd;border-radius:12px;overflow:hidden;margin:0 0 28px;padding:0 0 24px;box-sizing:border-box;',
-            'c-projectUpdateTeaser-card' => 'display:block;width:100%;background:#ffffff;border:1px solid #dddddd;border-radius:12px;overflow:hidden;margin:0 0 20px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.08);',
+            'c-newsletterTeaserCard' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;overflow:hidden;margin:0 0 28px;padding:0 0 24px;box-sizing:border-box;',
+            'c-newsletterEntryCard' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;overflow:hidden;margin:0 0 28px;padding:0 0 24px;box-sizing:border-box;',
+            'c-projectUpdateTeaser-card' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;overflow:hidden;margin:0 0 20px;box-sizing:border-box;box-shadow:0 6px 8px rgba(188,187,193,.4);',
             'c-card__inner' => 'display:block;width:100%;',
             'c-card__media' => 'display:block;width:100%;',
             'c-card__image' => 'display:block;width:100%;',
@@ -580,18 +579,20 @@ final class EmailHtml
             'c-fact' => 'display:block;margin:0 0 12px;',
             'c-fact__icon' => 'display:inline-block;vertical-align:middle;margin:0 10px 0 0;',
             'c-fact__body' => 'display:inline-block;vertical-align:middle;',
-            'c-fact__label' => 'display:block;font-size:12px;line-height:1.3;color:#666666;text-transform:uppercase;',
-            'c-fact__value' => 'color:#1f1f1f;font-size:16px;',
-            'c-badge' => 'display:inline-block;background:#fbc62e;color:#1f1f1f;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1.2;',
-            'timeline-container' => 'display:block;width:100%;border-left:2px solid #fbc62e;margin:0 0 0 18px;padding:0 0 0 28px;box-sizing:border-box;position:relative;',
+            'c-fact__label' => 'display:block;font-size:12px;line-height:1.3;color:#5e5e5d;text-transform:uppercase;',
+            'c-fact__value' => 'color:#141414;font-size:16px;',
+            'c-badge' => 'display:inline-block;background:#fcce4c;color:#141414;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1.2;',
+            'timeline-container' => 'display:block;width:100%;border-left:2px solid #ab7c00;margin:0 0 0 18px;padding:0 0 0 28px;box-sizing:border-box;position:relative;',
             'timeline-item' => 'display:block;width:100%;min-height:0;margin:0 0 24px;padding:0;box-sizing:border-box;position:relative;',
             'timeline-item__container' => 'display:block;width:100%;max-width:none;position:relative;text-align:left;',
-            'timeline-content' => 'display:block;width:100%;max-width:none;background:#ffffff;border:1px solid #dddddd;border-radius:12px;padding:20px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.08);text-align:left;margin:0;',
+            'timeline-content' => 'display:block;width:100%;max-width:none;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:20px;box-sizing:border-box;box-shadow:0 6px 8px rgba(188,187,193,.4);text-align:left;margin:0;',
             'timeline-image' => 'display:block;width:96px;height:96px;margin:0 0 12px;position:static;overflow:hidden;border-radius:999px;',
             'timeline-connector' => 'display:none;width:0;height:0;overflow:hidden;',
-            'timeline-date' => 'display:block;color:#c58b00;font-size:18px;line-height:1.25;font-weight:700;margin:0 0 8px;',
-            'timeline-text' => 'display:block;color:#1f1f1f;font-size:16px;line-height:1.45;margin:0;',
-            'newsletter-static-map' => 'display:block;min-height:180px;background:#f7f0dc;border:1px solid #dddddd;border-radius:12px;text-align:center;padding:32px 20px;box-sizing:border-box;color:#1f1f1f;',
+            'timeline-date' => 'display:block;color:#866811;font-size:18px;line-height:1.25;font-weight:700;margin:0 0 8px;',
+            'timeline-text' => 'display:block;color:#141414;font-size:16px;line-height:1.45;margin:0;',
+            // Button „invert“ wie auf der Website: Fläche weiß, Goldkontur, Titel web-primaryText
+            'gs-c-btn' => 'display:inline-block;background:#ffffff;color:#866811 !important;border:2px solid #ab7c00;border-radius:8px;padding:8px 16px;font-size:15px;line-height:1.3;font-weight:700;text-decoration:none;',
+            'newsletter-static-map' => 'display:block;min-height:180px;background:#f5f5f5;border:1px solid #dbdbe6;border-radius:24px;text-align:center;padding:32px 20px;box-sizing:border-box;color:#141414;',
             'newsletter-static-map__pin' => 'display:block;width:48px;max-width:48px;height:48px;margin:0 auto 12px;',
         ];
 
@@ -602,10 +603,10 @@ final class EmailHtml
         $tagStyles = [
             'figure' => 'display:block;margin:0;',
             'h1' => 'font-family:Arial,Helvetica,sans-serif;',
-            'h2' => 'display:block;font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2;font-weight:700;color:#1f1f1f;margin:0 0 20px;',
+            'h2' => 'display:block;font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:1.2;font-weight:700;color:#141414;margin:0 0 20px;',
             'h3' => 'font-family:Arial,Helvetica,sans-serif;',
             'h4' => 'font-family:Arial,Helvetica,sans-serif;',
-            'p' => 'font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;margin:0 0 12px;color:#1f1f1f;',
+            'p' => 'font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;margin:0 0 12px;color:#141414;',
             'a' => 'color:inherit;',
             'img' => 'max-width:100%;height:auto;',
             'td' => 'font-family:Arial,Helvetica,sans-serif;',
@@ -624,7 +625,7 @@ final class EmailHtml
         $html = self::appendInlineStyleToClass(
             $html,
             'newsletter-date',
-            'color:#fbc62e !important;text-align:center;font-size:24px;line-height:1.2;font-weight:700;margin:0;',
+            'color:#fcce4c !important;text-align:center;font-size:24px;line-height:1.2;font-weight:700;margin:0;',
         );
         $html = self::appendInlineStyleToClass(
             $html,

@@ -15,7 +15,19 @@
     "selector-class-pattern": null,
     "custom-property-pattern": null,
     "block-no-redundant-nested-style-rules": null,
-    "media-feature-name-value-no-unknown": null
+    "media-feature-name-value-no-unknown": null,
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(color|background|background-color|border|border-color|border-top|border-right|border-bottom|border-left|outline|outline-color|fill|stroke|box-shadow|text-decoration-color|accent-color|caret-color)$/": [
+          "/#[0-9a-fA-F]{3,8}\\b/",
+          "/\\b(rgba?|hsla?)\\(/",
+          "/^(white|black|red|gray|grey)$/"
+        ]
+      },
+      {
+        "message": "Feste Farbwerte nur in design-system/tokens/. Hier ein Token verwenden (z. B. var(--darkText), var(--surface), var(--shadow-card))."
+      }
+    ]
   },
   "ignoreFiles": [
     "node_modules/**/*",
@@ -25,5 +37,13 @@
     "**/*.min.css",
     "public/media/**",
     "site/plugins/**"
+  ],
+  "overrides": [
+    {
+      "files": ["public/assets/css/design-system/tokens/**/*.css"],
+      "rules": {
+        "declaration-property-value-disallowed-list": null
+      }
+    }
   ]
 }

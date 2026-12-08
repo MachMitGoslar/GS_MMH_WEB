@@ -20,7 +20,7 @@
 }
 
 [data-theme='project'] {
-  --surface-bg: var(--color-project, var(--color-bg-brand-primary));
+  --surface-bg: var(--color-project, var(--color-ripe-mango-1300));
   --surface-fg: var(--color-project-on, var(--color-white));
 }
 

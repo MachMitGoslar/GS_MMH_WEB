@@ -65,9 +65,9 @@
   margin-left: -0.625rem;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #fff;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
-  background: #fff;
+  border: 3px solid var(--surface);
+  box-shadow: var(--shadow-chip);
+  background: var(--surface);
 
   &:first-child {
     margin-left: 0;
@@ -87,10 +87,10 @@
 .c-avatar-stack__more {
   margin-left: 0.25rem;
   padding: 0.25rem 0.5rem;
-  background: #fff;
+  background: var(--surface);
   border-radius: 1rem;
-  color: var(--color-fg-muted);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  color: var(--placeholder);
+  box-shadow: var(--shadow-chip);
 }
 
 /* Reveal animation, triggered by avatar-stack.js */

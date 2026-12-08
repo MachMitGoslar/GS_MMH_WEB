@@ -5,7 +5,7 @@ blockquote {
   font-weight: 400;
   line-height: 1.5;
   padding-left: 1rem;
-  border-left: solid var(--color-fg-brand-primary) 2px;
+  border-left: solid var(--web-primaryText) 2px;
   position: relative;
 
   &::before {
@@ -16,7 +16,7 @@ blockquote {
     inset-block: -50%;
     aspect-ratio: 1;
     border-radius: 1e3px;
-    background: #0ff2;
+    background: color-mix(in srgb, var(--yellow) 13%, transparent);
     filter: blur(25px);
   }
 

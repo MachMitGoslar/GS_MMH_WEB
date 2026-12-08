@@ -61,7 +61,8 @@
   opacity: 0.9;
 }
 
-.c-page-title[data-tone='inverse'] .c-page-title__eyebrow {
+.c-page-title[data-tone='inverse'] .c-page-title__eyebrow,
+.c-page-title[data-tone='inverse'] .c-page-title__subtitle {
   color: inherit;
 }
 

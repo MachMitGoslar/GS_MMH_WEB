@@ -31,11 +31,9 @@
 /* Project color: falls back to the primary brand color unless a project
    sets its own (see templates/project.php). */
 :root {
-  --color-project: var(--color-bg-brand-primary); /* surfaces */
+  --color-project: var(--color-ripe-mango-1300); /* surfaces */
   --color-project-on: var(--color-dead-pixel-10); /* text on surfaces */
-  --color-project-ink: var(
-    --color-fg-brand-primary
-  ); /* text/borders on white */
+  --color-project-ink: var(--web-primaryText); /* text/borders on white */
 }
 
 /* Default (non-highlighted) rows sit flush with the parent column */
@@ -63,7 +61,7 @@
 }
 
 .project-layout-grid[data-highlight='primary'] {
-  background: var(--color-bg-brand-primary);
+  background: var(--color-ripe-mango-1300);
   color: var(--color-dead-pixel-10);
 }
 
@@ -83,7 +81,7 @@
 .project-layout-grid[data-highlight='dark'] .c-card,
 .project-layout-grid[data-highlight='primary'] .c-card,
 .project-layout-grid[data-highlight='project'] .c-card {
-  color: var(--color-fg-default);
+  color: var(--darkText);
 }
 
 /* Consecutive rows sharing the same highlight merge into one continuous

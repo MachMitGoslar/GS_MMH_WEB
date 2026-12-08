@@ -10,7 +10,7 @@
 
   /* same date color everywhere */
   & time {
-    color: var(--color-fg-muted);
+    color: var(--placeholder);
   }
 }
 

@@ -23,13 +23,13 @@
 }
 
 .newsletter-subscribe-form__feedback[data-success='true'] {
-  background: var(--color-state-success-soft-bg);
-  color: var(--color-state-success-soft-fg);
+  background: var(--color-pastel-green-100);
+  color: var(--color-pastel-green-1100);
 }
 
 .newsletter-subscribe-form__feedback[data-success='false'] {
-  background: var(--color-state-error-soft-bg);
-  color: var(--color-state-error-soft-fg);
+  background: var(--color-ferocious-100);
+  color: var(--color-ferocious-1100);
 }
 
 .newsletter-subscribe-form[data-submitted='true']
@@ -74,16 +74,16 @@
 
 .newsletter-subscribe-feedback[data-type='success'],
 .newsletter-subscribe-page-feedback[data-type='success'] {
-  color: var(--color-state-success-soft-fg);
-  background: var(--color-state-success-soft-bg);
-  border: 1px solid var(--color-state-success-border);
+  color: var(--color-pastel-green-1100);
+  background: var(--color-pastel-green-100);
+  border: 1px solid var(--color-pastel-green-300);
 }
 
 .newsletter-subscribe-feedback[data-type='error'],
 .newsletter-subscribe-page-feedback[data-type='error'] {
-  color: var(--color-state-error-soft-fg);
-  background: var(--color-state-error-soft-bg);
-  border: 1px solid var(--color-state-error-border);
+  color: var(--color-ferocious-1100);
+  background: var(--color-ferocious-100);
+  border: 1px solid var(--color-ferocious-300);
 }
 
 /* Entry modal — base styles via gs-c-modal, only overrides here */

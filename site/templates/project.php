@@ -59,10 +59,10 @@
       height: 3.25rem;
       margin: 0;
       padding: 0.5rem 1rem;
-      border: 2px solid var(--color-fg-brand-primary);
+      border: 2px solid var(--web-primaryText);
       border-radius: 1.1rem;
       background: var(--color-white);
-      color: var(--color-fg-brand-primary);
+      color: var(--web-primaryText);
       font-size: 1.35rem;
       font-weight: 700;
       line-height: 1;

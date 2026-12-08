@@ -17,7 +17,7 @@
   border-radius: 50%;
 
   /* same colors as the icon of a fact (design-system/components/fact.css) */
-  background: var(--color-fg-brand-primary);
+  background: var(--web-primaryText);
   color: var(--color-white);
   transition: all 0.2s ease;
 
@@ -41,7 +41,7 @@
 
   .section-subtitle {
     /* font-size: var(--typo-size-100);
-    color: var(--color-black-70); */
+    color: var(--color-dead-pixel-1100); */
     text-align: center;
     margin-bottom: 2rem;
     max-width: 600px;
@@ -128,7 +128,7 @@
         gap: 0.75rem;
         margin-bottom: 1rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid var(--color-grey-200);
+        border-bottom: 1px solid var(--color-dead-pixel-200);
 
         svg {
           color: var(--color-ripe-mango-800);
@@ -171,7 +171,7 @@
   .description-content {
     font-size: var(--typo-size-100);
     line-height: var(--typo-line-height-regular);
-    color: var(--color-black-85);
+    color: var(--color-dead-pixel-1400);
 
     p {
       margin-bottom: 1rem;

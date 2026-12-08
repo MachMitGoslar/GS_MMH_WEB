@@ -253,7 +253,7 @@
 .main--events .events-calendar-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(14 18 28 / 58%);
+  background: var(--overlayRgba);
   backdrop-filter: blur(6px);
 }
 
@@ -263,8 +263,8 @@
   width: min(100%, 26rem);
   padding: 1.35rem;
   border-radius: 1.6rem;
-  background: #fff;
-  box-shadow: 0 26px 60px rgb(8 14 26 / 24%);
+  background: var(--surface);
+  box-shadow: var(--web-shadow-dialog);
 }
 
 .main--events .events-calendar-modal__header {
@@ -288,7 +288,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  background: #f2f4f8;
+  background: var(--gray20);
   color: var(--events-ink-soft);
   font-size: 1.45rem;
   font-weight: 700;
@@ -306,7 +306,7 @@
 }
 
 .main--events .events-calendar-modal__weekdays span {
-  color: #9aa3b5;
+  color: var(--gray60);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -324,7 +324,7 @@
 }
 
 .main--events .events-calendar-modal__day[data-current-month='false'] {
-  color: #c5cbd7;
+  color: var(--gray50);
 }
 
 .main--events .events-calendar-modal__day[data-selected='true'] span {
@@ -334,7 +334,7 @@
   height: 2.3rem;
   border-radius: 0.8rem;
   background: var(--events-accent);
-  color: #fff;
+  color: var(--lightestText);
   font-weight: 700;
 }
 
@@ -344,7 +344,7 @@
   width: 0.22rem;
   height: 0.22rem;
   border-radius: 999px;
-  background: #ff6b6b;
+  background: var(--negative);
   font-style: normal;
 }
 
@@ -356,7 +356,7 @@
   padding: 0.85rem 1rem;
   border-radius: 999px;
   background: var(--events-accent);
-  color: #fff;
+  color: var(--lightestText);
   font-weight: 700;
   text-decoration: none;
 }
