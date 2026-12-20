@@ -19,6 +19,7 @@ $sections = [
     'farbwelten' => 'Farbwelten',
     'typografie' => 'Typografie',
     'abstaende' => 'Abstände & Raster',
+    'layout' => 'Layout',
     'icons' => 'Icons',
     'bausteine' => 'Bausteine',
     'bloecke' => 'Blöcke',
@@ -51,6 +52,7 @@ $sections = [
   .ds-atoms { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
   .ds-avatar { display: inline-flex; width: 4rem; height: 4rem; overflow: hidden; border-radius: 50%; }
   .ds-type > :last-child { min-width: 0; overflow-wrap: anywhere; }
+  .ds-demo { padding: 1rem; border: 1px dashed var(--color-dead-pixel-300); border-radius: var(--web-radius-tile); }
   .ds-space__bar { max-width: 100%; }
   @media (width < 600px) {
     /* Beschriftung über den Inhalt statt daneben, damit nichts überläuft */
@@ -172,6 +174,37 @@ $sections = [
     <?php foreach (['1/1', '1/2', '1/2', '1/3', '2/3', '1/4', '3/4', '1/3', '1/3', '1/3'] as $span) : ?>
       <div class="grid-item" data-span="<?= $span ?>"><div class="ds-span">data-span="<?= $span ?>"</div></div>
     <?php endforeach ?>
+
+    <!-- Layout-Primitive -->
+    <div class="grid-item ds-section" data-span="1/1" id="layout">
+      <div class="l-stack">
+        <h2>Layout</h2>
+        <p class="ds-note l-prose">Layout-Primitive aus <code>layout/primitives.css</code>. Sie regeln nur Anordnung, ohne Farbe und ohne Außenabstand der Kinder. Umbrüche nur bei 600, 960 und 1280 px; Abstände über die Tokens <code>--web-stack</code>, <code>--web-gutter</code>, <code>--web-section</code>.</p>
+
+        <h3><code>l-stack</code></h3>
+        <p class="ds-note">Untereinander mit festem Abstand (<code>--stack</code>, Standard 16 px; <code>l-stack--tight</code> 8 px, <code>l-stack--loose</code> 32 px).</p>
+        <div class="l-stack ds-demo"><span class="ds-span">eins</span><span class="ds-span">zwei</span><span class="ds-span">drei</span></div>
+
+        <h3><code>l-cluster</code></h3>
+        <p class="ds-note">Nebeneinander, bricht um. Für Chips, Buttons, Meta-Zeilen.</p>
+        <div class="l-cluster ds-demo"><?php foreach (['Alle', 'Digitale Stadt', 'Klima & Nachhaltigkeit', 'Ehrenamt', 'Kultur'] as $label) : ?><?php snippet('utilities/chip', ['label' => $label]) ?><?php endforeach ?></div>
+
+        <h3><code>l-grid</code></h3>
+        <p class="ds-note">Automatisches Raster; Spalten entstehen aus der Mindestbreite <code>--grid-min</code> (Standard 18rem), ohne Umbruchpunkte.</p>
+        <div class="l-grid ds-demo" style="--grid-min: 12rem"><?php for ($i = 1; $i <= 6; $i++) : ?><span class="ds-span">Kachel <?= $i ?></span><?php endfor ?></div>
+
+        <h3><code>l-split</code></h3>
+        <p class="ds-note">Inhalt und Seitenleiste; unter 960 px untereinander, Seitenleiste danach.</p>
+        <div class="l-split ds-demo"><span class="ds-span">Inhalt</span><span class="ds-span">Seitenleiste</span></div>
+
+        <h3><code>l-scroller</code></h3>
+        <p class="ds-note">Waagrechte Leiste zum Wischen, rastet am Anfang jedes Elements ein. Für Filter und Tagesleisten auf dem Handy.</p>
+        <div class="l-scroller ds-demo"><?php for ($i = 20; $i <= 31; $i++) : ?><span class="ds-span" style="min-width: 4rem"><?= $i ?>. Dez</span><?php endfor ?></div>
+
+        <h3><code>l-container</code>, <code>l-prose</code>, <code>l-section</code></h3>
+        <p class="ds-note l-prose">Seitenbreite mit fließendem Rand (<code>--web-content-max</code> + <code>--web-gutter</code>), Lesebreite für Fließtext (<code>--web-measure</code>, etwa 70 Zeichen) und Abschnitt mit fließendem Abstand oben und unten (<code>--web-section</code>, 48–96 px).</p>
+      </div>
+    </div>
 
     <!-- Icons -->
     <div class="grid-item ds-section" data-span="1/1" id="icons">

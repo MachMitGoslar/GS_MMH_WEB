@@ -2,6 +2,10 @@
  * Web-Tokens: Ergänzungen nur für die Website (Präfix web-).
  * Quelle: Design-System-Artifact „MachMit!Haus Web“ (tokens.json). Werte dort ändern, nicht hier.
  * Umbrüche (web-bp-*) dienen nur der Dokumentation: Media Queries können keine Variablen lesen.
+ *
+ * Fundament (Phase 7): Abstände, Radien, Ebenen und Umbrüche haben je eine kleine,
+ * feste Auswahl. Neue Regeln nutzen nur diese Rollen; die älteren Skalen
+ * (--size-*, --border-radius-*, --typo-size-*) laufen mit den Phasen 8–9 aus.
  */
 
 :root {
@@ -14,25 +18,39 @@
   --web-status-review-text: var(--color-violaceous-greti-1200);
   --web-logo-gold: #b09c41;
 
-  /* Abstände */
+  /* Abstände: neun Stufen, die App liefert 4–24, die Website ergänzt 32–96 */
   --web-space-32: 32px;
   --web-space-48: 48px;
   --web-space-64: 64px;
   --web-space-96: 96px;
 
+  /* Fließende Abstände: Seitenrand und Abstand zwischen Abschnitten */
+  --web-gutter: clamp(16px, 4vw, 32px);
+  --web-section: clamp(48px, 8vw, 96px);
+
+  /* Abstand zwischen Elementen in einem Stapel (l-stack) */
+  --web-stack: var(--space-16);
+
+  /* Radien: genau drei Rollen */
+  --web-radius-tile: var(--radius-12);
+  --web-radius-card: var(--radius-24);
+  --web-radius-pill: 999px;
+
   /* Schatten */
   --web-shadow-card-hover: 0 10px 16px rgb(188 187 193 / 60%);
   --web-shadow-dialog: 0 12px 32px rgb(20 20 20 / 24%);
+
+  /* Ebene: der einzige Schatten für neue Regeln. Nur was über der Seite
+     schwebt (Dialog, Menü, Popup, Toast); Karten auf der Seite sind flach. */
+  --web-elevation-overlay: var(--web-shadow-dialog);
 
   /* Größen */
   --web-header-height: 64px;
   --web-content-max: 1328px;
   --web-measure: 720px;
 
-  /* Umbrüche */
-  --web-bp-sm: 490px;
-  --web-bp-md: 768px;
-  --web-bp-nav: 960px;
-  --web-bp-lg: 1040px;
-  --web-bp-xl: 1440px;
+  /* Umbrüche: drei Stufen, mobil zuerst. Dazwischen regeln clamp() und Raster. */
+  --web-bp-sm: 600px;
+  --web-bp-md: 960px;
+  --web-bp-lg: 1280px;
 }

@@ -27,6 +27,24 @@
       {
         "message": "Feste Farbwerte nur in design-system/tokens/. Hier ein Token verwenden (z. B. var(--darkText), var(--surface), var(--shadow-card))."
       }
+    ],
+    "media-feature-name-value-allowed-list": [
+      {
+        "width": ["/^(600|960|1280)px$/"]
+      },
+      {
+        "severity": "warning",
+        "message": "Umbrüche nur bei 600, 960 oder 1280 px (tokens/web.css). Dazwischen clamp() oder l-grid verwenden."
+      }
+    ],
+    "declaration-property-value-allowed-list": [
+      {
+        "box-shadow": ["none", "/^var\\(--web-elevation-overlay\\)$/"]
+      },
+      {
+        "severity": "warning",
+        "message": "Schatten nur für Ebenen über der Seite: var(--web-elevation-overlay). Karten sind flach (Rand oder Tonfläche)."
+      }
     ]
   },
   "ignoreFiles": [
@@ -43,6 +61,35 @@
       "files": ["public/assets/css/design-system/tokens/**/*.css"],
       "rules": {
         "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": ["public/assets/css/design-system/layout/primitives.css"],
+      "rules": {
+        "media-feature-name-value-allowed-list": [
+          {
+            "width": ["/^(600|960|1280)px$/"]
+          },
+          {
+            "message": "Umbrüche nur bei 600, 960 oder 1280 px."
+          }
+        ],
+        "declaration-property-value-allowed-list": [
+          {
+            "box-shadow": ["none", "/^var\\(--web-elevation-overlay\\)$/"]
+          },
+          {
+            "message": "Primitive haben keinen Schatten."
+          }
+        ],
+        "declaration-property-unit-disallowed-list": [
+          {
+            "/^margin(-top|-bottom|-block.*)?$/": ["px", "rem", "em"]
+          },
+          {
+            "message": "Primitive setzen Abstände über gap oder Tokens, nie mit festen Werten."
+          }
+        ]
       }
     }
   ]
