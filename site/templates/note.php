@@ -11,34 +11,26 @@
 <?php snippet('layout/header'); ?>
 
 <main class="main">
-  <article class="note-article">
+  <article class="note-article l-page" data-template="article">
 
-    <div class="mb-4">
-      <?= snippet('sections/hero', ['placeholder' => true]) ?>
-    </div>
-
-    <section class="grid content mb-5">
-      <div class="grid-item" data-span="1/1">
-        <?php snippet('utilities/page-title', [
-            'title' => $page->title()->html(),
-            'subtitle' => $page->headline()->isNotEmpty() ? $page->headline()->html() : null,
-            'before' => function () use ($page) {
-                ?>
-                <?php snippet('utilities/meta-line', slots: true) ?>
-                  <?php slot('start') ?>
-                    <?php foreach ($page->tags()->split() as $tag) : ?>
-                        <?php snippet('utilities/chip', ['label' => esc($tag), 'theme' => 'tag']) ?>
-                    <?php endforeach ?>
-                  <?php endslot() ?>
-                  <?php slot('end') ?>
-                    <time datetime="<?= $page->published('c') ?>" class="type-text-small"><?= $page->published() ?></time>
-                  <?php endslot() ?>
-                <?php endsnippet() ?>
-                <?php
-            },
-        ]) ?>
-      </div>
-    </section>
+    <?php snippet('layout/page-head', [
+        'title' => $page->title()->html(),
+        'subtitle' => $page->headline()->isNotEmpty() ? $page->headline()->html() : null,
+        'before' => function () use ($page) {
+            ?>
+            <?php snippet('utilities/meta-line', slots: true) ?>
+              <?php slot('start') ?>
+                <?php foreach ($page->tags()->split() as $tag) : ?>
+                    <?php snippet('utilities/chip', ['label' => esc($tag), 'theme' => 'tag']) ?>
+                <?php endforeach ?>
+              <?php endslot() ?>
+              <?php slot('end') ?>
+                <time datetime="<?= $page->published('c') ?>" class="type-text-small"><?= $page->published() ?></time>
+              <?php endslot() ?>
+            <?php endsnippet() ?>
+            <?php
+        },
+    ]) ?>
 
     <!-- Author Section -->
     <?php

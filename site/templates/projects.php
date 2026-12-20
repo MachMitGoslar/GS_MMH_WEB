@@ -11,30 +11,20 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main>
+<main class="l-page" data-template="overview">
 
-    <div class="mb-4">
-        <?= snippet('sections/hero') ?>
-    </div>
-
-    <section class="grid content mb-7">
-        <div class="grid-item" data-span="1/1">
-            <?php snippet('utilities/page-title', [
-                'title' => $page->headline()->or($page->title()),
-                'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
-            ]) ?>
-        </div>
-    </section>
-
+    <?php snippet('layout/page-head', [
+        'title' => $page->headline()->or($page->title()),
+        'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
+    ]) ?>
 
     <?php if ($page->show_search()->toBool()) : ?>
-        <section class="content mb-5">
+        <section class="content">
             <?= snippet('blocks/searchbar') ?>
         </section>
     <?php endif; ?>
 
-
-    <section class="grid content mb-7">
+    <section class="grid content">
 
         <?php if ($page->show_active()->toBool()) : ?>
             <section class="grid-item projects-listing" data-span="1/1">

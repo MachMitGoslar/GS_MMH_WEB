@@ -1,0 +1,25 @@
+/* ==========================================
+   Seitenvorlagen: l-page und Seitenkopf
+   l-page ordnet die Abschnitte einer Seite mit einem festen Abstand;
+   Abschnitte setzen keinen eigenen Außenabstand mehr.
+   data-template nennt die Vorlage: overview, detail, article, profile, text.
+   ========================================== */
+
+.l-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--web-space-48);
+  padding-bottom: var(--web-space-48);
+}
+
+.l-page > * {
+  margin-block: 0;
+}
+
+.c-page-head[data-media='none'] .c-page-head__title {
+  padding-top: var(--web-space-48);
+}
+
+.c-page-head[data-media='photo'] .c-page-head__title {
+  padding-top: var(--web-space-32);
+}

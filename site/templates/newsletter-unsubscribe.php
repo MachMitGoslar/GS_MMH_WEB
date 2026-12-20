@@ -45,19 +45,14 @@ if (kirby()->request()->is('POST')) {
 <?php endsnippet() ?>
 <?php snippet('layout/header'); ?>
 
-<main>
-  <div class="mb-4">
-    <?= snippet('sections/hero') ?>
-  </div>
+<main class="l-page" data-template="text">
+  <?php snippet('layout/page-head', [
+      'eyebrow' => 'MachMit!Haus Newsletter',
+      'title' => esc($page->headline()->or('Newsletter abmelden')),
+  ]) ?>
 
   <div class="newsletter-unsubscribe">
   <section class="content newsletter-unsubscribe__content">
-    <div class="mb-4">
-      <?php snippet('utilities/page-title', [
-          'eyebrow' => 'MachMit!Haus Newsletter',
-          'title' => esc($page->headline()->or('Newsletter abmelden')),
-      ]) ?>
-    </div>
 
     <?php if ($status === 'success') : ?>
       <div class="newsletter-unsubscribe__notice" data-type="success">

@@ -13,19 +13,14 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-    <main>
-        <div class="mb-4">
-            <?= snippet('sections/hero') ?>
-        </div>
+    <main class="l-page" data-template="overview">
+        <?php snippet('layout/page-head', [
+            'title' => $page->title(),
+            'subtitle' => $page->subtitle()->isNotEmpty() ? $page->subtitle() : null,
+        ]) ?>
 
         <section>
             <div class="grid content">
-                <div class="grid-item" data-span="1/1">
-                    <?php snippet('utilities/page-title', [
-                        'title' => $page->title(),
-                        'subtitle' => $page->subtitle()->isNotEmpty() ? $page->subtitle() : null,
-                    ]) ?>
-                </div>
 
                 <?php if ($page->intro_text()->isNotEmpty()) : ?>
                 <div class="type-text grid-item" data-span="1/1">

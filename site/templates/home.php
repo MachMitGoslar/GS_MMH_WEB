@@ -9,13 +9,11 @@
 <?php snippet('layout/header'); ?>
 
 
-<main class="main">
+<main class="l-page main" data-template="overview">
 
-    <div class="mb-4">
-        <?=snippet('sections/hero')?>
-    </div>
+    <?php snippet('sections/hero') ?>
 
-    <section class="grid content mb-7">
+    <section class="grid content">
 
         <?php //Welcome Text?>
 
@@ -57,7 +55,7 @@
     </section>
 
     <?php if ($blocks = $page->blocks()?->toBlocks()) : ?>
-        <section class="grid content mb-7">
+        <section class="grid content">
             <?php foreach ($blocks as $block) : ?>
                 <div class="grid-item" data-span="full"><?php snippet('blocks/' . $block->type(), compact('block')) ?></div>
             <?php endforeach ?>

@@ -12,23 +12,15 @@ $archivedProjects = $page->archivedProjects();
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main>
+<main class="l-page" data-template="overview">
 
-    <div class="mb-4">
-        <?= snippet('sections/hero') ?>
-    </div>
-
-    <section class="grid content mb-5">
-        <div class="grid-item" data-span="1/1">
-            <?php snippet('utilities/page-title', [
-                'title' => $page->headline()->or($page->title()),
-                'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
-            ]) ?>
-        </div>
-    </section>
+    <?php snippet('layout/page-head', [
+        'title' => $page->headline()->or($page->title()),
+        'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
+    ]) ?>
 
     <?php if ($page->text()->isNotEmpty()) : ?>
-        <section class="grid content mb-6">
+        <section class="grid content">
             <div class="grid-item" data-span="1/1">
                 <div class="designer">
                     <?php snippet('utilities/layouts', ['layouts' => $page->text()->toLayouts(), 'wrapperClass' => 'grid project-layout-grid']) ?>
@@ -37,7 +29,7 @@ $archivedProjects = $page->archivedProjects();
         </section>
     <?php endif ?>
 
-    <section class="grid content mb-7">
+    <section class="grid content">
         <section class="grid-item projects-listing" data-span="1/1">
 
             <?php if ($activeProjects->count()) : ?>

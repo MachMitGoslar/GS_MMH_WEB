@@ -9,17 +9,16 @@
 <?php snippet('layout/header'); ?>
 
 <main
-    class="main main--events"
+    class="l-page main main--events"
+    data-template="overview"
     data-events-page
     data-active-category="<?= esc($activeCategory) ?>"
     data-today="<?= esc($todayKey) ?>"
     data-selected-day="<?= esc($selectedDay) ?>"
 >
-    <div class="mb-4">
-        <?=snippet('sections/hero')?>
-    </div>
+    <?php snippet('sections/hero') ?>
 
-    <section class="grid content mb-7">
+    <section class="grid content">
         <div class="grid-item p-tb-4" data-span="1/1">
             <div class="events-toolbar mb-3">
                 <div class="events-toolbar__stats">

@@ -8,19 +8,11 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main class="main">
-  <div class="mb-4">
-    <?= snippet('sections/hero') ?>
-  </div>
-
-  <section class="grid content mb-7">
-    <div class="grid-item" data-span="1/1">
-        <?php snippet('utilities/page-title', [
-            'title' => $page->title()->html(),
-            'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline()->html() : null,
-        ]) ?>
-    </div>
-  </section>
+<main class="l-page main" data-template="overview">
+  <?php snippet('layout/page-head', [
+      'title' => $page->title()->html(),
+      'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline()->html() : null,
+  ]) ?>
 
   <!-- Notes Grid -->
   <section class="grid content">

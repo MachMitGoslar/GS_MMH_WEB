@@ -8,22 +8,17 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main class="main">
+<main class="l-page main" data-template="overview">
 
   <!-- Hero Section -->
-  <div class="mb-7">
-    <?= snippet('sections/hero') ?>
-  </div>
+  <?php snippet('layout/page-head', ['title' => $page->headline()->or($page->title())->html()]) ?>
 
   <!-- Content Section -->
-  <section class="grid content mb-7">
+  <section class="grid content">
     
     <!-- Header with Title and Description -->
     <div class="grid-item mb-6" data-span="1/1">
       <div class="newsletter-listing__intro">
-        <div class="mb-4">
-          <?php snippet('utilities/page-title', ['title' => $page->headline()->or($page->title())->html()]) ?>
-        </div>
         
         <?php if ($page->description()->isNotEmpty()) : ?>
           <p class="type-text">
