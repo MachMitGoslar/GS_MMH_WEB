@@ -69,7 +69,7 @@ html {
   line-height: var(--typo-line-height-narrow);
   font-weight: var(--font-weight-bold);
 
-  @media (width < 490px) {
+  @media (width < 600px) {
     & {
       font-size: var(--typo-size-700);
     }

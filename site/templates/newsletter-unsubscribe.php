@@ -71,14 +71,14 @@ if (kirby()->request()->is('POST')) {
         </div>
         <?php endif ?>
 
-      <div class="newsletter-unsubscribe__intro font-body mb-5">
+      <div class="newsletter-unsubscribe__intro type-text mb-5">
         <?= $page->intro()->kt() ?>
       </div>
 
       <form class="dreamform newsletter-unsubscribe__form" method="post">
         <?php if ($recipient !== null) : ?>
           <input type="hidden" name="token" value="<?= esc($token, 'attr') ?>">
-          <p class="font-body mb-4">
+          <p class="type-text mb-4">
             Möchtest du <strong><?= esc($recipient['email']) ?></strong> vom Newsletter abmelden?
           </p>
         <?php else : ?>

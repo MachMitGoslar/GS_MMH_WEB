@@ -31,7 +31,7 @@
         <div class="divider grid-item" data-span="1/1"></div>
         <?php //Events List?>
         <section class="grid-item" data-span="1/1">
-            <h2 class="font-title mb-3">Termine</h2>
+            <h2 class="type-headline-biggest mb-3">Termine</h2>
             <ul class="grid mb-4">
                 <?php foreach ($events as $event) : ?>
                     <?php snippet('content-types/events/eventsListItem', compact('event')) ?>
@@ -43,7 +43,7 @@
         <div class="divider grid-item" data-span="1/1"></div>
         <?php //Project Updates List?>
         <section class="grid-item" data-span="1/1">
-            <h2 class="font-title mb-3">Projektupdates</h2>
+            <h2 class="type-headline-biggest mb-3">Projektupdates</h2>
 
             <ul class="grid mb-4">
                 <?php foreach ($kirby->collection('project-updates')->paginate(6) as $project_step) : ?>

@@ -29,6 +29,6 @@ if ($pages->isEmpty()) {
 }
 ?>
 <?php if ($block->title()->isNotEmpty()) : ?>
-  <h2 class="font-title mb-3"><?= $block->title()->html() ?></h2>
+  <h2 class="type-headline-biggest mb-3"><?= $block->title()->html() ?></h2>
 <?php endif ?>
 <?php snippet('utilities/card-list', ['pages' => $pages, 'columns' => (int) $block->columns()->or(3)->value(), 'featured' => $block->featured()->or('none')->value()]) ?>

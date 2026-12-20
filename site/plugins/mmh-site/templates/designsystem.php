@@ -142,18 +142,11 @@ $sections = [
     <!-- Typografie -->
     <div class="grid-item ds-section" data-span="1/1" id="typografie">
       <h2>Typografie</h2>
-      <p class="ds-note">Textstile (<code>.font-*</code>) und Schriftgrößen (<code>--typo-size-*</code>) aus <code>tokens/fonts.css</code>.</p>
+      <p class="ds-note l-prose">Schriftstile der Goslar App (<code>.type-*</code>) und Web-Ergänzungen (<code>.type-web-*</code>) aus <code>tokens/type.css</code>. Templates nutzen nur diese Klassen; die alten <code>.font-*</code>-Klassen und <code>--typo-size-*</code> laufen aus.</p>
       <?php foreach (DesignSystem::typeStyles() as $style) : ?>
         <div class="ds-type">
           <code class="ds-label">.<?= esc($style) ?></code>
           <span class="<?= esc($style, 'attr') ?>">Gemeinsam Goslar gestalten</span>
-        </div>
-      <?php endforeach ?>
-      <h3 class="mt-5">Schriftgrößen</h3>
-      <?php foreach (DesignSystem::typeSizes() as $token => $value) : ?>
-        <div class="ds-type">
-          <code class="ds-label"><?= esc($token) ?><br><?= esc($value) ?></code>
-          <span style="font-size: var(<?= esc($token, 'css') ?>); line-height: 1.2">MachMit!Haus</span>
         </div>
       <?php endforeach ?>
     </div>

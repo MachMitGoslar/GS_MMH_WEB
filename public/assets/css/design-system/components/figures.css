@@ -50,7 +50,6 @@
   border-radius: var(--radius-24);
   background: var(--_panel);
   color: var(--_fg);
-  box-shadow: var(--shadow-card);
 }
 
 .c-kpi__label,
@@ -134,7 +133,6 @@
   border: 1px solid var(--shadowRgba);
   border-radius: var(--radius-24);
   background: var(--_panel);
-  box-shadow: var(--shadow-card);
 }
 
 .c-meter__head {
@@ -190,7 +188,6 @@
   border-radius: var(--radius-24);
   text-align: center;
   background: var(--_panel);
-  box-shadow: var(--shadow-card);
 }
 
 .c-meter__gauge {

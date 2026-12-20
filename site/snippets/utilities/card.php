@@ -63,7 +63,7 @@ foreach ($attrs as $name => $value) {
 }
 $hasMedia = $media || $image || $placeholder;
 $imageTag = $imageHref ? 'a' : 'div';
-$titleClass = $size === 'featured' ? 'font-titleXL' : 'font-headline';
+$titleClass = $size === 'featured' ? 'type-web-display-40' : 'type-title';
 ?>
 <<?= $tag ?> class="<?= esc($classes) ?>"<?= $variant ? ' data-variant="' . esc($variant) . '"' : '' ?> data-orientation="<?= esc($orientation) ?>" data-size="<?= esc($size) ?>"<?= $attrHtml ?>>
   <div class="c-card__inner">
@@ -99,10 +99,10 @@ $titleClass = $size === 'featured' ? 'font-titleXL' : 'font-headline';
             endif ?></h3>
       <?php endif ?>
       <?php if ($subtitle) : ?>
-        <p class="c-card__subtitle font-footnote"><?= $subtitle ?></p>
+        <p class="c-card__subtitle type-text-small"><?= $subtitle ?></p>
       <?php endif ?>
       <?php if ($text) : ?>
-        <div class="c-card__text font-footnote"><?= $text ?></div>
+        <div class="c-card__text type-text-small"><?= $text ?></div>
       <?php endif ?>
       <?php if ($body) :
           $body();

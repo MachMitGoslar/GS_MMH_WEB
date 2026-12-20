@@ -33,7 +33,7 @@ $imageFile = ($entry->image()->isNotEmpty()) ? $entry->image()->toFile() : null;
 
 // Footnote line: optional icon, then the text (date, location ...)
 $footerLine = function () use ($footerText, $footerIcon) {
-    echo '<p class="font-footnote">';
+    echo '<p class="type-text-small">';
     if ($footerIcon) {
         snippet('utilities/icon', ['name' => $footerIcon, 'size' => 14]);
         echo ' ';
@@ -100,16 +100,16 @@ $contactButtons = function () use ($entryMailto, $entryLink) {
                 <?php endslot() ?>
               <?php endsnippet() ?>
             </div>
-            <h3 class="font-headline font-line-height-narrow mb-2" id="<?= $titleId ?>"><?= $entry->headline() ?></h3>
+            <h3 class="type-title font-line-height-narrow mb-2" id="<?= $titleId ?>"><?= $entry->headline() ?></h3>
             <?php if ($entry->subheadline()->isNotEmpty()) : ?>
-              <h4 class="font-subheadline font-line-height-narrow mb-3"><?= $entry->subheadline() ?></h4>
+              <h4 class="type-title-small font-line-height-narrow mb-3"><?= $entry->subheadline() ?></h4>
             <?php endif ?>
             <?php
         },
 
         'slotContent' => function () use ($entry) {
             ?>
-            <div class="font-body newsletter-entry-modal__text"><?= $entry->content_text()->kt() ?></div>
+            <div class="type-text newsletter-entry-modal__text"><?= $entry->content_text()->kt() ?></div>
             <?php
         },
 

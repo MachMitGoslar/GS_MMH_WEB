@@ -24,6 +24,6 @@ if ($persons->count() === 0) {
     </a>
   <?php endforeach ?>
   <?php if ($persons->count() > $limit) : ?>
-    <span class="c-avatar-stack__more font-footnote">+<?= $persons->count() - $limit ?></span>
+    <span class="c-avatar-stack__more type-text-small">+<?= $persons->count() - $limit ?></span>
   <?php endif ?>
 </div>

@@ -44,8 +44,8 @@
               <?php snippet('utilities/avatar', ['person' => $author, 'size' => 120]) ?>
             </div>
             <div class="author-info">
-              <h3 class="font-headline author-name"><?= $author->title() ?></h3>
-              <p class="font-footnote author-role">Autor</p>
+              <h3 class="type-title author-name"><?= $author->title() ?></h3>
+              <p class="type-text-small author-role">Autor</p>
             </div>
           </div>
           <div class="newsletter-author-message">
@@ -59,7 +59,7 @@
     <?php if ($page->weekly_dates() && $page->weekly_dates()->isNotEmpty()) : ?>
       <section class="grid content mb-7">
         <div class="grid-item" data-span="1/1">
-          <h2 class="font-title mb-3">Die Woche im MachMit!Haus</h2>
+          <h2 class="type-headline-biggest mb-3">Die Woche im MachMit!Haus</h2>
         <div class="weekly-calendar">
           <div class="calendar-grid">
             <?php
@@ -97,20 +97,20 @@
             $currentDayName = $dayNames[$currentDayKey] ?? '';
             ?>
               <div class="calendar-day">
-                <div class="font-headline calendar-day-label"><?= $currentDayName ?></div>
+                <div class="type-title calendar-day-label"><?= $currentDayName ?></div>
                 <div class="calendar-events">
                   <?php if (!empty($calendar[$day])) : ?>
                         <?php foreach ($calendar[$day] as $event) : ?>
                       <div class="calendar-event">
-                        <div class="font-footnote event-time"><?= $event->start_time()->toDate('H:i', $fallback = null) ?></div>
-                        <div class="font-body event-title"><?= $event->activity() ?></div>
+                        <div class="type-text-small event-time"><?= $event->start_time()->toDate('H:i', $fallback = null) ?></div>
+                        <div class="type-text event-title"><?= $event->activity() ?></div>
                             <?php if ($event->location() && $event->location()->isNotEmpty()) : ?>
-                          <div class="font-caption event-location"><?= $event->location() ?></div>
+                          <div class="type-text-smallest event-location"><?= $event->location() ?></div>
                             <?php endif ?>
                       </div>
                         <?php endforeach ?>
                   <?php else : ?>
-                    <div class="font-body calendar-empty">-</div>
+                    <div class="type-text calendar-empty">-</div>
                   <?php endif ?>
                 </div>
               </div>
@@ -126,7 +126,7 @@
     <?php if ($page->upcomming_dates() && $page->upcomming_dates()->isNotEmpty()) : ?>
       <section class="grid content mb-7">
         <div class="grid-item" data-span="1/1">
-          <h2 class="font-title mb-4">Kommende Termine</h2>
+          <h2 class="type-headline-biggest mb-4">Kommende Termine</h2>
           
           <?php
           // Group events by month
@@ -155,22 +155,22 @@
           <div class="newsletter-months-grid">
           <?php foreach ($eventsByMonth as $monthData) : ?>
             <div class="newsletter-month-item">
-              <h3 class="font-headline mb-3"><?= $monthData['name'] ?></h3>
+              <h3 class="type-title mb-3"><?= $monthData['name'] ?></h3>
               <ul class="events-list">
                 <?php foreach ($monthData['events'] as $event) : ?>
                   <li class="eventsListItem">
-                    <time class="font-footnote mb-2">
+                    <time class="type-text-small mb-2">
                       <?= $event->event_date()->toDate('d.m.Y') ?>
                       <?php if ($event->event_date_end()->isNotEmpty()) : ?>
                         - <?= $event->event_date_end()->toDate('d.m.Y') ?>
                       <?php endif ?>
                     </time>
-                    <h4 class="font-subheadline mb-1"><?= $event->event_name() ?></h4>
+                    <h4 class="type-title-small mb-1"><?= $event->event_name() ?></h4>
                     <?php if ($event->event_description()->isNotEmpty()) : ?>
-                      <p class="font-footnote mb-1"><?= $event->event_description() ?></p>
+                      <p class="type-text-small mb-1"><?= $event->event_description() ?></p>
                     <?php endif ?>
                     <?php if ($event->event_location()->isNotEmpty()) : ?>
-                      <p class="font-footnote"><?php snippet('utilities/icon', ['name' => 'map-pin', 'size' => 14]) ?> <?= $event->event_location() ?></p>
+                      <p class="type-text-small"><?php snippet('utilities/icon', ['name' => 'map-pin', 'size' => 14]) ?> <?= $event->event_location() ?></p>
                     <?php endif ?>
                   </li>
                 <?php endforeach; ?>
@@ -187,7 +187,7 @@
     <?php if ($page->timeline() && $page->timeline()->isNotEmpty()) : ?>
       <section class="grid content mb-7">
         <div class="grid-item" data-span="1/1">
-          <h2 class="font-title mb-3">Jahresrückblick</h2>
+          <h2 class="type-headline-biggest mb-3">Jahresrückblick</h2>
           <div class="timeline-container">
             <?php
         $timelineEntries = $page->timeline()->toStructure();
@@ -199,8 +199,8 @@
                   <div class="timeline-item__container">
                     <!-- Left side: Text | Image | Connector -->
                     <div class="timeline-content">
-                      <div class="font-headline timeline-date"><?= $entry->year() ?></div>
-                      <div class="font-body timeline-text"><?= $entry->summary() ?></div>
+                      <div class="type-title timeline-date"><?= $entry->year() ?></div>
+                      <div class="type-text timeline-text"><?= $entry->summary() ?></div>
                     </div>
                     <div class="timeline-image">
                       <?php if ($entry->image()->isNotEmpty() && $imageFile = $entry->image()->toFile()) : ?>
@@ -229,8 +229,8 @@
                       <?php endif ?>
                     </div>
                     <div class="timeline-content">
-                      <div class="font-headline timeline-date"><?= $entry->year() ?></div>
-                      <div class="font-body timeline-text"><?= $entry->summary() ?></div>
+                      <div class="type-title timeline-date"><?= $entry->year() ?></div>
+                      <div class="type-text timeline-text"><?= $entry->summary() ?></div>
                     </div>
                   </div>
                 <?php endif ?>
@@ -250,7 +250,7 @@
     <?php if ($page->review_entries() && $page->review_entries()->isNotEmpty()) : ?>
       <section class="grid content mb-7">
         <div class="grid-item" data-span="1/1">
-          <h2 class="font-title mb-4">Rückblicke</h2>
+          <h2 class="type-headline-biggest mb-4">Rückblicke</h2>
           <ul class="grid newsletter-grid mb-4">
             <?php foreach ($page->review_entries()->toStructure() as $entry) : ?>
                 <?php snippet('content-types/newsletter/newsletterEntryCard', [
@@ -269,7 +269,7 @@
     <?php if ($page->actual_entries() && $page->actual_entries()->isNotEmpty()) : ?>
       <section class="grid content mb-7">
         <div class="grid-item" data-span="1/1">
-          <h2 class="font-title mb-4">Aktuelle Projekte</h2>
+          <h2 class="type-headline-biggest mb-4">Aktuelle Projekte</h2>
           <ul class="grid newsletter-grid mb-4">
             <?php foreach ($page->actual_entries()->toStructure() as $entry) : ?>
                 <?php snippet('content-types/newsletter/newsletterEntryCard', [
@@ -291,7 +291,7 @@
     <?php if ($page->upcoming_entries() && $page->upcoming_entries()->isNotEmpty()) : ?>
       <section class="grid content mb-7">
         <div class="grid-item" data-span="1/1">
-          <h2 class="font-title mb-4">Vorschau</h2>
+          <h2 class="type-headline-biggest mb-4">Vorschau</h2>
           <ul class="grid newsletter-grid mb-4">
             <?php foreach ($page->upcoming_entries()->toStructure() as $entry) : ?>
                 <?php snippet('content-types/newsletter/newsletterEntryCard', [
@@ -311,7 +311,7 @@
     <?php if ($page->news() && $page->news()->isNotEmpty()) : ?>
       <section class="grid content mb-7">
         <div class="grid-item" data-span="1/1">
-          <h2 class="font-title mb-4">Nachrichten aus dem MachMit!Haus</h2>
+          <h2 class="type-headline-biggest mb-4">Nachrichten aus dem MachMit!Haus</h2>
           <ul class="grid newsletter-grid mb-4">
             <?php foreach ($page->news()->toStructure() as $entry) : ?>
                 <?php snippet('content-types/newsletter/newsletterEntryCard', [
@@ -337,18 +337,18 @@
               </div>
             <?php endif ?>
             <div>
-              <h3 class="font-headline color-fg-light mb-1">Mehr Informationen?</h3>
-              <p class="font-footnote color-fg-light">Haben Sie Fragen oder Anregungen?</p>
+              <h3 class="type-title color-fg-light mb-1">Mehr Informationen?</h3>
+              <p class="type-text-small color-fg-light">Haben Sie Fragen oder Anregungen?</p>
             </div>
           </div>
-          <div class="font-body color-fg-light mb-4">
+          <div class="type-text color-fg-light mb-4">
             <?= $page->closingsinfos()->kt() ?>
           </div>
         </div>
       <?php endif ?>
       
       <div class="grid-item" data-span="1/2">
-        <h3 class="font-title mb-3">MachMit!Haus Kontakt</h3>
+        <h3 class="type-headline-biggest mb-3">MachMit!Haus Kontakt</h3>
         <div class="mb-4">
           <?php snippet('utilities/facts', ['columns' => 1, 'surface' => 'plain'], slots: true) ?>
             <?php snippet('utilities/fact', ['icon' => 'mail', 'label' => 'E-Mail', 'value' => 'machmit@goslar.de', 'href' => 'mailto:machmit@goslar.de']) ?>
@@ -357,14 +357,14 @@
           <?php endsnippet() ?>
         </div>
         <div class="social-info">
-          <p class="font-footnote">Folgen Sie uns: <strong>@machmitgoslar</strong></p>
+          <p class="type-text-small">Folgen Sie uns: <strong>@machmitgoslar</strong></p>
         </div>
       </div>
       
       <div class="grid-item" data-span="1/2">
-        <h3 class="font-title mb-3">Standort</h3>
+        <h3 class="type-headline-biggest mb-3">Standort</h3>
         <div id="map" class="mb-4"></div>
-        <p class="font-footnote">Markt 7, 38640 Goslar</p>
+        <p class="type-text-small">Markt 7, 38640 Goslar</p>
       </div>
     </section>
         <script>

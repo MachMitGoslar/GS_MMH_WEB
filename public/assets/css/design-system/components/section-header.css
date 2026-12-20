@@ -14,7 +14,7 @@
 }
 
 .c-section-header[data-size='display'] .c-section-header__title {
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       font-size: 1.6875rem;
       line-height: 2.125rem;

@@ -141,7 +141,7 @@
         <section class="grid-item" data-span="1/1">
             <div class="events-results-head mb-3">
                 <div>
-                    <h1 class="font-title mb-2" data-results-title>
+                    <h1 class="type-headline-biggest mb-2" data-results-title>
                         <?php if ($selectedDayLabel) : ?>
                             <?= esc($selectedDayLabel) ?>
                         <?php elseif ($keyword !== '') : ?>
@@ -150,9 +150,9 @@
                             <?= $page->headline() ?>
                         <?php endif ?>
                     </h1>
-                    <p class="font-body"><?= $page->description() ?></p>
+                    <p class="type-text"><?= $page->description() ?></p>
                 </div>
-                <p class="font-subheadline events-results-head__count" data-results-count><?= $totalResults ?> Ergebnisse</p>
+                <p class="type-title-small events-results-head__count" data-results-count><?= $totalResults ?> Ergebnisse</p>
             </div>
 
             <ul class="grid events-grid mb-4" data-events-results<?= $events === [] ? ' hidden' : '' ?>>
@@ -161,8 +161,8 @@
                 <?php endforeach ?>
             </ul>
             <div class="events-empty-state" data-events-empty<?= $events !== [] ? ' hidden' : '' ?>>
-                <h3 class="font-headline mb-2" data-events-empty-title><?= $eventsError ? 'Termine konnten nicht geladen werden' : 'Termine werden geladen' ?></h3>
-                <p class="font-body mb-3" data-events-empty-message>
+                <h3 class="type-title mb-2" data-events-empty-title><?= $eventsError ? 'Termine konnten nicht geladen werden' : 'Termine werden geladen' ?></h3>
+                <p class="type-text mb-3" data-events-empty-message>
                     <?php if ($eventsError) : ?>
                         Die Oveda-Schnittstelle meldet gerade: <?= esc($eventsError) ?>.
                     <?php else : ?>

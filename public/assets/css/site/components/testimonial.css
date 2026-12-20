@@ -17,7 +17,7 @@
   overflow: hidden;
   overflow-wrap: anywhere;
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       padding: 2rem;
     }
@@ -60,7 +60,7 @@
     margin-top: 0.75rem;
   }
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       font-size: 1.5rem;
     }

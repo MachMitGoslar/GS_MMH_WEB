@@ -26,7 +26,7 @@
         </div>
         
         <?php if ($page->description()->isNotEmpty()) : ?>
-          <p class="font-body">
+          <p class="type-text">
             <?= $page->description()->html() ?>
           </p>
         <?php endif ?>
@@ -36,7 +36,7 @@
     <!-- Newsletter Grid -->
     <?php if ($page->children()->listed()->count() > 0) : ?>
       <div class="grid-item" data-span="1/1">
-        <h2 class="font-title mb-6">Alle Newsletter-Ausgaben</h2>
+        <h2 class="type-headline-biggest mb-6">Alle Newsletter-Ausgaben</h2>
         
         <?php
             $newsletters = $page->children()->listed();
@@ -66,7 +66,7 @@
     <?php else : ?>
       <div class="grid-item" data-span="1/1">
         <div class="newsletter-empty">
-          <p class="font-body">
+          <p class="type-text">
             Noch keine Newsletter veröffentlicht.
           </p>
         </div>
@@ -77,8 +77,8 @@
      <?php if ($page->cta_text()->isNotEmpty() || $page->cta_button_text()->isNotEmpty()) : ?>
     <div class="grid-item mt-7" data-span="1/1">
       <div class="newsletter-cta">
-        <h3 class="font-title mb-4">Newsletter abonnieren</h3>
-        <p class="font-body newsletter-cta__text mb-6">
+        <h3 class="type-headline-biggest mb-4">Newsletter abonnieren</h3>
+        <p class="type-text newsletter-cta__text mb-6">
             <?= $page->cta_text() ?>
         </p>
             <?php snippet('utilities/button', [

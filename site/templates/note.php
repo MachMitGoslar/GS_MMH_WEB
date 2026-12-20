@@ -31,7 +31,7 @@
                     <?php endforeach ?>
                   <?php endslot() ?>
                   <?php slot('end') ?>
-                    <time datetime="<?= $page->published('c') ?>" class="font-footnote"><?= $page->published() ?></time>
+                    <time datetime="<?= $page->published('c') ?>" class="type-text-small"><?= $page->published() ?></time>
                   <?php endslot() ?>
                 <?php endsnippet() ?>
                 <?php
@@ -54,9 +54,9 @@ if ($authors->count() > 0) :
                   <?php snippet('utilities/avatar', ['person' => $author, 'name' => $author->title()->value(), 'size' => 160]) ?>
                 </div>
                 <div class="author-info">
-                  <span class="author-name font-headline"><?= $author->title()->html() ?></span>
+                  <span class="author-name type-title"><?= $author->title()->html() ?></span>
                   <?php if ($author->role()->isNotEmpty()) : ?>
-                    <span class="author-role font-footnote"><?= $author->role()->html() ?></span>
+                    <span class="author-role type-text-small"><?= $author->role()->html() ?></span>
                   <?php endif ?>
                 </div>
               </a>
@@ -78,7 +78,7 @@ if ($authors->count() > 0) :
       <aside class="grid-item note-sidebar" data-span="1/3">
         <!-- Share Section -->
         <div class="sidebar-section">
-          <h4 class="font-subheadline sidebar-title">Teilen</h4>
+          <h4 class="type-title-small sidebar-title">Teilen</h4>
           <div class="share-buttons">
             <a href="https://www.facebook.com/sharer/sharer.php?u=<?= urlencode($page->url()) ?>"
               target="_blank"
@@ -105,7 +105,7 @@ if ($authors->count() > 0) :
         <!-- Tags Section -->
         <?php if ($page->tags()->isNotEmpty()) : ?>
           <div class="sidebar-section">
-            <h4 class="font-subheadline sidebar-title">Schlagworte</h4>
+            <h4 class="type-title-small sidebar-title">Schlagworte</h4>
             <div class="sidebar-tags">
               <?php foreach ($page->tags()->split() as $tag) : ?>
                 <span class="sidebar-tag"><?= $tag ?></span>
@@ -120,12 +120,12 @@ if ($authors->count() > 0) :
 if ($relatedNotes->count() > 0) :
     ?>
           <div class="sidebar-section">
-            <h4 class="font-subheadline sidebar-title">Weitere Einträge</h4>
+            <h4 class="type-title-small sidebar-title">Weitere Einträge</h4>
             <div class="related-notes">
               <?php foreach ($relatedNotes as $related) : ?>
                 <a href="<?= $related->url() ?>" class="related-note-link">
-                  <span class="related-note-title font-body"><?= $related->title()->html() ?></span>
-                  <span class="related-note-date font-footnote"><?= $related->published() ?></span>
+                  <span class="related-note-title type-text"><?= $related->title()->html() ?></span>
+                  <span class="related-note-date type-text-small"><?= $related->published() ?></span>
                 </a>
               <?php endforeach ?>
             </div>
@@ -140,22 +140,22 @@ if ($relatedNotes->count() > 0) :
         <div class="note-nav-links">
           <?php if ($prev = $page->prev()) : ?>
             <a href="<?= $prev->url() ?>" class="note-nav-link note-nav-prev">
-              <span class="nav-label font-footnote">&larr; Vorheriger Eintrag</span>
-              <span class="nav-title font-body"><?= $prev->title()->html() ?></span>
+              <span class="nav-label type-text-small">&larr; Vorheriger Eintrag</span>
+              <span class="nav-title type-text"><?= $prev->title()->html() ?></span>
             </a>
           <?php else : ?>
             <div class="note-nav-link note-nav-placeholder"></div>
           <?php endif ?>
 
           <a href="<?= $page->parent()->url() ?>" class="note-nav-link note-nav-all">
-            <span class="nav-label font-footnote">Alle Einträge</span>
-            <span class="nav-title font-body">Zurück zum Tagebuch</span>
+            <span class="nav-label type-text-small">Alle Einträge</span>
+            <span class="nav-title type-text">Zurück zum Tagebuch</span>
           </a>
 
           <?php if ($next = $page->next()) : ?>
             <a href="<?= $next->url() ?>" class="note-nav-link note-nav-next">
-              <span class="nav-label font-footnote">Nächster Eintrag &rarr;</span>
-              <span class="nav-title font-body"><?= $next->title()->html() ?></span>
+              <span class="nav-label type-text-small">Nächster Eintrag &rarr;</span>
+              <span class="nav-title type-text"><?= $next->title()->html() ?></span>
             </a>
           <?php else : ?>
             <div class="note-nav-link note-nav-placeholder"></div>

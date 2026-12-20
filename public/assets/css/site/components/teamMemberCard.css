@@ -58,7 +58,7 @@
 }
 
 /* Responsive adjustments */
-@media (width <= 768px) {
+@media (width < 960px) {
   .c-teamMemberCard {
     padding: 1rem;
 
@@ -95,7 +95,7 @@
     }
   }
 
-  @media (width <= 1120px) {
+  @media (width < 1280px) {
     .member-hero {
       padding: 2.25rem 0;
 
@@ -106,7 +106,7 @@
     }
   }
 
-  @media (width <= 940px) {
+  @media (width < 960px) {
     .member-hero {
       .member-hero-content {
         flex-direction: column;
@@ -120,7 +120,6 @@
       border-radius: var(--radius-24);
       border: 1px solid var(--shadowRgba);
       padding: var(--space-24);
-      box-shadow: var(--shadow-card);
 
       .contact-card-header {
         display: flex;
@@ -178,7 +177,7 @@
     }
   }
 
-  @media (width <= 768px) {
+  @media (width < 960px) {
     .member-hero {
       padding: 2rem 0;
       margin-bottom: 2rem;

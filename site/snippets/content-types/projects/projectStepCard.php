@@ -58,8 +58,8 @@ if ($isTimeline) {
         'titleHref' => $url,
         'body' => function () use ($project_step, $url) {
             ?>
-            <h4 class="font-subheadline font-line-height-narrow mb-2"><a href="<?= $url ?>"><?= $project_step->headline() ?></a></h4>
-            <p class="font-footnote"><?= $project_step->description()->excerpt(100) ?></p>
+            <h4 class="type-title-small font-line-height-narrow mb-2"><a href="<?= $url ?>"><?= $project_step->headline() ?></a></h4>
+            <p class="type-text-small"><?= $project_step->description()->excerpt(100) ?></p>
             <?php
         },
     ];

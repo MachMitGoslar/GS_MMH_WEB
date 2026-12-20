@@ -22,12 +22,11 @@
   border: 1px solid var(--shadowRgba);
   border-radius: var(--radius-24);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
-  transition: box-shadow 200ms ease-in-out;
+  transition: border-color 200ms ease-in-out;
 }
 
 .eventsListItem:hover {
-  box-shadow: var(--web-shadow-card-hover);
+  border-color: var(--web-card-border-hover);
 }
 
 /* Der Link fuellt die Kachel, damit der Inhalt bei gleicher Zeilenhoehe
@@ -118,7 +117,6 @@
   border: 1px solid var(--shadowRgba);
   border-radius: var(--radius-24);
   background: var(--surface);
-  box-shadow: var(--shadow-card);
 }
 
 .main--events .events-calendar-shell__header,
@@ -264,7 +262,7 @@
   padding: 1.35rem;
   border-radius: 1.6rem;
   background: var(--surface);
-  box-shadow: var(--web-shadow-dialog);
+  box-shadow: var(--web-elevation-overlay);
 }
 
 .main--events .events-calendar-modal__header {
@@ -371,7 +369,7 @@
   display: none !important;
 }
 
-@media (width <= 1100px) {
+@media (width < 1280px) {
   .main--events .events-toolbar {
     grid-template-columns: 1fr;
   }
@@ -382,7 +380,7 @@
   }
 }
 
-@media (width <= 800px) {
+@media (width < 960px) {
   .main--events .events-toolbar {
     gap: 1.25rem;
   }
@@ -456,7 +454,7 @@
   }
 }
 
-@media (width <= 560px) {
+@media (width < 600px) {
   .main--events .events-filter-row {
     gap: 0.55rem;
   }

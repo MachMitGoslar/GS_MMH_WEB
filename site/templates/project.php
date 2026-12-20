@@ -139,7 +139,7 @@
     </div>
 
     <div id="project-description" class="grid-item" data-span="<?= $page->project_steps()->isNotEmpty() ? '2/3' : '1/1' ?>">
-        <h3 class="font-headline"> Projektbeschreibung</h3>
+        <h3 class="type-title"> Projektbeschreibung</h3>
         <div class="designer">
         <?php snippet('utilities/layouts', ['layouts' => $page->text()->toLayouts(), 'wrapperClass' => 'grid project-layout-grid', 'highlight' => true]) ?>
         </div>

@@ -89,7 +89,7 @@
                 <?php endif ?>
 
                 <?php if (empty($groupedProjects) && $tagQuery !== '') : ?>
-                    <p class="font-body mb-6">Keine Projekte mit diesem Tag gefunden.</p>
+                    <p class="type-text mb-6">Keine Projekte mit diesem Tag gefunden.</p>
                 <?php endif ?>
 
                 <?php $themeRoot = $site->find('themen'); ?>

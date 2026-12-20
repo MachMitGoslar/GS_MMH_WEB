@@ -53,7 +53,7 @@ if ($social !== '') {
 
     <?php snippet('utilities/page-title', [
         'title' => $page->title()->html(),
-        'after' => $page->intro()->isNotEmpty() ? fn () => print ('<div class="font-body">' . $page->intro()->kt() . '</div>') : null,
+        'after' => $page->intro()->isNotEmpty() ? fn () => print ('<div class="type-text">' . $page->intro()->kt() . '</div>') : null,
     ]) ?>
 
     <?php snippet('sections/glance', [

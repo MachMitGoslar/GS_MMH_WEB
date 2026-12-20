@@ -23,7 +23,6 @@
   border: 2px solid var(--web-primaryText);
   border-radius: 50%;
   background: var(--color-white);
-  box-shadow: var(--shadow-card);
   color: var(--darkText);
   text-decoration: none;
   transition:
@@ -37,7 +36,7 @@
 .project-team-member:hover,
 .project-team-member:focus-visible {
   transform: translateY(-2px);
-  box-shadow: var(--web-shadow-card-hover);
+  border-color: var(--web-card-border-hover);
 }
 
 .project-team-member + .project-team-member {
@@ -96,7 +95,7 @@ html.js
   animation-delay: calc(var(--stack-index) * 70ms);
 }
 
-@media (width >= 768px) {
+@media (width >= 960px) {
   .project-team-strip {
     display: none;
     flex-wrap: wrap;
@@ -121,7 +120,6 @@ html.js
       color-mix(in srgb, var(--web-primaryText) 28%, transparent);
     border-radius: 1.25rem;
     background: var(--surface);
-    box-shadow: var(--shadow-card);
   }
 
   .project-team-member + .project-team-member {
@@ -181,7 +179,7 @@ html.js
     font-size: 0.85rem;
     font-weight: 700;
     line-height: 1;
-    box-shadow: var(--web-shadow-card-hover);
+    box-shadow: var(--web-elevation-overlay);
     border: 1px solid
       color-mix(in srgb, var(--web-primaryText) 18%, transparent);
     z-index: 200;
@@ -232,7 +230,7 @@ html.js
     transform: translateX(-50%);
     border-radius: 2rem;
     background: color-mix(in srgb, var(--web-primaryText) 55%, transparent);
-    box-shadow: var(--web-shadow-dialog);
+    box-shadow: var(--web-elevation-overlay);
     backdrop-filter: blur(10px);
     z-index: 0;
     pointer-events: none;

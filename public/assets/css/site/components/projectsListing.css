@@ -35,7 +35,7 @@
   font-weight: 700;
 }
 
-@media (width <= 489px) {
+@media (width < 600px) {
   .projects-filter-row {
     flex-wrap: nowrap;
     overflow-x: auto;

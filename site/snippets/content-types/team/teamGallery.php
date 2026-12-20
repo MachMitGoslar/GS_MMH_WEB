@@ -13,11 +13,11 @@ if (!isset($teamMembers) || $teamMembers->count() === 0) {
 
 <section class="c-teamGallery">
   <?php if (isset($title)) : ?>
-    <h2 class="section-title font-title2"><?= $title ?></h2>
+    <h2 class="section-title type-headline-big"><?= $title ?></h2>
   <?php endif ?>
   
   <?php if (isset($subtitle)) : ?>
-    <p class="section-subtitle font-subheadline"><?= $subtitle ?></p>
+    <p class="section-subtitle type-title-small"><?= $subtitle ?></p>
   <?php endif ?>
   
   <div class="team-grid ">

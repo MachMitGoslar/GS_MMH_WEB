@@ -16,10 +16,10 @@
   border-radius: var(--modal-border-radius);
   background: var(--surface);
   color: var(--darkText);
-  box-shadow: var(--web-shadow-dialog);
+  box-shadow: var(--web-elevation-overlay);
   overflow-y: auto;
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       width: 100%;
       max-width: 100%;

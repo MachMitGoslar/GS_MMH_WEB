@@ -14,7 +14,7 @@ if (!$backLink) {
     return;
 }
 ?>
-<a class="c-back-link font-footnote gs-c-icon-text<?= !empty($class) ? ' ' . esc($class, 'attr') : '' ?>" href="<?= esc($backLink['url'], 'attr') ?>">
+<a class="c-back-link type-text-small gs-c-icon-text<?= !empty($class) ? ' ' . esc($class, 'attr') : '' ?>" href="<?= esc($backLink['url'], 'attr') ?>">
   <?php snippet('utilities/icon', ['name' => 'arrow-left', 'size' => 18]) ?>
   <span><?= esc($backLink['label']) ?></span>
 </a>

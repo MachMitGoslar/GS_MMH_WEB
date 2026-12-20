@@ -27,7 +27,6 @@
 .accordion-details[open] {
   background-color: var(--color-dead-pixel-200);
   border-color: var(--color-dead-pixel-400);
-  box-shadow: var(--shadow-card);
 }
 
 .accordion-summary {

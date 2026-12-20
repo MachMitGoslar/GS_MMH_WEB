@@ -335,7 +335,7 @@ final class EmailHtml
       max-width: none;
       background: var(--color-white);
       border: 1px solid var(--color-dead-pixel-300);
-      box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+      
       padding: var(--size-6) var(--size-5) var(--size-5);
       border-radius: var(--border-radius-4);
       text-align: left;
@@ -555,7 +555,7 @@ final class EmailHtml
             'newsletter-author-message' => 'display:block;color:#ffffff;font-size:16px;line-height:1.55;margin:0;',
             'c-newsletter-teaser' => 'display:block;width:100%;background:#392a01;color:#ffffff;border-radius:24px;padding:28px;margin:0 0 24px;box-sizing:border-box;',
             'color-fg-light' => 'color:#ffffff !important;',
-            'weekly-calendar' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:24px;box-sizing:border-box;box-shadow:0 6px 8px rgba(188,187,193,.4);',
+            'weekly-calendar' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:24px;box-sizing:border-box;',
             'calendar-grid' => 'display:block;width:100%;',
             'calendar-day' => 'display:block;width:100%;margin:0 0 18px;',
             'calendar-day-label' => 'display:block;background:#866811;color:#ffffff;border-radius:8px;padding:10px 12px;font-weight:700;text-align:center;margin:0 0 10px;',
@@ -563,11 +563,11 @@ final class EmailHtml
             'newsletter-months-grid' => 'display:block;width:100%;',
             'newsletter-month-item' => 'display:block;width:100%;margin:0 0 28px;',
             'events-list' => 'display:block;width:100%;list-style:none;margin:0;padding:0;',
-            'eventsListItem' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:18px;margin:0 0 16px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.06);',
+            'eventsListItem' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:18px;margin:0 0 16px;box-sizing:border-box;',
             'newsletter-grid' => 'display:block;width:100%;list-style:none;margin:0;padding:0;',
             'c-newsletterTeaserCard' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;overflow:hidden;margin:0 0 28px;padding:0 0 24px;box-sizing:border-box;',
             'c-newsletterEntryCard' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;overflow:hidden;margin:0 0 28px;padding:0 0 24px;box-sizing:border-box;',
-            'c-projectUpdateTeaser-card' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;overflow:hidden;margin:0 0 20px;box-sizing:border-box;box-shadow:0 6px 8px rgba(188,187,193,.4);',
+            'c-projectUpdateTeaser-card' => 'display:block;width:100%;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;overflow:hidden;margin:0 0 20px;box-sizing:border-box;',
             'c-card__inner' => 'display:block;width:100%;',
             'c-card__media' => 'display:block;width:100%;',
             'c-card__image' => 'display:block;width:100%;',
@@ -585,7 +585,7 @@ final class EmailHtml
             'timeline-container' => 'display:block;width:100%;border-left:2px solid #ab7c00;margin:0 0 0 18px;padding:0 0 0 28px;box-sizing:border-box;position:relative;',
             'timeline-item' => 'display:block;width:100%;min-height:0;margin:0 0 24px;padding:0;box-sizing:border-box;position:relative;',
             'timeline-item__container' => 'display:block;width:100%;max-width:none;position:relative;text-align:left;',
-            'timeline-content' => 'display:block;width:100%;max-width:none;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:20px;box-sizing:border-box;box-shadow:0 6px 8px rgba(188,187,193,.4);text-align:left;margin:0;',
+            'timeline-content' => 'display:block;width:100%;max-width:none;background:#ffffff;border:1px solid #dbdbe6;border-radius:24px;padding:20px;box-sizing:border-box;text-align:left;margin:0;',
             'timeline-image' => 'display:block;width:96px;height:96px;margin:0 0 12px;position:static;overflow:hidden;border-radius:999px;',
             'timeline-connector' => 'display:none;width:0;height:0;overflow:hidden;',
             'timeline-date' => 'display:block;color:#866811;font-size:18px;line-height:1.25;font-weight:700;margin:0 0 8px;',
@@ -672,7 +672,7 @@ final class EmailHtml
     public static function inlineClosingText(string $html): string
     {
         return preg_replace_callback(
-            '/(<div\b[^>]*\bclass=(["\'])(?=[^"\']*\bfont-body\b)(?=[^"\']*\bcolor-fg-light\b)[^"\']*\2[^>]*>)(.*?)(<\/div>)/is',
+            '/(<div\b[^>]*\bclass=(["\'])(?=[^"\']*\b(?:font-body|type-text)\b)(?=[^"\']*\bcolor-fg-light\b)[^"\']*\2[^>]*>)(.*?)(<\/div>)/is',
             static function (array $matches): string {
                 $content = preg_replace_callback(
                     '/<(p|a|h[1-6]|strong|em)\b([^>]*)>/i',

@@ -25,7 +25,7 @@ $backLink = mmhBackLink($page ?? null, $back ?? null);
                     <?php snippet('utilities/icon', ['name' => 'chevron-left', 'size' => 24]) ?>
                 </a>
             <?php endif ?>
-            <a class="logo font-body font-weight-bold block" href="<?=$site->url()?>">
+            <a class="logo type-text-bold block" href="<?=$site->url()?>">
                 <?=svg('assets/svg/machmit-logo.svg')?>
             </a>
         </div>
@@ -35,7 +35,7 @@ $backLink = mmhBackLink($page ?? null, $back ?? null);
         <nav class="mainNav" id="mainNav">
             <ul class="mainNav-list">
                 <?php foreach ($navigation as $child) : ?>
-                    <li class="mainNav-list-item font-body">
+                    <li class="mainNav-list-item type-text">
                         <a <?php e($child->isOpen(), ' class="active"') ?> href="<?=$child->url()?>"><?=$child->title()?></a>
                     </li>
                 <?php endforeach ?>

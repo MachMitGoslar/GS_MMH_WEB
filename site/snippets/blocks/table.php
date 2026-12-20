@@ -21,7 +21,7 @@ $rows = $block->rows()->isNotEmpty() ? $block->rows()->toStructure() : null;
     <div class="c-hours__head">
         <span class="c-hours__icon"><?php snippet('utilities/icon', ['name' => 'clock', 'size' => 22]) ?></span>
         <?php if ($block->title()->isNotEmpty()) : ?>
-            <h3 class="c-hours__title font-headline"><?= esc(rtrim((string) $block->title(), ':')) ?></h3>
+            <h3 class="c-hours__title type-title"><?= esc(rtrim((string) $block->title(), ':')) ?></h3>
         <?php endif ?>
     </div>
     <?php if ($rows) : ?>
@@ -39,7 +39,7 @@ $rows = $block->rows()->isNotEmpty() ? $block->rows()->toStructure() : null;
 <section class="two-column-table">
 
     <?php if ($block->title()->isNotEmpty()) : ?>
-        <h3 class="font-subheadline mb-3">
+        <h3 class="type-title-small mb-3">
             <?= esc($block->title()) ?>
         </h3>
     <?php endif ?>

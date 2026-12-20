@@ -35,7 +35,7 @@ $regularNotes = $notes->filterBy('featured', '!=', true);
     <!-- Featured Notes -->
     <?php if ($featuredNotes->count() > 0) : ?>
       <div class="grid-item" data-span="1/1">
-        <h2 class="font-title section-title">Im Fokus</h2>
+        <h2 class="type-headline-biggest section-title">Im Fokus</h2>
       </div>
       <div class="grid-item" data-span="1/1">
         <?php snippet('utilities/card-list', ['pages' => $featuredNotes, 'columns' => 1, 'featured' => 'all']) ?>
@@ -44,7 +44,7 @@ $regularNotes = $notes->filterBy('featured', '!=', true);
 
     <!-- All Notes -->
     <div class="grid-item" data-span="1/1">
-      <h4 class="font-headline section-title">
+      <h4 class="type-title section-title">
         <?= $featuredNotes->count() > 0 ? 'Alle Einträge' : 'Tagebucheinträge' ?>
       </h4>
     </div>
@@ -55,7 +55,7 @@ $regularNotes = $notes->filterBy('featured', '!=', true);
       </div>
     <?php else : ?>
       <div class="grid-item" data-span="1/1">
-        <p class="font-body notes-empty">Noch keine Tagebucheinträge vorhanden.</p>
+        <p class="type-text notes-empty">Noch keine Tagebucheinträge vorhanden.</p>
       </div>
     <?php endif ?>
   </section>

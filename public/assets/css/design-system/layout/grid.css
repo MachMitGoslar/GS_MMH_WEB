@@ -16,19 +16,19 @@
 
 /* Breakpoints steuern nur die Anzahl der Gesamtspalten */
 
-@media (width >= 768px) {
+@media (width >= 960px) {
   .grid {
     --grid-colums-count: 8;
   }
 }
 
-@media (width >= 1040px) {
+@media (width >= 960px) {
   .grid {
     --grid-colums-count: 12;
   }
 }
 
-@media (width >= 1440px) {
+@media (width >= 1280px) {
   .grid {
     --grid-colums-count: 12;
     --grid-gap: 2rem;
@@ -61,7 +61,7 @@
    TABLET (8-Spalten-System)
 ------------------------------------ */
 
-@media (width >= 768px) {
+@media (width >= 960px) {
   .grid-item[data-span='1/1'] {
     grid-column: span 8;
   }
@@ -90,7 +90,7 @@
    DESKTOP (12-Spalten-System)
 ------------------------------------ */
 
-@media (width >= 1040px) {
+@media (width >= 960px) {
   .grid-item[data-span='1/1'] {
     grid-column: span 12;
   }
@@ -155,7 +155,7 @@
   background: var(--error);
 }
 
-@media (width >= 768px) {
+@media (width >= 960px) {
   .test-column {
     height: 100vh;
   }

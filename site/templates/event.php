@@ -206,14 +206,14 @@ if ($detail['is_free'] === true || $detail['price_info'] !== '') {
       <div class="c-event__main">
         <?php if ($detail['description'] !== '') : ?>
           <section class="c-event__section">
-            <h2 class="font-headline mb-2">Über die Veranstaltung</h2>
-            <div class="c-event__description font-body"><?= nl2br(esc($detail['description'])) ?></div>
+            <h2 class="type-title mb-2">Über die Veranstaltung</h2>
+            <div class="c-event__description type-text"><?= nl2br(esc($detail['description'])) ?></div>
           </section>
         <?php endif ?>
 
         <?php if ($detail['tags'] !== []) : ?>
           <section class="c-event__section">
-            <h2 class="font-headline mb-2">Schlagworte</h2>
+            <h2 class="type-title mb-2">Schlagworte</h2>
             <ul class="c-event__tags">
               <?php foreach ($detail['tags'] as $tag) : ?>
                 <li class="c-event__tag">
@@ -227,7 +227,7 @@ if ($detail['is_free'] === true || $detail['price_info'] !== '') {
 
         <?php if ($detail['other_dates'] !== []) : ?>
           <section class="c-event__section">
-            <h2 class="font-headline mb-2">
+            <h2 class="type-title mb-2">
               <?php snippet('content-types/events/eventIcon', ['icon' => 'repeat', 'size' => 18]) ?>
               Weitere Termine
             </h2>
@@ -247,7 +247,7 @@ if ($detail['is_free'] === true || $detail['price_info'] !== '') {
 
       <aside class="c-event__aside">
         <div class="c-event__card">
-          <h2 class="font-subheadline mb-2">Jetzt merken</h2>
+          <h2 class="type-title-small mb-2">Jetzt merken</h2>
           <div class="c-event__actions">
             <?php if ($detail['ticket_link'] !== null) : ?>
                 <?php snippet('utilities/button', [

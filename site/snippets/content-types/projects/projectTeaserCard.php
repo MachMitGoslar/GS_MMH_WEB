@@ -17,7 +17,7 @@
             <?php snippet('content-types/projects/statusBadge', ['status' => $project->effectiveProjectStatus()]) ?>
           <?php endslot() ?>
           <?php slot('end') ?>
-            <time class="font-footnote" datetime="<?= $project->modified('c') ?>"><?= $project->modified('d.m.Y') ?></time>
+            <time class="type-text-small" datetime="<?= $project->modified('c') ?>"><?= $project->modified('d.m.Y') ?></time>
           <?php endslot() ?>
         <?php endsnippet() ?>
         <?php

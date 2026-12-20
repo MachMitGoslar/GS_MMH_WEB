@@ -8,7 +8,7 @@
   grid-template-columns: 1fr;
   align-content: start;
 
-  @media (width > 489px) {
+  @media (width >= 600px) {
     &[data-columns='2'] {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -20,7 +20,6 @@
     border-radius: var(--radius-24);
     background: var(--surface-bg, var(--surface));
     color: var(--surface-fg, inherit);
-    box-shadow: var(--shadow-card);
   }
 }
 

@@ -142,7 +142,7 @@ final class Catalog
             'cta' => [
                 ['label' => 'Zentriert mit Button', 'content' => [
                     'alignment' => 'center',
-                    'title' => '<h2 class="font-title">Mach mit in Goslar!</h2>',
+                    'title' => '<h2 class="type-headline-biggest">Mach mit in Goslar!</h2>',
                     'description' => 'Bring deine Idee ins MachMit!Haus – wir helfen beim Umsetzen.',
                     'buttons' => json_encode([[
                         'id' => 'catalog-cta-button',

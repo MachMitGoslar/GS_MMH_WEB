@@ -31,7 +31,7 @@ $tags = $note->tags()->split();
             <?php endforeach ?>
           <?php endslot() ?>
           <?php slot('end') ?>
-            <time datetime="<?= $note->published('c') ?>" class="font-footnote"><?= $note->published() ?></time>
+            <time datetime="<?= $note->published('c') ?>" class="type-text-small"><?= $note->published() ?></time>
           <?php endslot() ?>
         <?php endsnippet() ?>
         <?php

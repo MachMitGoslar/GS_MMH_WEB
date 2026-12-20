@@ -44,7 +44,7 @@
   padding: 0.75rem 0;
   border-top: 1px solid var(--shadowRgba);
 
-  @media (width > 575px) {
+  @media (width >= 600px) {
     & {
       grid-template-columns: minmax(10rem, 1fr) 2fr;
       align-items: baseline;

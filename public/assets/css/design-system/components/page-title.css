@@ -40,7 +40,7 @@
   overflow-wrap: anywhere;
   hyphens: auto;
 
-  @media (width >= 768px) {
+  @media (width >= 960px) {
     & {
       font-size: 3rem;
       line-height: 3.375rem;

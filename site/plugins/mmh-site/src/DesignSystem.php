@@ -105,7 +105,7 @@ final class DesignSystem
      */
     public static function typeStyles(): array
     {
-        preg_match_all('/^\.(font-[A-Za-z]+)\s*\{/m', self::css('tokens/fonts.css'), $m);
+        preg_match_all('/^\.(type-[a-z0-9-]+)\s*\{/m', self::css('tokens/type.css'), $m);
 
         return array_values(array_unique($m[1]));
     }

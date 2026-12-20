@@ -46,7 +46,7 @@ if ($heroImage && !$heroImage->exists()) {
             <?php snippet('utilities/badge', ['label' => 'Newsletter', 'theme' => 'news', 'icon' => 'mail']) ?>
           <?php endslot() ?>
           <?php slot('end') ?>
-            <time class="font-footnote" datetime="<?= date('Y-m-d', $publishTimestamp) ?>"><?= date('d.m.Y', $publishTimestamp) ?></time>
+            <time class="type-text-small" datetime="<?= date('Y-m-d', $publishTimestamp) ?>"><?= date('d.m.Y', $publishTimestamp) ?></time>
           <?php endslot() ?>
         <?php endsnippet() ?>
         <?php

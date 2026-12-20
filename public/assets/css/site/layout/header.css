@@ -17,7 +17,6 @@ header,
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: var(--shadow-card);
 
   @media (width < 960px) {
     & {

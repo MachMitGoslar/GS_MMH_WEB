@@ -85,7 +85,7 @@ if ($timeLabel === '') {
             <p class="eventsListItem__meta-line"><?= esc($timeLabel) ?><?php if ($location !== '') :
                 ?> · <?= esc(Str::short($location, 34, '…')) ?><?php
             endif ?></p>
-            <h3 class="font-subheadline"><?= esc(Str::short($title, 68, '…')) ?></h3>
+            <h3 class="type-title-small"><?= esc(Str::short($title, 68, '…')) ?></h3>
             <?php if ($description !== '') : ?>
               <p class="eventsListItem__description"><?= esc(Str::short($description, 110, '…')) ?></p>
             <?php endif ?>
@@ -108,9 +108,9 @@ if ($timeLabel === '') {
       }
       ?>
     <a href="<?= esc($url) ?>">
-      <time class="font-footnote mb-2"><?= esc($listTimeLabel) ?></time>
-      <h3 class="font-subheadline mb-2"><?= esc($displayTitle) ?></h3>
-      <p class="font-footnote mb-2"><?= Str::short($description, 120, '…') ?></p>
+      <time class="type-text-small mb-2"><?= esc($listTimeLabel) ?></time>
+      <h3 class="type-title-small mb-2"><?= esc($displayTitle) ?></h3>
+      <p class="type-text-small mb-2"><?= Str::short($description, 120, '…') ?></p>
     </a>
   <?php endif ?>
 </li>

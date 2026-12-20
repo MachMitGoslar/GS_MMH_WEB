@@ -1,5 +1,5 @@
 <div class="project-timeline project-step-timeline mb-7">
-  <h3 class="font-headline mb-3">Projektentwicklung</h3>
+  <h3 class="type-title mb-3">Projektentwicklung</h3>
   
   <?php if ($project_steps && count($project_steps) > 0) :
       ?>
@@ -14,6 +14,6 @@
     </div>
   <?php else :
       ?>
-      <p class="font-body">Noch keine Projektschritte vorhanden.</p>
+      <p class="type-text">Noch keine Projektschritte vorhanden.</p>
   <?php endif ?>
 </div>

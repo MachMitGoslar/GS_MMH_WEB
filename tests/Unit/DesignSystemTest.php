@@ -75,7 +75,8 @@ final class DesignSystemTest extends TestCase
             $this->assertArrayHasKey('--color-white', $colors['semantic']);
             $this->assertArrayNotHasKey('--color-fg-brand-primary', $colors['semantic']);
             $this->assertArrayHasKey('--typo-size-100', DesignSystem::typeSizes());
-            $this->assertContains('font-titleXXL', DesignSystem::typeStyles());
+            $this->assertContains('type-headline', DesignSystem::typeStyles());
+            $this->assertNotContains('font-titleXXL', DesignSystem::typeStyles());
             $this->assertArrayHasKey('mb-3', DesignSystem::spacing());
             $this->assertContains('fertig', DesignSystem::themes('badge'));
         });

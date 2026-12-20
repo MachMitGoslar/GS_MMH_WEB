@@ -27,7 +27,7 @@ use Kirby\Cms\Pages;
                     ]) ?>
                 </div>
 
-                <p class="font-body grid-item" data-span="1/1">
+                <p class="type-text grid-item" data-span="1/1">
                     Leider können wir die, von dir gesuchte Seite nicht finden.
                     Vielleicht findest du die gesuchte Seite hier:
                 </p>

@@ -44,6 +44,10 @@
      schwebt (Dialog, Menü, Popup, Toast); Karten auf der Seite sind flach. */
   --web-elevation-overlay: var(--web-shadow-dialog);
 
+  /* Karten auf der Seite: flach, nur Rand; beim Darüberfahren dunkler */
+  --web-card-border: var(--shadowRgba);
+  --web-card-border-hover: var(--color-dead-pixel-500);
+
   /* Größen */
   --web-header-height: 64px;
   --web-content-max: 1328px;

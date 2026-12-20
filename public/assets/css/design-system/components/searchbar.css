@@ -23,7 +23,7 @@
   font-weight: var(--font-weight-regular);
   transition: border-color 200ms ease-in-out;
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       font-size: var(--typo-size-100);
     }

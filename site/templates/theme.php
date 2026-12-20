@@ -55,7 +55,7 @@ $archivedProjects = $page->archivedProjects();
             <?php endif ?>
 
             <?php if (!$activeProjects->count() && !$archivedProjects->count()) : ?>
-                <p class="font-body">Diesem Themenfeld sind noch keine Projekte zugeordnet.</p>
+                <p class="type-text">Diesem Themenfeld sind noch keine Projekte zugeordnet.</p>
             <?php endif ?>
 
         </section>

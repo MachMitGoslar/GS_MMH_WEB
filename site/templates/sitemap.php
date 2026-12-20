@@ -28,7 +28,7 @@
                 </div>
 
                 <?php if ($page->intro_text()->isNotEmpty()) : ?>
-                <div class="font-body grid-item" data-span="1/1">
+                <div class="type-text grid-item" data-span="1/1">
                     <?= $page->intro_text() ?>
                 </div>
                 <?php endif ?>

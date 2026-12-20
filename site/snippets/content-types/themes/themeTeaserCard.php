@@ -16,7 +16,7 @@ $countAll = $theme->projects()->count();
     'subtitle' => $theme->subheadline()->isNotEmpty() ? $theme->subheadline() : null,
     'body' => function () use ($countActive, $countAll) {
         ?>
-        <p class="font-footnote mb-3">
+        <p class="type-text-small mb-3">
           <?= $countActive ?> laufende<?= $countAll > $countActive ? ' von ' . $countAll . ' Projekten' : ($countActive === 1 ? 's Projekt' : ' Projekte') ?>
         </p>
         <?php
