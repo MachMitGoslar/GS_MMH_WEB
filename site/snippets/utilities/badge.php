@@ -5,10 +5,10 @@
  * zarte Fläche mit dunklem Text derselben Farbe. Die Farbe kommt aus dem
  * Zustand, nie vom Aufrufer.
  *
- * Zustände: planung, aktiv, review, fertig, ruht, fehler, neu, kostenlos,
- * dazu tag (Schlagwort, z. B. Team-Art; kein Status).
+ * Zustände: planung, aktiv, review, fertig, ruht, warnung, fehler, neu,
+ * kostenlos, dazu tag (Schlagwort, z. B. Team-Art; kein Status).
  * Die bisherigen Themennamen werden hier abgebildet, Aufrufer und Inhalte
- * bleiben unverändert (Tabelle $map). Fehler und Erfolg tragen immer ein Icon,
+ * bleiben unverändert (Tabelle $map). Warnung, Fehler und Erfolg tragen immer ein Icon,
  * damit der Zustand nicht nur an der Farbe hängt.
  *
  * @var string $label Text (HTML allowed)
@@ -26,7 +26,7 @@ $map = [
     'primary' => 'kostenlos',
     'secondary' => 'ruht',
     'success' => 'fertig',
-    'warning' => 'aktiv',
+    'warning' => 'warnung',
     'error' => 'fehler',
     'highlight' => 'kostenlos',
     'project-planning' => 'planung',
@@ -44,7 +44,7 @@ $map = [
     'team-partner' => 'tag',
     'team-issuer' => 'tag',
 ];
-$stateIcons = ['fertig' => 'check-circle', 'fehler' => 'alert-triangle'];
+$stateIcons = ['fertig' => 'check-circle', 'warnung' => 'alert', 'fehler' => 'alert-triangle'];
 
 $label ??= '';
 $theme ??= 'default';

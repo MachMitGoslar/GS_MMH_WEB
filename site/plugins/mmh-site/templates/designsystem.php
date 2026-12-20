@@ -50,6 +50,14 @@ $sections = [
   .ds-icon { display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding: 0.75rem 0.25rem; border-radius: 0.5rem; background: var(--color-dead-pixel-100); }
   .ds-atoms { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1rem; }
   .ds-avatar { display: inline-flex; width: 4rem; height: 4rem; overflow: hidden; border-radius: 50%; }
+  .ds-type > :last-child { min-width: 0; overflow-wrap: anywhere; }
+  .ds-space__bar { max-width: 100%; }
+  @media (width < 600px) {
+    /* Beschriftung über den Inhalt statt daneben, damit nichts überläuft */
+    .ds-row, .ds-type { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+    .ds-space { grid-template-columns: 7rem minmax(0, 1fr); }
+    .ds-space > :last-child { grid-column: 1 / -1; }
+  }
 </style>
 
 <main class="main">

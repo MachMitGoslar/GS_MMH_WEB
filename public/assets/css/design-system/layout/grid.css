@@ -48,6 +48,11 @@
 /* Inhalte innerhalb einer Spalte sauber stapeln */
 .grid-item {
   display: grid;
+
+  /* minmax(0, 1fr) + min-width: 0: lange Wörter, Mailadressen und URLs
+     dürfen die Spalte nicht über den Rand drücken */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 1rem;
   align-content: start;
 }

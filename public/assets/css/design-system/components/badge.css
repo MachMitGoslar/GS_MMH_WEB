@@ -1,8 +1,8 @@
 /*
  * Status-Pille (snippet utilities/badge), App-Vorbild SueStatus.
  * Zarte Fläche mit dunklem Text derselben Farbe, radius-22, 12px/700.
- * Zustände (data-theme): planung, aktiv, review, fertig, ruht, fehler, neu,
- * kostenlos, dazu tag für Schlagworte. Alte Themennamen bildet badge.php ab.
+ * Zustände (data-theme): planung, aktiv, review, fertig, ruht, warnung, fehler,
+ * neu, kostenlos, dazu tag für Schlagworte. Alte Themennamen bildet badge.php ab.
  */
 
 .c-badge {
@@ -35,9 +35,10 @@
     --badge-fg: var(--web-status-planung-text);
   }
 
+  /* Aktiv = läuft gerade: kräftige Markenfläche, bewusst keine Warnfarbe */
   &[data-theme='aktiv'] {
-    --badge-bg: var(--status-bearbeitung-bg);
-    --badge-fg: var(--status-bearbeitung-text);
+    --badge-bg: var(--secondary);
+    --badge-fg: var(--lightestText);
   }
 
   &[data-theme='review'] {
@@ -53,6 +54,11 @@
   &[data-theme='ruht'] {
     --badge-bg: var(--status-disabled-bg);
     --badge-fg: var(--status-disabled-text);
+  }
+
+  &[data-theme='warnung'] {
+    --badge-bg: var(--status-bearbeitung-bg);
+    --badge-fg: var(--status-bearbeitung-text);
   }
 
   &[data-theme='fehler'] {

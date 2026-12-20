@@ -154,7 +154,14 @@
   gap: var(--size-4);
   margin-bottom: var(--size-4);
   cursor: pointer;
-  align-items: center;
+
+  /* Kästchen sitzt auf der ersten Zeile, auch bei mehrzeiligem Text */
+  align-items: flex-start;
+}
+
+.dreamform-checkbox input,
+.dreamform-radio input {
+  margin-top: 0.125rem;
 }
 
 .dreamform-checkbox:last-child,
@@ -414,6 +421,18 @@
 
   .dreamform-field-group .dreamform-field {
     margin-bottom: 0;
+  }
+}
+
+/* DreamForm setzt Spalten als Inline-Raster (repeat(12, 1fr)) ohne Abstand.
+   Hier bekommen sie einen Spaltenabstand; unter 600 px stehen sie untereinander. */
+.dreamform > div[style*='grid-template-columns'] {
+  column-gap: var(--space-16);
+}
+
+@media (width < 600px) {
+  .dreamform > div[style*='grid-template-columns'] > div {
+    grid-column: 1 / -1 !important;
   }
 }
 
