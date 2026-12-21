@@ -14,6 +14,8 @@ return [
     'panel' => [
         'install' => true,
         'slug' => 'panel',
+        // Bildmarke im Browser-Tab, wie auf der Website (snippets/seo/meta.php)
+        'favicon' => 'assets/svg/machmit-logo.svg',
     ],
 
     'date.timezone' => 'Europe/Berlin',
