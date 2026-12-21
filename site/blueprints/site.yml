@@ -1,78 +1,134 @@
-# The `site.yml` blueprint defines the look of the start page (Dashboard) of the Panel.
+# Dashboard des Panels.
 
-# The site blueprint usually provides easy access to all main pages of the site.
-# In this example blueprint, we also show subpages of the `photography` and `notes` pages.
-# More about the site blueprint: https://getkirby.com/docs/reference/panel/blueprints/site
 
-# add different tabs to clean up the site panel
+# Reihenfolge: erst Inhalte (Redaktion), dann Website-Einstellungen (Admin).
 tabs:
   pages:
-    label: Seiten
+    label: Inhalte
     icon: page
-    sections:
-      # The `pages` pages section shows other main pages of the site
-      # Using the `templates` option, we limit which types of pages are shown
-      # Using the `create` option, we limit the type of page that can be created when a new page is created
-      # Note that the `sandbox` page and the `error` page that also exist in the content folder but use different blueprints thus do not show up in the list
-      # Since the error page's blueprint is set to `read: false`, it wouldn't show up here even if you added the error blueprint to the templates list
-      pages:
-        type: pages
-        query: site.children.filterBy("slug", "not in", ["signage", "project-archive", "contact", "impressum", "forms", "components", "newsletter", "newsletter-abmelden", "newsletter-modal", "rooms"])
-        create:
-          - default
-          - projects
-          - blog
-          - team
-          - sitemap
+    columns:
+      main:
+        width: 2/3
+        sections:
+          # Technische Seiten (Fehlerseite, Formulare, Signage, Komponenten, Räume)
+          # stehen nach Vorlage bzw. Slug nicht hier; Newsletter und Projektarchiv
+          # haben eigene Reiter oder hängen an „Projekte“.
+          pages:
+            type: pages
+            label: Hauptseiten
+            help: Seiten im Hauptmenü und auf der Website verlinkt.
+            query: site.children.listed.filterBy("intendedTemplate", "not in", ["error", "forms", "signage", "page", "newsletters"]).filterBy("slug", "not in", ["rooms", "project-archive"])
+            layout: list
+            create:
+              - default
+              - projects
+              - team
+              - sitemap
+          morePages:
+            type: pages
+            label: Weitere Seiten und Entwürfe
+            help: Nicht im Menü, aber erreichbar (z. B. Impressum, Kontakt) – oder noch nicht veröffentlicht.
+            query: site.childrenAndDrafts.filterBy("isListed", false).filterBy("intendedTemplate", "not in", ["error", "forms", "signage", "page", "newsletters", "newsletter-unsubscribe"]).filterBy("slug", "not in", ["rooms", "project-archive"])
+            layout: list
+            create: false
+      side:
+        width: 1/3
+        sections:
+          latestUpdates:
+            type: pages
+            label: Neueste Projektupdates
+            query: site.find("projects").index(true).filterBy("intendedTemplate", "project_step").sortBy("project_start_date", "desc").limit(5)
+            info: "{{ page.parent.title }} · {{ page.project_start_date.toDate('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Projektupdates
+          latestNotes:
+            type: pages
+            label: Neueste Tagebucheinträge
+            query: site.find("notes").childrenAndDrafts.sortBy("publishedTimestamp", "desc").limit(5)
+            info: "{{ page.published('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Einträge
+
+  projects:
+    label: MachMit!
+    icon: bolt
+    columns:
+      main:
+        width: 2/3
+        sections:
+          projectsRunning:
+            type: pages
+            label: Laufende Projekte
+            help: Alles außer „abgeschlossen“. Nach Themenfeld sortiert auf der Seite „MachMit!“.
+            query: site.find("projects").children.filterBy("project_status", "!=", "abgeschlossen")
+            info: "{{ page.project_status }}"
+            layout: list
+            create: false
+            empty: Keine laufenden Projekte
+          projectsDrafts:
+            type: pages
+            label: Projekt-Entwürfe
+            query: site.find("projects").drafts
+            layout: list
+            create: false
+            empty: Keine Entwürfe
+      side:
+        width: 1/3
+        sections:
+          projectsPage:
+            type: pages
+            label: Seite „MachMit!“ und Archiv
+            help: Neues Projekt anlegen, Themenfelder und Einleitung auf der Seite „MachMit!“.
+            query: site.children.filterBy("slug", "in", ["projects", "project-archive"])
+            layout: list
+            create: false
+          projectUpdates:
+            type: pages
+            label: Projektupdates
+            help: Neueste zuerst, inkl. Entwürfe.
+            query: site.find("projects").index(true).filterBy("intendedTemplate", "project_step").sortBy("project_start_date", "desc").limit(10)
+            info: "{{ page.parent.title }} · {{ page.project_start_date.toDate('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Projektupdates
+
   newsletter:
     label: Newsletter
     icon: email
     columns:
-      left:
+      main:
         width: 2/3
+        sections:
+          newsletterDrafts:
+            type: pages
+            label: Ausgaben in Arbeit
+            query: site.find("newsletter").childrenAndDrafts.filterBy("isListed", false)
+            layout: list
+            create: false
+            empty: Keine Ausgabe in Arbeit
+          newsletterIssues:
+            type: pages
+            label: Veröffentlichte Ausgaben
+            query: site.find("newsletter").children.listed.sortBy("published", "desc")
+            info: "{{ page.published.toDate('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Ausgaben
+      side:
+        width: 1/3
         sections:
           newsletterPage:
             type: pages
-            label: Newsletter
-            query: site.index.filterBy("id", "newsletter")
+            label: Newsletter-Seite
+            help: Neue Ausgabe anlegen, Anmeldung (Teaser, Formular) und Empfänger.
+            query: site.children.filterBy("slug", "newsletter")
+            layout: list
             create: false
-            templates:
-              - newsletters
-      right:
-        width: 1/3
-        sections:
-          teaserSettings:
-            type: fields
-            fields:
-              newsletterTeaserHeadline:
-                type: text
-                label: Teaser Headline
-              newsletterTeaserSubheadline:
-                type: text
-                label: Teaser Subheadline
-              newsletterTeaserText:
-                type: text
-                label: Teaser Text
-              newsletterTeaserButtonText:
-                type: text
-                label: Teaser Button Text
-              registrationForm:
-                extends: dreamform/fields/form
-              modalHeadline:
-                type: text
-                label: Modal Headline
-              modalText:
-                type: textarea
-                label: Modal Text
-  navigation:
-    label: Navigation
-    icon: menu
-    fields:
-      navigation:
-        type: pages
-        label: Navigation
+
   team:
-    label: Team & Partners
+    label: Team & Partner
     icon: users
     sections:
       staff:
@@ -104,21 +160,98 @@ tabs:
         query: site.find("notes").drafts()
         label: Entwürfe
   footer:
-    label: Footer
-    icon: text-bottom
-    fields:
-      social:
-        type: structure
-        label: Links
-        fields:
-          link: 
-            type: url
-            required: true
-          title: 
-            type: text
-      general:
-        type: pages
-        label: Generelle Seiten
+    label: Navigation & Fußzeile
+    icon: menu
+    columns:
+      nav:
+        width: 1/3
+        sections:
+          navInfo:
+            type: info
+            label: Hauptmenü (oben)
+            text: Die Menüpunkte in der Kopfzeile jeder Seite, in dieser Reihenfolge.
+          navFields:
+            type: fields
+            fields:
+              navigation:
+                type: pages
+                label: Menüpunkte
+      footerMain:
+        width: 2/3
+        sections:
+          footerInfo:
+            type: info
+            label: Fußzeile (unten)
+            text: Spalten am Seitenende. Ohne eigene Spalten gilt „MachMit!Haus“ (= Hauptmenü), „Kontakt“ und „Newsletter“.
+          footerFields:
+            type: fields
+            fields:
+              footer_columns:
+                type: structure
+                label: Spalten
+                help: Bis zu vier Spalten, in dieser Reihenfolge. Nur hier ausgewählte Seiten erscheinen in der Fußzeile. Leer = Hauptnavigation, Kontakt und Newsletter.
+                max: 4
+                sortable: true
+                columns:
+                  title:
+                    width: 1/3
+                  type:
+                    width: 1/3
+                  pages:
+                    width: 1/3
+                fields:
+                  title:
+                    type: text
+                    label: Überschrift
+                    required: true
+                    width: 1/2
+                  type:
+                    type: select
+                    label: Inhalt
+                    required: true
+                    default: links
+                    width: 1/2
+                    options:
+                      links: Ausgewählte Seiten
+                      contact: Kontakt und Social Links
+                      newsletter: Neueste Newsletter
+                  pages:
+                    type: pages
+                    label: Seiten
+                    help: Reihenfolge per Ziehen.
+                    query: site.index
+                    when:
+                      type: links
+                  limit:
+                    type: number
+                    label: Anzahl Ausgaben
+                    default: 3
+                    min: 1
+                    max: 6
+                    when:
+                      type: newsletter
+              social:
+                type: structure
+                label: Social Links
+                help: Erscheinen nur in einer Spalte mit Inhalt „Kontakt und Social Links“ – im Standard die Spalte „Kontakt“.
+                fields:
+                  link:
+                    type: url
+                    label: Adresse
+                    required: true
+                  title:
+                    type: text
+                    label: Bezeichnung
+              general:
+                type: pages
+                label: Rechtliche Seiten
+                help: Klein in der untersten Zeile, z. B. Impressum und Datenschutz.
+                width: 1/2
+              footer_copyright:
+                type: text
+                label: Copyright-Zeile
+                placeholder: MachMit!Haus Goslar
+                width: 1/2
   forms:
     label: Formulare
     icon: document

@@ -1,9 +1,9 @@
-title: Newsletters
+title: Newsletter-Übersicht
 icon: email
 
 tabs:
   content:
-    label: Content
+    label: Inhalt
     icon: text
     columns:
       - width: 1/2
@@ -29,11 +29,12 @@ tabs:
             type: textarea
             placeholder: Beschreibung der Newsletter-Seite und was Nutzer erwarten können
           cta_text:
-            label: Call-to-Action Text
+            label: "Abo-Band: Text"
             type: textarea
-            placeholder: Text für den Newsletter-Abonnement-CTA
+            placeholder: Text für den Abo-Aufruf unter den Ausgaben
+            help: Erscheint als goldenes Band unter der Liste. Leer = kein Band.
           cta_button_text:
-            label: Call-to-Action Button Text
+            label: "Abo-Band: Button-Beschriftung"
             type: text
             placeholder: Jetzt abonnieren
             
@@ -65,6 +66,48 @@ tabs:
             type: pages
             status: listed
             template: newsletter
+
+  signup:
+    label: Anmeldung
+    icon: email
+    columns:
+      - width: 1/2
+        sections:
+          teaser:
+            type: fields
+            label: Teaser auf der Startseite
+            fields:
+              newsletterTeaserHeadline:
+                type: text
+                label: Überschrift
+              newsletterTeaserSubheadline:
+                type: text
+                label: Unterzeile
+              newsletterTeaserText:
+                type: text
+                label: Text
+              newsletterTeaserButtonText:
+                type: text
+                label: Button-Beschriftung
+                placeholder: Newsletter abonnieren
+      - width: 1/2
+        sections:
+          modal:
+            type: fields
+            label: Anmeldefenster
+            fields:
+              registrationForm:
+                extends: dreamform/fields/form
+                label: Formular
+                help: Das DreamForm-Formular, mit dem man sich anmeldet.
+              modalHeadline:
+                type: text
+                label: Überschrift
+                placeholder: Newsletter abonnieren
+              modalText:
+                type: textarea
+                label: Text
+                placeholder: Erhalte Neuigkeiten aus dem MachMit!Haus direkt per E-Mail.
 
   recipients:
     label: Empfänger

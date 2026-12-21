@@ -10,20 +10,32 @@ use Kirby\Toolkit\Str;
 */
 $showTeaser = $showTeaser ?? true;
 
-$modalHeadline = $site->newsletterModalHeadline()->or('Newsletter abonnieren');
-$modalText = $site->newsletterModalText()->or('Erhalte Neuigkeiten aus dem MachMit!Haus direkt per E-Mail.');
-$modalForm = $site->registrationForm();
+// Die Einstellungen liegen auf der Newsletter-Übersicht (Reiter „Anmeldung“).
+// Fallback auf die alten Felder der Website, bis der Inhalt umgezogen ist.
+$newsletterPage = $site->find('newsletter');
+$setting = function (string $key, ?string $legacy = null) use ($site, $newsletterPage) {
+    $value = $newsletterPage?->content()->get($key);
+    if ($value && $value->isNotEmpty()) {
+        return $value;
+    }
+    $old = $site->content()->get($key);
+    return $old->isNotEmpty() || $legacy === null ? $old : $site->content()->get($legacy);
+};
+
+$modalHeadline = $setting('modalHeadline', 'newsletterModalHeadline')->or('Newsletter abonnieren');
+$modalText = $setting('modalText', 'newsletterModalText')->or('Erhalte Neuigkeiten aus dem MachMit!Haus direkt per E-Mail.');
+$modalForm = $setting('registrationForm');
 ?>
 <?php if ($showTeaser === true) : ?>
 <div class="c-newsletter-teaser grid-item" data-span="1/2">
   <div class="mb-5">
-    <h2 class="type-headline-big color-fg-light mb-3"><?= $site->newsletterTeaserHeadline() ?></h2>
-    <p class="type-title-small color-fg-light mb-3"><?= $site->newsletterTeaserSubheadline() ?></p>
-    <p class="type-text color-fg-light"><?= $site->newsletterTeaserText() ?></p>
+    <h2 class="type-headline-big color-fg-light mb-3"><?= $setting('newsletterTeaserHeadline') ?></h2>
+    <p class="type-title-small color-fg-light mb-3"><?= $setting('newsletterTeaserSubheadline') ?></p>
+    <p class="type-text color-fg-light"><?= $setting('newsletterTeaserText') ?></p>
   </div>
   <div>
     <?php snippet('utilities/button', [
-        'label' => $site->newsletterTeaserButtonText(),
+        'label' => $setting('newsletterTeaserButtonText'),
         'class' => 'newsletter-subscribe-open',
         'attrs' => ['aria-haspopup' => 'dialog', 'aria-controls' => 'newsletter-subscribe-modal', 'data-modal-open' => 'newsletter-subscribe-modal'],
     ]) ?>

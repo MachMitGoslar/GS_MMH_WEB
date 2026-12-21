@@ -1,0 +1,20 @@
+/*
+ * Panel im MachMit!-Look – bewusst zurückhaltend: nur die Akzentfarbe
+ * (Fokus, Auswahl, aktive Reiter) in Markengold statt Kirby-Blau.
+ * Kirby lädt diese Datei automatisch ins Panel. Werte aus der Website:
+ * primary #ab7c00 (Fokus 3,4:1 auf Weiß), secondary #392a01.
+ */
+:root {
+  --color-focus: #ab7c00;
+  --color-focus-light: #ab7c00;
+  --color-focus-outline: #ab7c00;
+}
+
+/* Aktiver Reiter und aktiver Menüpunkt: goldene Markierung */
+.k-tabs-button[aria-current='true']::after {
+  background: #ab7c00;
+}
+
+.k-panel-menu-button[aria-current='true'] {
+  --button-color-icon: #ab7c00;
+}

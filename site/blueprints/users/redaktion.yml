@@ -1,0 +1,47 @@
+# Rolle Redaktion: pflegt alle Inhalte bis zur Veröffentlichung. Struktur der
+# Website (Navigation, Fußzeile, SEO), Benutzer, System und Git bleiben bei
+# Admin. Weitere Regeln (nur Entwürfe löschen, Formulare und Bildschirme,
+# Team-Zuordnung, Newsletter an alle) prüft site/plugins/mmh-site/src/Editorial.php.
+title: Redaktion
+description: Pflegt Inhalte – Projekte, Tagebuch, Newsletter, Team, Termine, Signage-Folien.
+
+extends: users/default
+
+permissions:
+  access:
+    system: false
+    users: false
+    languages: false
+    git-content: false
+  site:
+    update: false
+    changeTitle: false
+  pages:
+    changeSlug: false
+    changeTemplate: false
+  user:
+    changeRole: false
+    delete: false
+  users:
+    create: false
+    delete: false
+    update: false
+    changeRole: false
+    changeEmail: false
+    changeName: false
+    changeLanguage: false
+    changePassword: false
+  languages:
+    create: false
+    delete: false
+    update: false
+  thathoff.git-content:
+    revert: false
+    commit: false
+    pull: false
+    push: false
+    createBranch: false
+    switchBranch: false
+    fetch: false
+    reset: false
+    removeIndexLock: false

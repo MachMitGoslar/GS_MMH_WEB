@@ -130,7 +130,7 @@ tabs:
             label: Hervorheben
             type: toggle
             text: Diesen Eintrag in Listen hervorheben
-            help: Featured Einträge werden prominenter dargestellt
+            help: Steht im Tagebuch doppelt breit auf heller Goldfläche mit „Im Fokus“. Sparsam einsetzen, höchstens zwei gleichzeitig.
             
           # Comments or feedback
           internal_notes:

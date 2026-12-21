@@ -117,7 +117,7 @@ tabs:
                 - footnote
           tags:
             type: tags
-            label: Tags
+            label: Schlagworte
         empty: Noch keine Projektschritte angelegt
         sortBy: project_start_date asc
 

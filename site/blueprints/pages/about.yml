@@ -39,7 +39,7 @@ tabs:
         label: Titel
       subheadline:
         type: text
-        label: Subtitel
+        label: Untertitel
       layout:
         extends: fields/layout
         layouts:

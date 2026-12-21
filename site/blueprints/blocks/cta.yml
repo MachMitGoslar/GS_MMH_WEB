@@ -14,7 +14,7 @@ fields:
       - value: right
         icon: text-right
   title:
-    label: Title
+    label: Titel
     type: writer
     placeholder: Eine aussagekräftige Überschrift
     nodes:
