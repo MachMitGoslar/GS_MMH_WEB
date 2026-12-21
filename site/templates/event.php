@@ -128,7 +128,7 @@ if ($detail['is_free'] === true || $detail['price_info'] !== '') {
 <?php endsnippet() ?>
 <?php snippet('layout/header'); ?>
 
-<main class="main main--event">
+<main class="l-page main main--event" data-template="detail">
   <article class="c-event content" data-cancelled="<?= $detail['is_cancelled'] ? 'true' : 'false' ?>">
 
     <?php snippet('utilities/back-link', ['back' => $eventBack, 'class' => 'c-event__back']) ?>
@@ -202,7 +202,7 @@ if ($detail['is_free'] === true || $detail['price_info'] !== '') {
       <?php endforeach ?>
     <?php endsnippet() ?>
 
-    <div class="c-event__body">
+    <div class="c-event__body l-split">
       <div class="c-event__main">
         <?php if ($detail['description'] !== '') : ?>
           <section class="c-event__section">

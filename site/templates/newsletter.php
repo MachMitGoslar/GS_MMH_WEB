@@ -19,7 +19,7 @@
 
 <?php snippet('layout/header'); ?>
 
-<main class="main main--newsletter">
+<main class="l-page main main--newsletter" data-template="article">
   <!-- Newsletter Hero Section -->
   <section class="newsletter-cover">
     <div class="newsletter-cover-content">
@@ -36,7 +36,7 @@
 
   <!-- Author Section -->
   <?php if ($author = $page->author()->toPage()) : ?>
-    <section class="grid content mb-7">
+    <section class="grid content">
       <div class="newsletter-author-section grid-item" data-span="1/1">
         <div class="newsletter-author-content">
           <div class="newsletter-author-profile">
@@ -57,7 +57,7 @@
   <?php endif ?>    
   <!-- Weekly Schedule Section -->
     <?php if ($page->weekly_dates() && $page->weekly_dates()->isNotEmpty()) : ?>
-      <section class="grid content mb-7">
+      <section class="grid content">
         <div class="grid-item" data-span="1/1">
           <h2 class="type-headline-biggest mb-3">Die Woche im MachMit!Haus</h2>
         <div class="weekly-calendar">
@@ -124,7 +124,7 @@
 
     <!-- Upcoming Dates Section -->
     <?php if ($page->upcomming_dates() && $page->upcomming_dates()->isNotEmpty()) : ?>
-      <section class="grid content mb-7">
+      <section class="grid content">
         <div class="grid-item" data-span="1/1">
           <h2 class="type-headline-biggest mb-4">Kommende Termine</h2>
           
@@ -185,7 +185,7 @@
 
     <!-- Timeline/Year in Review Section -->
     <?php if ($page->timeline() && $page->timeline()->isNotEmpty()) : ?>
-      <section class="grid content mb-7">
+      <section class="grid content">
         <div class="grid-item" data-span="1/1">
           <h2 class="type-headline-biggest mb-3">Jahresrückblick</h2>
           <div class="timeline-container">
@@ -248,7 +248,7 @@
 
     <!-- Reviews Section -->
     <?php if ($page->review_entries() && $page->review_entries()->isNotEmpty()) : ?>
-      <section class="grid content mb-7">
+      <section class="grid content">
         <div class="grid-item" data-span="1/1">
           <h2 class="type-headline-biggest mb-4">Rückblicke</h2>
           <ul class="grid newsletter-grid mb-4">
@@ -267,7 +267,7 @@
 
     <!-- Current Projects Section -->
     <?php if ($page->actual_entries() && $page->actual_entries()->isNotEmpty()) : ?>
-      <section class="grid content mb-7">
+      <section class="grid content">
         <div class="grid-item" data-span="1/1">
           <h2 class="type-headline-biggest mb-4">Aktuelle Projekte</h2>
           <ul class="grid newsletter-grid mb-4">
@@ -289,7 +289,7 @@
 
     <!-- Previews Section -->
     <?php if ($page->upcoming_entries() && $page->upcoming_entries()->isNotEmpty()) : ?>
-      <section class="grid content mb-7">
+      <section class="grid content">
         <div class="grid-item" data-span="1/1">
           <h2 class="type-headline-biggest mb-4">Vorschau</h2>
           <ul class="grid newsletter-grid mb-4">
@@ -309,7 +309,7 @@
 
     <!-- News Section -->
     <?php if ($page->news() && $page->news()->isNotEmpty()) : ?>
-      <section class="grid content mb-7">
+      <section class="grid content">
         <div class="grid-item" data-span="1/1">
           <h2 class="type-headline-biggest mb-4">Nachrichten aus dem MachMit!Haus</h2>
           <ul class="grid newsletter-grid mb-4">
@@ -327,7 +327,7 @@
 
 
     <!-- Contact & Info Footer -->
-    <section class="grid content mb-7">
+    <section class="grid content">
       <?php if ($page->closingsinfos() && $page->closingsinfos()->isNotEmpty()) : ?>
         <div class="c-newsletter-teaser grid-item" data-span="1/1">
           <div class="flex items-center mb-5">

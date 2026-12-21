@@ -18,7 +18,7 @@
     --color-project-ink: <?= $projectColor['ink'] ?>;
   }
 <?php endif ?>
-  @media (min-width: 768px) {
+  @media (width >= 960px) {
     .project-team-strip.is-floating.is-expanded,
     .project-team-strip.is-floating:focus-within {
       direction: rtl;
@@ -73,18 +73,11 @@
     }
   }
 </style>
-  <main<?= $projectAccents ? ' class="has-project-accent"' : '' ?>>
-  <div class="mb-4">
-    <?=snippet('sections/hero')?>
-  </div>
-  <section class="grid content">
-    <div class="grid-item" data-span="1/1">
-
-      <div class="project-title-wrapper">
-        <?php snippet('utilities/page-title', [
-            'title' => $page->headline()->or($page->title()),
-            'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
-            'after' => function () use ($page, $site, $teamMembers, $projectAccents) {
+  <main class="l-page<?= $projectAccents ? ' has-project-accent' : '' ?>" data-template="detail">
+    <?php snippet('layout/page-head', [
+        'title' => $page->headline()->or($page->title()),
+        'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
+        'after' => function () use ($page, $site, $teamMembers, $projectAccents) {
                 ?>
                 <?php $themePages = $page->themePages(); ?>
                 <?php if ($themePages->isNotEmpty()) : ?>
@@ -132,21 +125,20 @@
             </div>
                 <?php endif ?>
                 <?php
-            },
-        ]) ?>
-      </div>
+        },
+    ]) ?>
 
-    </div>
-
-    <div id="project-description" class="grid-item" data-span="<?= $page->project_steps()->isNotEmpty() ? '2/3' : '1/1' ?>">
-        <h3 class="type-title"> Projektbeschreibung</h3>
+  <div class="l-container">
+    <div class="<?= $page->project_steps()->isNotEmpty() ? 'l-split project-detail' : 'project-detail' ?>">
+      <div id="project-description" class="l-stack l-stack--loose">
+        <h2 class="type-title">Projektbeschreibung</h2>
         <div class="designer">
         <?php snippet('utilities/layouts', ['layouts' => $page->text()->toLayouts(), 'wrapperClass' => 'grid project-layout-grid', 'highlight' => true]) ?>
         </div>
 
         <section class="project-update-gallery">
           <?php if ($page->show_project_step_pictures() == 'true' && count($page->projectUpdatePictures()) > 0) : ?>
-            <h2> Bilder aus dem Projekt </h2>
+            <h2 class="type-title">Bilder aus dem Projekt</h2>
             
                 <?php
                 $block = new Kirby\Cms\Block(
@@ -168,22 +160,16 @@
   
 
         </section>
-
-    </div>
-
-    
-
-
+      </div>
 
       <?php if ($page->project_steps()->isNotEmpty()) : ?>
-    <div id="timeline" class="grid-item" data-span="1/3">
+        <aside id="timeline" aria-label="Projektentwicklung">
             <?php snippet(name: 'content-types/projects/projectTimeline', data: ['project_steps' => $page->project_steps()]) ?>
-    </div>
+        </aside>
       <?php endif ?>
-
-  </section>
-  <section>
-  </section>
+    </div>
+  </div>
+  </main>
   <?php snippet('content-types/projects/formModals') ?>
 <?php if ($teamMembers->isNotEmpty()) : ?>
 <script>
@@ -194,7 +180,7 @@
       return;
     }
 
-    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    const mediaQuery = window.matchMedia('(width >= 960px)');
     const originalParent = teamStrip.parentNode;
     const originalNextSibling = teamStrip.nextSibling;
     const teamMembersList = Array.from(teamStrip.querySelectorAll('.project-team-member'));

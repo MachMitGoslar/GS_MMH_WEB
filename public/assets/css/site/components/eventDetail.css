@@ -1,13 +1,12 @@
 .c-event {
-  --event-gap: 1.5rem;
-  --event-radius: 0.75rem;
-  --event-border: 1px solid rgb(0 0 0 / 10%);
+  --event-gap: var(--space-24);
+  --event-radius: var(--web-radius-tile);
+  --event-border: 1px solid var(--web-card-border);
 
   display: flex;
   flex-direction: column;
   gap: var(--event-gap);
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
+  padding-top: var(--space-24);
 }
 
 .c-event__back {
@@ -49,19 +48,10 @@
   text-decoration-thickness: 2px;
 }
 
-/* Body layout */
+/* Body layout: l-split (Inhalt | Seitenleiste) */
 
 .c-event__body {
-  display: grid;
-  gap: var(--event-gap);
-  grid-template-columns: 1fr;
-
-  @media (width >= 960px) {
-    & {
-      grid-template-columns: 2fr 1fr;
-      align-items: start;
-    }
-  }
+  --split-aside: 22rem;
 }
 
 .c-event__main,

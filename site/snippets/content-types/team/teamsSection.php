@@ -13,9 +13,8 @@
 
 
 <section class="team-section">
-    <div class="grid content">
-        <br />
-      <div class="grid-item" data-span="1/1">
+    <div class="l-container">
+      <div class="l-stack l-stack--loose">
         
         <!-- Main Team -->
         <?= snippet('content-types/team/teamGallery', [
