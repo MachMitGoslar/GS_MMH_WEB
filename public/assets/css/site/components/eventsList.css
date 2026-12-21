@@ -109,14 +109,11 @@
   gap: 0.6rem;
 }
 
+/* Tagesleiste ohne eigene Karte: die Tageskacheln sind schon Flächen */
 .main--events .events-calendar-shell {
-  padding: 1.4rem;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid var(--shadowRgba);
-  border-radius: var(--radius-24);
-  background: var(--surface);
 }
 
 .main--events .events-calendar-shell__header,

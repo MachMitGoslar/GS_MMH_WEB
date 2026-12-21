@@ -12,6 +12,7 @@
  *                  (run `npm run pr-template` after changing the list)
  * visual: false  -> smoke only (content depends on time or external APIs)
  * hide: [css]    -> selectors hidden in screenshots (randomised content)
+ * design: false -> left out of the design rules (design.spec.js)
  * known: '...'   -> expected to fail for the given reason (test.fail); the test
  *                  turns red as soon as the page works, so the entry gets removed
  */
@@ -63,9 +64,11 @@ module.exports = [
   { name: 'informations', label: 'Mehr Informationen', path: '/informations' },
   // Rendern sauber, seit das Rooms-Plugin fertig ist; Buchungsformulare mit
   // Datumsangaben bleiben aus dem visuellen Vergleich.
-  { name: 'rooms', path: '/rooms', visual: false },
-  { name: 'room', path: '/rooms/empfangsraum', visual: false },
+  { name: 'rooms', path: '/rooms', visual: false, design: false },
+  { name: 'room', path: '/rooms/empfangsraum', visual: false, design: false },
   { name: 'impressum', label: 'Impressum', path: '/impressum' },
+  // Nur auf Entwicklungs- und Testsystemen; sonst 404 und übersprungen
+  { name: 'designsystem', path: '/designsystem', visual: false },
   {
     name: 'not-allowed',
     label: 'Zugriff verweigert',

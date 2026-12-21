@@ -15,6 +15,7 @@ use Mmh\Site\DesignSystem;
 
 $colors = DesignSystem::colors();
 $sections = [
+    'leitlinien' => 'Leitlinien',
     'farben' => 'Farben',
     'farbwelten' => 'Farbwelten',
     'typografie' => 'Typografie',
@@ -22,16 +23,61 @@ $sections = [
     'layout' => 'Layout',
     'icons' => 'Icons',
     'bausteine' => 'Bausteine',
+    'formulare' => 'Formulare',
+    'organismen' => 'Organismen',
+    'vorlagen' => 'Seitenvorlagen',
     'bloecke' => 'Blöcke',
 ];
+
+// Leitlinien: dieselben Regeln wie im UI/UX-Vorschlag; Prüfung in Klammern
+$rules = [
+    ['Keine Karte in einer Karte', 'Eine Fläche mit Rand, Hintergrund oder Schatten enthält keine weitere solche Fläche. Inhalte in einer Karte gliedern Abstand und Trennlinien.', 'Playwright'],
+    ['Ein Schatten, eine Ebene', 'Schatten bekommt nur, was über der Seite schwebt: Dialog, Menü, Popup (--web-elevation-overlay). Karten sind flach, mit Rand.', 'Stylelint, Playwright'],
+    ['Eine Breite für Text', 'Fließtext höchstens etwa 70 Zeichen breit (l-prose, --web-measure). Bilder, Raster und Karten nutzen die volle Breite.', ''],
+    ['Abstände aus einer Skala', '4, 8, 12, 16, 24, 32, 48, 64, 96 px als Tokens. Abschnitte stehen mit festem Abstand (l-page, --web-section).', ''],
+    ['Drei Umbrüche', '600, 960 und 1280 px, mobil zuerst. Dazwischen regeln fließende Größen (clamp()) und l-grid.', 'Stylelint'],
+    ['Schrift nur über Schriftstile', 'Templates nutzen die App-Schriftstile (type-*), keine Einzelgrößen.', ''],
+    ['Ein Akzent je Ansicht', 'Gelb (primary) markiert die eine Hauptaktion. Weitere Aktionen sind sekundär oder Textlinks.', ''],
+    ['Status ist Status, Marke ist Marke', 'Orange, Rot und Grün tragen nur Zustände. „aktiv“ steht auf secondary, „warnung“ ist orange.', 'Kontrast-Test'],
+    ['Tippflächen', 'Buttons, Chips und Navigation mobil mindestens 44 px hoch; nichts Antippbares unter 24 px.', 'Playwright'],
+    ['Echte Inhalte statt Dekoration', 'Keine Verläufe, Glaseffekte, Deko-Flächen oder Zufallsfotos. Ohne Titelfoto steht nur der Titel.', 'Stylelint (Farben)'],
+    ['Linksbündig lesen', 'Text steht linksbündig; zentriert nur kurze Einzelzeilen wie leere Zustände.', ''],
+    ['Feste Elemente verdecken nichts', 'Kopfzeile und Hinweis reservieren ihren Platz; Sprungziele berücksichtigen ihn (scroll-padding-top).', ''],
+    ['Kein Überlauf', 'Keine Seite ist auf 375 px breiter als der Bildschirm.', 'Playwright'],
+];
+
+$code = fn (string $source) => '<pre class="ds-code"><code>' . esc($source) . '</code></pre>';
 ?>
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
 <style>
   /* Only for this page (debug systems), not part of the site's stylesheet */
-  .ds-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .ds-section { scroll-margin-top: 7rem; padding-top: 2rem; border-top: 1px solid var(--color-dead-pixel-200); }
+  .ds-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--web-space-32); }
+  .ds-nav { position: sticky; top: var(--web-header-height); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--web-card-border); margin-inline: calc(-1 * var(--web-gutter)); padding-inline: var(--web-gutter); }
+  .ds-nav ul { list-style: none; margin: 0; padding: 0; }
+  .ds-nav a { display: flex; align-items: center; min-height: var(--touch-target); padding: 0 var(--space-12); border-radius: var(--radius-100); color: var(--darkText); text-decoration: none; white-space: nowrap; font-weight: var(--font-weight-bold); font-size: var(--typo-size-90); }
+  .ds-nav a:hover { background: var(--gray20); }
+  .ds-nav a[aria-current='true'] { color: var(--web-primaryText); background: var(--color-ripe-mango-100); }
+  @media (width >= 960px) {
+    .ds-shell { grid-template-columns: 12rem minmax(0, 1fr); align-items: start; }
+    .ds-nav { top: calc(var(--web-header-height) + var(--space-24)); margin: 0; padding: 0; border: 0; background: none; }
+    .ds-nav ul { flex-direction: column; overflow: visible; }
+  }
+  .ds-section { scroll-margin-top: 8rem; padding-top: 2rem; border-top: 1px solid var(--color-dead-pixel-200); }
+  .ds-section > h2 { margin-top: 0; }
+  .ds-section h3 { font-size: 1.25rem; line-height: 1.3; margin: var(--space-24) 0 var(--space-8); }
+  .ds-section .l-stack > h3 { margin: var(--space-16) 0 0; }
+  .ds-code { margin: var(--space-8) 0 var(--space-16); padding: var(--space-12) var(--space-16); border-radius: var(--web-radius-tile); background: var(--color-dead-pixel-100); overflow-x: auto; font-size: 0.75rem; line-height: 1.5; }
+  .ds-code code { font-family: ui-monospace, monospace; white-space: pre; }
+  .ds-rules { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: rule; }
+  .ds-rules li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--space-4) var(--space-12); padding: var(--space-16) 0; border-bottom: 1px solid var(--web-card-border); counter-increment: rule; }
+  .ds-rules li::before { content: counter(rule); grid-row: span 3; font-weight: var(--font-weight-bold); color: var(--web-primaryText); }
+  .ds-rules strong, .ds-rules p { margin: 0; }
+  .ds-table { width: 100%; border-collapse: collapse; font-size: var(--typo-size-90); }
+  .ds-table th, .ds-table td { text-align: left; vertical-align: top; padding: var(--space-12) var(--space-12) var(--space-12) 0; border-bottom: 1px solid var(--web-card-border); }
+  .ds-table th { font-weight: var(--font-weight-bold); }
+  @media (width < 600px) { .ds-table, .ds-table tbody, .ds-table tr, .ds-table td, .ds-table th { display: block; } .ds-table thead { display: none; } .ds-table td { border: 0; padding: var(--space-4) 0; } .ds-table tr { padding: var(--space-12) 0; border-bottom: 1px solid var(--web-card-border); } }
   .ds-note { color: var(--placeholder); font-size: var(--typo-size-90); }
   .ds-row { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
   .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); gap: 0.375rem; }
@@ -62,19 +108,37 @@ $sections = [
   }
 </style>
 
-<main class="main">
-  <section class="grid content mb-7">
-    <div class="grid-item" data-span="1/1">
-      <?php snippet('utilities/page-title', [
-          'eyebrow' => 'Nur auf Entwicklungs- und Testsystemen',
-          'title' => 'Design-System',
-          'subtitle' => 'Farben, Schrift, Abstände, Icons, Bausteine und jeder Block mit Beispieldaten – direkt aus dem Code gelesen.',
-      ]) ?>
-      <nav class="ds-nav" aria-label="Abschnitte">
-        <?php foreach ($sections as $id => $label) : ?>
-          <?php snippet('utilities/chip', ['label' => $label, 'href' => '#' . $id]) ?>
+<main class="l-page" data-template="text">
+  <?php snippet('layout/page-head', [
+      'eyebrow' => 'Nur auf Entwicklungs- und Testsystemen',
+      'title' => 'Design-System',
+      'subtitle' => 'Leitlinien, Tokens, Layout, Bausteine, Organismen und Seitenvorlagen – direkt aus dem Code gelesen.',
+  ]) ?>
+
+  <div class="l-container ds-shell">
+  <nav class="ds-nav" aria-label="Abschnitte">
+    <ul class="l-scroller">
+      <?php foreach ($sections as $id => $label) : ?>
+        <li><a href="#<?= $id ?>"><?= esc($label) ?></a></li>
+      <?php endforeach ?>
+    </ul>
+  </nav>
+
+  <section class="grid ds-body">
+
+    <!-- Leitlinien -->
+    <div class="grid-item ds-section" data-span="1/1" id="leitlinien">
+      <h2>Leitlinien</h2>
+      <p class="ds-note l-prose">Diese Regeln gelten für jede Seite. Wo eine Regel maschinell prüfbar ist, steht der Test dabei: Stylelint (<code>npm run lint:css</code>), Kontrast-Test (PHPUnit) oder Playwright (<code>tests/e2e/design.spec.js</code>).</p>
+      <ol class="ds-rules l-prose">
+        <?php foreach ($rules as [$title, $text, $check]) : ?>
+          <li>
+            <strong><?= esc($title) ?></strong>
+            <p><?= esc($text) ?></p>
+            <?php if ($check !== '') : ?><p class="ds-note">Geprüft: <?= esc($check) ?></p><?php endif ?>
+          </li>
         <?php endforeach ?>
-      </nav>
+      </ol>
     </div>
 
     <!-- Farben -->
@@ -236,6 +300,7 @@ $sections = [
         <?php snippet('utilities/button', ['label' => 'Auf Gelb']) ?>
         <?php snippet('utilities/button', ['label' => 'Zweite Aktion', 'variant' => 'secondary']) ?>
       </div>
+      <?= $code("<?php snippet('utilities/button', [\n    'label' => 'Mitmachen',\n    'href' => \$page->url(),\n    'variant' => 'primary', // secondary, tertiary\n    'size' => 'regular',    // small, large\n    'icon' => 'arrow-right',\n]) ?>") ?>
 
       <h3 class="mt-5">Filter <code class="ds-label">.c-chip-filter</code></h3>
       <div class="ds-atoms">
@@ -257,6 +322,7 @@ $sections = [
         <?php snippet('utilities/badge', ['label' => 'In Planung', 'theme' => 'project-planning', 'to' => 'Aktiv', 'themeTo' => 'project-active']) ?>
         <?php snippet('utilities/badge', ['label' => 'Mit Icon', 'theme' => 'primary', 'icon' => 'lightbulb', 'size' => 'large']) ?>
       </div>
+      <?= $code("<?php snippet('utilities/badge', ['label' => 'Aktiv', 'theme' => 'aktiv']) ?>\n<?php snippet('utilities/badge', ['label' => 'Achtung', 'theme' => 'warnung']) ?>") ?>
 
       <h3 class="mt-5">Chips <code class="ds-label">utilities/chip</code></h3>
       <div class="ds-atoms">
@@ -267,6 +333,7 @@ $sections = [
         <?php snippet('utilities/chip', ['label' => 'klein', 'size' => 'small']) ?>
         <?php snippet('utilities/chip', ['label' => 'als Link', 'href' => '#bausteine']) ?>
       </div>
+      <?= $code("<?php snippet('utilities/chip', ['label' => 'Ehrenamt', 'theme' => 'tag', 'href' => \$url]) ?>") ?>
 
       <h3 class="mt-5">Meta-Zeile <code class="ds-label">utilities/meta-line</code></h3>
       <?php snippet('utilities/meta-line', slots: true) ?>
@@ -279,12 +346,96 @@ $sections = [
         <?php snippet('utilities/fact', ['icon' => 'calendar', 'label' => 'Wann', 'value' => 'Jeden Donnerstag, 18 Uhr']) ?>
         <?php snippet('utilities/fact', ['icon' => 'map-pin', 'label' => 'Wo', 'value' => 'MachMit!Haus, Markt 7']) ?>
       <?php endsnippet() ?>
+      <?= $code("<?php snippet('utilities/fact', ['icon' => 'map-pin', 'label' => 'Wo', 'value' => 'Markt 7']) ?>") ?>
+
+      <h3 class="mt-5">Abschnittskopf <code class="ds-label">utilities/section-header</code></h3>
+      <div class="ds-demo">
+        <?php snippet('utilities/section-header', ['title' => 'Laufende Projekte', 'size' => 'big', 'action' => ['label' => 'Alle Projekte', 'href' => '#bausteine']]) ?>
+      </div>
+      <?= $code("<?php snippet('utilities/section-header', [\n    'title' => 'Laufende Projekte',\n    'size' => 'big', // regular, display\n    'action' => ['label' => 'Alle Projekte', 'href' => \$url],\n]) ?>") ?>
+
+      <h3 class="mt-5">Textlink <code class="ds-label">.c-text-link</code></h3>
+      <p class="type-text">Im Fließtext sind Links fett und gold: <a class="c-text-link" href="#bausteine">Zum Projekt</a>. Unterstrichen erst beim Darüberfahren.</p>
 
       <h3 class="mt-5">Avatar und Bild-Platzhalter <code class="ds-label">utilities/avatar, utilities/imagePlaceholder</code></h3>
       <div class="ds-atoms">
         <span class="ds-avatar"><?php snippet('utilities/avatar', ['name' => 'Beispiel Person', 'size' => 64]) ?></span>
         <div style="width: 16rem"><?php snippet('utilities/imagePlaceholder') ?></div>
       </div>
+    </div>
+
+    <!-- Formulare -->
+    <div class="grid-item ds-section" data-span="1/1" id="formulare">
+      <h2>Formulare</h2>
+      <p class="ds-note l-prose">DreamForm erzeugt das Markup; <code>components/forms.css</code> setzt Abstände, Felder und Zustände. Spalten bekommen 16 px Abstand und stehen unter 600 px untereinander. Formulare stehen ohne eigene Karte in Lesebreite.</p>
+      <form class="dreamform l-prose" onsubmit="return false">
+        <div style="display: grid; grid-template-columns: repeat(12, 1fr)">
+          <div style="grid-column-start: span 6">
+            <div class="dreamform-field">
+              <label class="dreamform-label" for="ds-first">Vorname <em>*</em></label>
+              <input class="dreamform-input" id="ds-first" type="text" placeholder="Alex">
+            </div>
+          </div>
+          <div style="grid-column-start: span 6">
+            <div class="dreamform-field" data-has-error>
+              <label class="dreamform-label" for="ds-last">Nachname <em>*</em></label>
+              <input class="dreamform-input" id="ds-last" type="text" aria-invalid="true">
+              <span class="dreamform-error">Bitte gib deinen Nachnamen an.</span>
+            </div>
+          </div>
+        </div>
+        <div class="dreamform-field">
+          <label class="dreamform-label" for="ds-topic">Thema</label>
+          <select class="dreamform-select" id="ds-topic"><option>Digitale Stadt</option><option>Ehrenamt</option></select>
+        </div>
+        <div class="dreamform-field">
+          <label class="dreamform-label" for="ds-text">Nachricht</label>
+          <textarea class="dreamform-textarea" id="ds-text" placeholder="Worum geht es?"></textarea>
+        </div>
+        <div class="dreamform-field">
+          <div class="dreamform-checkbox"><input type="checkbox" id="ds-ok"><label for="ds-ok">Ich bin einverstanden, dass meine Angaben für die Antwort gespeichert werden. Der Text darf ruhig über mehrere Zeilen laufen.</label></div>
+        </div>
+        <?php snippet('utilities/button', ['label' => 'Senden', 'type' => 'submit']) ?>
+      </form>
+    </div>
+
+    <!-- Organismen -->
+    <div class="grid-item ds-section" data-span="1/1" id="organismen">
+      <div class="l-stack">
+        <h2>Organismen</h2>
+        <p class="ds-note l-prose">Größere Teile aus Bausteinen. Sie setzen keinen Außenabstand; den gibt die Seitenvorlage.</p>
+
+        <h3>Kopfzeile <code class="ds-label">layout/header</code></h3>
+        <p class="type-text l-prose">Fester Platz von <code>--web-header-height</code>, sticky, ohne Schatten. Unter 960 px: Zurück, Logo, Menü-Knopf. Das Menü öffnet als Vollbild-Blatt mit Schließen-Knopf, der aktive Punkt hat einen goldenen Balken; Esc schließt, die Seite dahinter scrollt nicht (<code>assets/js/menu.js</code>).</p>
+
+        <h3>Seitenkopf <code class="ds-label">layout/page-head</code></h3>
+        <p class="type-text l-prose">Mit Titelfoto, wenn die Seite eines hat, sonst nur der Titel auf der Fläche. Nimmt dieselben Angaben wie <code>utilities/page-title</code>.</p>
+        <div class="ds-demo"><?php snippet('utilities/page-title', ['eyebrow' => 'Projekt', 'title' => 'GeoTour Goslar', 'subtitle' => 'Mit Kaiser, Erz und Adler durch die Stadt']) ?></div>
+        <?= $code("<?php snippet('layout/page-head', [\n    'title' => \$page->headline()->or(\$page->title()),\n    'subtitle' => \$page->subheadline()->or(null),\n    // 'media' => false  // nie ein Foto\n]) ?>") ?>
+
+        <h3>Fußzeile <code class="ds-label">layout/footer</code></h3>
+        <p class="type-text l-prose">Drei Spalten im <code>l-grid</code>: Navigation, Kontakt (aus der Kontaktseite), Newsletter (die drei neuesten Ausgaben). Darunter ©, rechtliche Seiten (Site-Feld „Generelle Seiten“) und der Kirby-Hinweis.</p>
+
+        <h3>Karten</h3>
+        <p class="type-text l-prose">Flach mit Rand (<code>--web-card-border</code>), Radius 24 px, beim Darüberfahren dunklerer Rand statt Schatten. Medienkarte, Textkarte (Termin, Tagebuch) und Personenkarte; Beispiele unter <a class="c-text-link" href="#bloecke">Blöcke</a>.</p>
+      </div>
+    </div>
+
+    <!-- Seitenvorlagen -->
+    <div class="grid-item ds-section" data-span="1/1" id="vorlagen">
+      <h2>Seitenvorlagen</h2>
+      <p class="ds-note l-prose"><code>main.l-page</code> ordnet die Abschnitte mit festem Abstand; <code>data-template</code> nennt die Vorlage. Vorlagen schreiben kein eigenes CSS.</p>
+      <table class="ds-table">
+        <thead><tr><th>Vorlage</th><th>Aufbau</th><th>Templates</th></tr></thead>
+        <tbody>
+          <tr><td><code>overview</code></td><td>Seitenkopf, Filter, Kartenraster</td><td>home, projects, theme, themes, events, notes, newsletters, team, sitemap</td></tr>
+          <tr><td><code>detail</code></td><td>Seitenkopf, <code>l-split</code>: Inhalt | Seitenleiste</td><td>project, event</td></tr>
+          <tr><td><code>article</code></td><td>Seitenkopf, Text, Autor, Teilen</td><td>note, newsletter</td></tr>
+          <tr><td><code>profile</code></td><td>Profilkopf mit Avatar, Kontaktblock, Text, verknüpfte Inhalte</td><td>member, about</td></tr>
+          <tr><td><code>text</code></td><td>Seitenkopf ohne Foto, Text</td><td>default, contact, error, special, newsletter-unsubscribe, designsystem</td></tr>
+        </tbody>
+      </table>
+      <?= $code("<main class=\"l-page\" data-template=\"overview\">\n  <?php snippet('layout/page-head', ['title' => \$page->title()]) ?>\n  <section class=\"l-container\">…</section>\n</main>") ?>
     </div>
 
     <!-- Blöcke -->
@@ -308,6 +459,28 @@ $sections = [
       <?php endforeach ?>
     <?php endforeach ?>
   </section>
+  </div>
 </main>
+<script>
+  // Mitlaufende Navigation: markiert den Abschnitt, der gerade oben steht
+  (() => {
+    const links = [...document.querySelectorAll('.ds-nav a')];
+    const byId = new Map(links.map((link) => [link.hash.slice(1), link]));
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+        links.forEach((link) => link.removeAttribute('aria-current'));
+        const link = byId.get(entry.target.id);
+        if (link) {
+          link.setAttribute('aria-current', 'true');
+          link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    byId.forEach((link, id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  })();
+</script>
 <?php snippet('layout/footer'); ?>
 <?php snippet('layout/foot'); ?>

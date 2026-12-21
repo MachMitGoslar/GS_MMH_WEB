@@ -158,6 +158,12 @@
   margin-top: 0.125rem;
 }
 
+/* Die Beschriftung ist Teil der Tippfläche: mindestens 24 px hoch */
+.dreamform-checkbox label,
+.dreamform-radio label {
+  min-height: 1.5rem;
+}
+
 .dreamform-checkbox:last-child,
 .dreamform-radio:last-child {
   margin-bottom: 0;
