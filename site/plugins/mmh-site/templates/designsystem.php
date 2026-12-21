@@ -187,7 +187,9 @@ $code = fn (string $source) => '<pre class="ds-code"><code>' . esc($source) . '<
           <li>
             <strong><?= esc($title) ?></strong>
             <p><?= esc($text) ?></p>
-            <?php if ($check !== '') : ?><p class="ds-note">Geprüft: <?= esc($check) ?></p><?php endif ?>
+            <?php if ($check !== '') : ?>
+            <p class="ds-note">Geprüft: <?= esc($check) ?></p>
+            <?php endif ?>
           </li>
         <?php endforeach ?>
       </ol>
@@ -296,11 +298,19 @@ $code = fn (string $source) => '<pre class="ds-code"><code>' . esc($source) . '<
 
         <h3><code>l-cluster</code></h3>
         <p class="ds-note">Nebeneinander, bricht um. Für Chips, Buttons, Meta-Zeilen.</p>
-        <div class="l-cluster ds-demo"><?php foreach (['Alle', 'Digitale Stadt', 'Klima & Nachhaltigkeit', 'Ehrenamt', 'Kultur'] as $label) : ?><?php snippet('utilities/chip', ['label' => $label]) ?><?php endforeach ?></div>
+        <div class="l-cluster ds-demo">
+            <?php foreach (['Alle', 'Digitale Stadt', 'Klima & Nachhaltigkeit', 'Ehrenamt', 'Kultur'] as $label) : ?>
+                <?php snippet('utilities/chip', ['label' => $label]) ?>
+            <?php endforeach ?>
+        </div>
 
         <h3><code>l-grid</code></h3>
         <p class="ds-note">Automatisches Raster; Spalten entstehen aus der Mindestbreite <code>--grid-min</code> (Standard 18rem), ohne Umbruchpunkte.</p>
-        <div class="l-grid ds-demo" style="--grid-min: 12rem"><?php for ($i = 1; $i <= 6; $i++) : ?><span class="ds-span">Kachel <?= $i ?></span><?php endfor ?></div>
+        <div class="l-grid ds-demo" style="--grid-min: 12rem">
+            <?php for ($i = 1; $i <= 6; $i++) : ?>
+            <span class="ds-span">Kachel <?= $i ?></span>
+            <?php endfor ?>
+        </div>
 
         <h3><code>l-split</code></h3>
         <p class="ds-note">Inhalt und Seitenleiste; unter 960 px untereinander, Seitenleiste danach.</p>
@@ -308,7 +318,11 @@ $code = fn (string $source) => '<pre class="ds-code"><code>' . esc($source) . '<
 
         <h3><code>l-scroller</code></h3>
         <p class="ds-note">Waagrechte Leiste zum Wischen, rastet am Anfang jedes Elements ein. Für Filter und Tagesleisten auf dem Handy.</p>
-        <div class="l-scroller ds-demo"><?php for ($i = 20; $i <= 31; $i++) : ?><span class="ds-span" style="min-width: 4rem"><?= $i ?>. Dez</span><?php endfor ?></div>
+        <div class="l-scroller ds-demo">
+            <?php for ($i = 20; $i <= 31; $i++) : ?>
+            <span class="ds-span" style="min-width: 4rem"><?= $i ?>. Dez</span>
+            <?php endfor ?>
+        </div>
 
         <h3><code>l-container</code>, <code>l-prose</code>, <code>l-section</code></h3>
         <p class="ds-note l-prose">Seitenbreite mit fließendem Rand (<code>--web-content-max</code> + <code>--web-gutter</code>), Lesebreite für Fließtext (<code>--web-measure</code>, etwa 70 Zeichen) und Abschnitt mit fließendem Abstand oben und unten (<code>--web-section</code>, 48–96 px).</p>
