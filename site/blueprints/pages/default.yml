@@ -1,4 +1,4 @@
-title: Standard Seite
+title: Standardseite
 icon: page
 
 options:
@@ -22,7 +22,7 @@ tabs:
                 label: Titel
                 type: text
               subheadline:
-                label: Subtitel
+                label: Untertitel
                 type: text
               text:
                 type: writer

@@ -21,7 +21,7 @@ tabs:
                 label: Titel
                 type: text
               subheadline:
-                label: Subtitel
+                label: Untertitel
                 type: text
               intro_text:
                 type: writer
@@ -34,6 +34,7 @@ tabs:
               pages:
                 label: Seiten
                 type: pages
+                help: Jede Seite wird ein Block mit ihren sichtbaren Unterseiten. Reihenfolge per Ziehen.
   schedule:
     label: Veröffentlichung
     icon: clock

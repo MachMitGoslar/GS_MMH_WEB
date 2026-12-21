@@ -6,8 +6,9 @@ buttons:
   - mediathek-move
   - settings
 
+# Nur Formate, die Browser anzeigen: HEIC (iPhone) wird abgelehnt, auch mit .jpg-Endung
 accept:
-  type: image
+  mime: image/jpeg, image/png, image/webp, image/gif, image/svg+xml
   maxsize: 15000000
 
 # Große Originale werden beim Upload auf max. 2560px verkleinert

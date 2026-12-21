@@ -41,7 +41,7 @@ tabs:
             placeholder: "{{ page.title }}"
             help: Leer lassen, um den Titel als Anriss zu verwenden
           subheadline:
-            label: Subtitel
+            label: Untertitel
             type: text
           project_status:
             type: select
@@ -69,7 +69,7 @@ tabs:
               haus: Das MachMit!Haus
           tags:
             type: tags
-            label: Tags
+            label: Schlagworte
             help: >-
               Vorschläge stammen aus der gemeinsamen Tagliste aller Projekte.
               Neue Tags können frei ergänzt werden.

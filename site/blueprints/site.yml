@@ -15,15 +15,27 @@ tabs:
       # Using the `create` option, we limit the type of page that can be created when a new page is created
       # Note that the `sandbox` page and the `error` page that also exist in the content folder but use different blueprints thus do not show up in the list
       # Since the error page's blueprint is set to `read: false`, it wouldn't show up here even if you added the error blueprint to the templates list
+      # Technische Seiten (Fehlerseite, Formulare, Signage, Komponenten, Räume)
+      # stehen nach Vorlage bzw. Slug nicht hier; Newsletter und Projektarchiv
+      # haben eigene Reiter oder hängen an „Projekte“.
       pages:
         type: pages
-        query: site.children.filterBy("slug", "not in", ["signage", "project-archive", "contact", "impressum", "forms", "components", "newsletter", "newsletter-abmelden", "newsletter-modal", "rooms"])
+        label: Hauptseiten
+        help: Seiten im Hauptmenü und auf der Website verlinkt.
+        query: site.children.listed.filterBy("intendedTemplate", "not in", ["error", "forms", "signage", "page", "newsletters"]).filterBy("slug", "not in", ["rooms", "project-archive"])
+        layout: list
         create:
           - default
           - projects
-          - blog
           - team
           - sitemap
+      morePages:
+        type: pages
+        label: Weitere Seiten und Entwürfe
+        help: Nicht im Menü, aber erreichbar (z. B. Impressum, Kontakt) – oder noch nicht veröffentlicht.
+        query: site.childrenAndDrafts.filterBy("isListed", false).filterBy("intendedTemplate", "not in", ["error", "forms", "signage", "page", "newsletters", "newsletter-unsubscribe"]).filterBy("slug", "not in", ["rooms", "project-archive"])
+        layout: list
+        create: false
   newsletter:
     label: Newsletter
     icon: email
@@ -46,24 +58,24 @@ tabs:
             fields:
               newsletterTeaserHeadline:
                 type: text
-                label: Teaser Headline
+                label: "Teaser: Überschrift"
               newsletterTeaserSubheadline:
                 type: text
-                label: Teaser Subheadline
+                label: "Teaser: Unterzeile"
               newsletterTeaserText:
                 type: text
-                label: Teaser Text
+                label: "Teaser: Text"
               newsletterTeaserButtonText:
                 type: text
-                label: Teaser Button Text
+                label: "Teaser: Button-Beschriftung"
               registrationForm:
                 extends: dreamform/fields/form
               modalHeadline:
                 type: text
-                label: Modal Headline
+                label: "Anmeldefenster: Überschrift"
               modalText:
                 type: textarea
-                label: Modal Text
+                label: "Anmeldefenster: Text"
   navigation:
     label: Navigation
     icon: menu

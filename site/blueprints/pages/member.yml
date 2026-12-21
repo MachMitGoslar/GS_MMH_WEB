@@ -1,5 +1,5 @@
 # Each page blueprint must have a title, the title may be different from the file name
-title: Member
+title: Teammitglied
 
 # Each page can have an icon that is shown in page listings when no preview image is available.
 icon: user
@@ -57,9 +57,10 @@ tabs:
           role:
             type: text
             label: Beschäftigung
+            help: Steht unter dem Namen, z. B. im Grußwort des Newsletters.
           email:
             type: text
-            label: Email
+            label: E-Mail
           phone:
             type: text
             label: Telefon
