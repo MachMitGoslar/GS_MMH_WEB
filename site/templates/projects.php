@@ -11,30 +11,20 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main>
+<main class="l-page" data-template="overview">
 
-    <div class="mb-4">
-        <?= snippet('sections/hero') ?>
-    </div>
-
-    <section class="grid content mb-7">
-        <div class="grid-item" data-span="1/1">
-            <?php snippet('utilities/page-title', [
-                'title' => $page->headline()->or($page->title()),
-                'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
-            ]) ?>
-        </div>
-    </section>
-
+    <?php snippet('layout/page-head', [
+        'title' => $page->headline()->or($page->title()),
+        'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
+    ]) ?>
 
     <?php if ($page->show_search()->toBool()) : ?>
-        <section class="content mb-5">
+        <section class="content">
             <?= snippet('blocks/searchbar') ?>
         </section>
     <?php endif; ?>
 
-
-    <section class="grid content mb-7">
+    <section class="grid content">
 
         <?php if ($page->show_active()->toBool()) : ?>
             <section class="grid-item projects-listing" data-span="1/1">
@@ -44,8 +34,8 @@
 
                     <div class="projects-filter-row mb-3">
                         <a
-                            class="projects-filter-pill gs-c-btn"
-                            data-active="<?= $activeTopic === null ? 'true' : 'false' ?>"
+                            class="projects-filter-pill c-chip-filter gs-c-btn"
+                            data-active="<?= $activeTopic === null ? 'true' : 'false' ?>"<?= $activeTopic === null ? ' aria-current="true"' : '' ?>
                             data-type="<?= $activeTopic === null ? 'primary' : 'secondary' ?>"
                             data-size="small"
                             data-style="pill"
@@ -56,8 +46,8 @@
                         </a>
                         <?php foreach ($topicFilters as $slug => $filter) : ?>
                             <a
-                                class="projects-filter-pill gs-c-btn"
-                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"
+                                class="projects-filter-pill c-chip-filter gs-c-btn"
+                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"<?= $filter['isActive'] ? ' aria-current="true"' : '' ?>
                                 data-topic-slug="<?= esc($slug) ?>"
                                 data-type="<?= $filter['isActive'] ? 'primary' : 'secondary' ?>"
                                 data-size="small"
@@ -78,8 +68,8 @@
 
                         <?php foreach ($tagFilters as $tag => $filter) : ?>
                             <a
-                                class="projects-filter-pill projects-filter-pill--tag gs-c-btn"
-                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"
+                                class="projects-filter-pill projects-filter-pill--tag c-chip-filter gs-c-btn"
+                                data-active="<?= $filter['isActive'] ? 'true' : 'false' ?>"<?= $filter['isActive'] ? ' aria-current="true"' : '' ?>
                                 data-type="<?= $filter['isActive'] ? 'primary' : 'secondary' ?>"
                                 data-style="pill"
                                 href="<?= $filter['url'] ?>"
@@ -89,7 +79,7 @@
                 <?php endif ?>
 
                 <?php if (empty($groupedProjects) && $tagQuery !== '') : ?>
-                    <p class="font-body mb-6">Keine Projekte mit diesem Tag gefunden.</p>
+                    <p class="type-text mb-6">Keine Projekte mit diesem Tag gefunden.</p>
                 <?php endif ?>
 
                 <?php $themeRoot = $site->find('themen'); ?>
@@ -97,13 +87,12 @@
                     <?php $themePage = $themeRoot
                         ? $themeRoot->children()->listed()->findBy('topic', $slug)
                         : null; ?>
-                    <h2 id="<?= esc($slug) ?>" class="font-title2 section-title">
-                        <?php if ($themePage) : ?>
-                            <a href="<?= $themePage->url() ?>"><?= esc($group['label']) ?></a>
-                        <?php else : ?>
-                            <?= esc($group['label']) ?>
-                        <?php endif ?>
-                    </h2>
+                    <?php snippet('utilities/section-header', [
+                        'title' => esc($group['label']),
+                        'id' => $slug,
+                        'size' => 'big',
+                        'action' => $themePage ? ['label' => 'Zum Themenfeld', 'href' => $themePage->url()] : null,
+                    ]) ?>
                     <div class="mb-6">
                         <?php snippet('utilities/card-list', ['pages' => $group['projects']]) ?>
                     </div>
@@ -116,7 +105,7 @@
 
         <?php if ($archivePage && !$page->show_archive()->toBool()) : ?>
                         <section class="grid-item project-archive" data-span="1/1">
-                    <h2 id="archive" class="font-title2 section-title">Projektarchiv</h2>
+                    <?php snippet('utilities/section-header', ['title' => 'Projektarchiv', 'id' => 'archive', 'size' => 'big']) ?>
 
                     <ul class="grid mb-4">
                         <?php snippet('utilities/card', [

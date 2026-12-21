@@ -1,85 +1,32 @@
 <?php
-$layout = $block->content()->get('layout')->or('standard')->value();
+
+/**
+ * Zeitleiste (Design System, Timeline): einspaltig, Jahr als Überschrift,
+ * Text und optional ein Bild darunter. Das frühere Abwechseln links/rechts
+ * und die Variante „kompakt“ sind entfallen; das Feld layout wird ignoriert.
+ *
+ * @var \Kirby\Cms\Block $block
+ */
+
 $entries = $block->content()->get('entries')->toStructure();
 ?>
-
-<?php if ($layout === 'constrained') : ?>
-    <!-- CONSTRAINED VERSION -->
-    <div class="timeline-block timeline-block--compact c-project-timeline">
-
-        <?php foreach ($entries as $entry) : ?>
-            <?php $image = $entry->image()->toFile(); ?>
-
-            <div class="c-project-timeline-card<?= $image ? ' c-project-timeline-card--has-image' : '' ?>">
-
-                <div class="info">
-
-                    <div class="headline">
-                        <h3 class="title">
-                            <?= $entry->year()->html() ?>
-                        </h3>
-                    </div>
-
-                    <div class="text">
-                        <?= $entry->summary()->kt() ?>
-                    </div>
-
-                    <?php if ($image) : ?>
-                        <div class="image">
-                            <?php snippet('utilities/image', [
-                                'file' => $image,
-                                'role' => 'card',
-                                'sizes' => '(min-width: 768px) 480px, 100vw',
-                                'alt' => $entry->year()->value(),
-                            ]) ?>
-                        </div>
-                    <?php endif ?>
-
-                </div>
-
-            </div>
-        <?php endforeach ?>
-
+<ol class="c-timeline">
+  <?php foreach ($entries as $entry) : ?>
+    <?php $image = $entry->image()->toFile(); ?>
+  <li class="c-timeline__item">
+    <span class="c-timeline__dot" aria-hidden="true"></span>
+    <h3 class="c-timeline__year type-headline-biggest"><?= $entry->year()->html() ?></h3>
+    <div class="c-timeline__text type-text"><?= $entry->summary()->kt() ?></div>
+    <?php if ($image) : ?>
+    <div class="c-timeline__image">
+        <?php snippet('utilities/image', [
+            'file' => $image,
+            'role' => 'card',
+            'sizes' => '360px',
+            'alt' => $entry->year()->value(),
+        ]) ?>
     </div>
-
-<?php else : ?>
-    <!-- STANDARD VERSION (dein bestehendes CSS) -->
-    <div class="timeline-block timeline-block--standard c-project-timeline">
-
-        <?php foreach ($entries as $entry) : ?>
-            <?php $image = $entry->image()->toFile(); ?>
-
-            <div class="c-project-timeline-card<?= $image ? ' c-project-timeline-card--has-image' : '' ?>">
-
-                <div class="info">
-
-                    <div class="headline">
-                        <h3 class="title">
-                            <?= $entry->year()->html() ?>
-                        </h3>
-                    </div>
-
-                    <div class="text">
-                        <?= $entry->summary()->kt() ?>
-                    </div>
-
-                    <?php if ($image) : ?>
-                        <div class="image">
-                            <?php snippet('utilities/image', [
-                                'file' => $image,
-                                'role' => 'card',
-                                'sizes' => '(min-width: 768px) 480px, 100vw',
-                                'alt' => $entry->year()->value(),
-                            ]) ?>
-                        </div>
-                    <?php endif ?>
-
-                </div>
-
-            </div>
-
-        <?php endforeach ?>
-
-    </div>
-
-<?php endif ?>
+    <?php endif ?>
+  </li>
+  <?php endforeach ?>
+</ol>

@@ -9,17 +9,16 @@
 <?php snippet('layout/header'); ?>
 
 <main
-    class="main main--events"
+    class="l-page main main--events"
+    data-template="overview"
     data-events-page
     data-active-category="<?= esc($activeCategory) ?>"
     data-today="<?= esc($todayKey) ?>"
     data-selected-day="<?= esc($selectedDay) ?>"
 >
-    <div class="mb-4">
-        <?=snippet('sections/hero')?>
-    </div>
+    <?php snippet('sections/hero') ?>
 
-    <section class="grid content mb-7">
+    <section class="grid content">
         <div class="grid-item p-tb-4" data-span="1/1">
             <div class="events-toolbar mb-3">
                 <div class="events-toolbar__stats">
@@ -43,14 +42,14 @@
                     <?php if ($selectedDay !== '') : ?>
                         <input type="hidden" name="day" value="<?= esc($selectedDay) ?>">
                     <?php endif ?>
-                    <input type="search" name="keyword" value="<?= esc($keyword) ?>" placeholder="Termine durchsuchen...">
-                    <?php snippet('utilities/button', ['label' => 'Suchen', 'variant' => 'secondary', 'size' => 'small', 'type' => 'submit']) ?>
+                    <input type="search" name="keyword" value="<?= esc($keyword) ?>" placeholder="Termine, Orte, Themen" aria-label="Termine durchsuchen">
+                    <button type="submit" class="searchbar__submit" aria-label="Suchen"><?php snippet('utilities/icon', ['name' => 'search', 'size' => 24]) ?></button>
                 </form>
 
                 <div class="events-filter-row">
                     <?php foreach ($filters as $filter) : ?>
                         <a
-                            class="events-filter-pill gs-c-btn"
+                            class="events-filter-pill c-chip-filter gs-c-btn"
                             data-active="<?= $filter['is_active'] ? 'true' : 'false' ?>"
                             data-category-slug="<?= esc($filter['slug']) ?>"
                             data-type="<?= $filter['is_active'] ? 'primary' : 'secondary' ?>"
@@ -141,7 +140,7 @@
         <section class="grid-item" data-span="1/1">
             <div class="events-results-head mb-3">
                 <div>
-                    <h1 class="font-title mb-2" data-results-title>
+                    <h1 class="type-headline-biggest mb-2" data-results-title>
                         <?php if ($selectedDayLabel) : ?>
                             <?= esc($selectedDayLabel) ?>
                         <?php elseif ($keyword !== '') : ?>
@@ -150,9 +149,9 @@
                             <?= $page->headline() ?>
                         <?php endif ?>
                     </h1>
-                    <p class="font-body"><?= $page->description() ?></p>
+                    <p class="type-text"><?= $page->description() ?></p>
                 </div>
-                <p class="font-subheadline events-results-head__count" data-results-count><?= $totalResults ?> Ergebnisse</p>
+                <p class="type-title-small events-results-head__count" data-results-count><?= $totalResults ?> Ergebnisse</p>
             </div>
 
             <ul class="grid events-grid mb-4" data-events-results<?= $events === [] ? ' hidden' : '' ?>>
@@ -161,8 +160,8 @@
                 <?php endforeach ?>
             </ul>
             <div class="events-empty-state" data-events-empty<?= $events !== [] ? ' hidden' : '' ?>>
-                <h3 class="font-headline mb-2" data-events-empty-title><?= $eventsError ? 'Termine konnten nicht geladen werden' : 'Termine werden geladen' ?></h3>
-                <p class="font-body mb-3" data-events-empty-message>
+                <h3 class="type-title mb-2" data-events-empty-title><?= $eventsError ? 'Termine konnten nicht geladen werden' : 'Termine werden geladen' ?></h3>
+                <p class="type-text mb-3" data-events-empty-message>
                     <?php if ($eventsError) : ?>
                         Die Oveda-Schnittstelle meldet gerade: <?= esc($eventsError) ?>.
                     <?php else : ?>

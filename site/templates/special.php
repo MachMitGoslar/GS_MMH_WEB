@@ -7,13 +7,11 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main class="main">
+<main class="l-page main" data-template="text">
 
-    <div class="mb-4">
-        <?=snippet('sections/hero')?>
-    </div>
+    <?php snippet('sections/hero') ?>
 
-    <section class="grid content mb-7">
+    <section class="grid content">
       <?= $page->content_data() ?>
     </section>
 </main>

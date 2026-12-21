@@ -9,8 +9,8 @@
 
 /* Newsletter Cover/Hero */
 .newsletter-cover {
-  background: linear-gradient(135deg, #5d4e37 0%, #6b5b47 50%, #4a3c28 100%);
-  color: var(--color-white);
+  background: var(--secondary);
+  color: var(--lightestText);
   padding: calc(var(--size-10) + 80px) 0 var(--size-10) 0;
   text-align: center;
   min-block-size: 70vh;
@@ -25,30 +25,12 @@
   margin-left: calc(-50vw + 50%);
   margin-right: calc(-50vw + 50%);
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       min-block-size: 60vh;
       padding: calc(var(--size-9) + 160px) 0 var(--size-9) 0;
     }
   }
-}
-
-.newsletter-cover::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to right,
-    rgb(0 0 0 / 30%) 0%,
-    rgb(0 0 0 / 10%) 20%,
-    transparent 30%,
-    transparent 70%,
-    rgb(0 0 0 / 10%) 80%,
-    rgb(0 0 0 / 30%) 100%
-  );
-  backdrop-filter: blur(2px);
-  z-index: 1;
-  pointer-events: none;
 }
 
 .newsletter-cover-content {
@@ -73,10 +55,9 @@
 
 /* Newsletter Author Section */
 .newsletter-author-section {
-  background: var(--color-dead-pixel-1200);
-  border-radius: var(--border-radius-3);
+  background: var(--secondary);
+  border-radius: var(--radius-24);
   padding: var(--size-8);
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%);
   position: relative;
   overflow: hidden;
 }
@@ -87,7 +68,7 @@
   gap: var(--size-8);
   align-items: start;
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       grid-template-columns: 1fr;
       gap: var(--size-6);
@@ -101,7 +82,7 @@
   align-items: center;
   text-align: center;
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       flex-direction: row;
       align-items: center;
@@ -117,12 +98,11 @@
   border-radius: 50%;
   object-fit: cover;
   border: 3px solid var(--color-white);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
   margin-bottom: var(--size-4);
   margin-right: 10px;
   flex-shrink: 0;
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       width: 60px;
       height: 60px;
@@ -132,7 +112,7 @@
 }
 
 .author-info {
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       flex: 1;
     }
@@ -142,7 +122,7 @@
 .author-name {
   color: var(--color-white);
   margin-bottom: var(--size-1);
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
 }
 
 .author-role {
@@ -153,7 +133,7 @@
 .newsletter-author-message {
   color: var(--color-dead-pixel-200);
   font-style: italic;
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-regular);
   line-height: var(--typo-line-height-wide);
   font-size: var(--typo-size-90);
 }
@@ -165,7 +145,7 @@
   margin: 0;
   padding: 0;
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       gap: var(--size-4);
     }
@@ -177,10 +157,7 @@
   background: var(--color-white);
   border-radius: var(--border-radius-5);
   padding: var(--size-8);
-  border: 1px solid rgb(0 0 0 / 10%);
-  box-shadow:
-    0 4px 6px -1px rgb(0 0 0 / 10%),
-    0 2px 4px -1px rgb(0 0 0 / 6%);
+  border: 1px solid var(--shadowRgba);
 }
 
 .calendar-grid {
@@ -188,7 +165,7 @@
   grid-template-columns: repeat(5, 1fr);
   gap: var(--size-6);
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       grid-template-columns: 1fr;
       gap: var(--size-4);
@@ -202,7 +179,7 @@
 }
 
 .calendar-day-label {
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
   color: var(--color-white);
   padding: var(--size-3);
   background: var(--color-ripe-mango-1000);
@@ -235,7 +212,7 @@
 
 .event-time {
   color: var(--color-ripe-mango-1200);
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
   font-size: var(--typo-size-80);
   text-transform: uppercase;
   letter-spacing: 0.3px;
@@ -268,14 +245,14 @@
   grid-template-columns: 1fr;
   gap: var(--size-4);
 
-  @media (width >= 768px) {
+  @media (width >= 960px) {
     & {
       grid-template-columns: repeat(2, 1fr);
       gap: var(--size-6);
     }
   }
 
-  @media (width >= 1200px) {
+  @media (width >= 1280px) {
     & {
       grid-template-columns: repeat(3, 1fr);
     }
@@ -288,7 +265,7 @@
   grid-template-columns: 1fr;
   gap: var(--size-8);
 
-  @media (width >= 1024px) {
+  @media (width >= 960px) {
     & {
       grid-template-columns: repeat(3, 1fr);
       gap: var(--size-10);
@@ -305,7 +282,7 @@
   border-bottom: 2px solid var(--color-ripe-mango-200);
   padding-bottom: var(--size-3);
   margin-bottom: var(--size-6);
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
 }
 
 /* Adjust events list within month items */
@@ -331,15 +308,11 @@
   top: 0;
   bottom: 0;
   width: 3px;
-  background: linear-gradient(
-    180deg,
-    var(--color-ripe-mango-800) 0%,
-    var(--color-ripe-mango-600) 100%
-  );
+  background: var(--primary);
   transform: translateX(-50%);
   z-index: 0;
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       width: 2px;
       z-index: 0;
@@ -354,14 +327,14 @@
   align-items: center;
   min-height: 200px;
 
-  @media (width >= 1024px) {
+  @media (width >= 960px) {
     & {
       margin-bottom: var(--size-1);
       min-height: 150px;
     }
   }
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       flex-direction: column;
       align-items: center;
@@ -376,7 +349,7 @@
   justify-content: flex-start;
   text-align: right;
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       flex-direction: row;
       align-items: flex-start;
@@ -392,7 +365,7 @@
   order: 1;
   margin-right: calc(50% + 80px);
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       order: 2;
       margin-right: 0;
@@ -410,7 +383,7 @@
   position: absolute;
   right: calc(50% + 15px);
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       order: 1;
       position: absolute;
@@ -426,7 +399,7 @@
   justify-content: flex-end;
   text-align: left;
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       flex-direction: row;
       align-items: flex-start;
@@ -442,7 +415,7 @@
   order: 1;
   margin-left: calc(50% + 80px);
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       order: 1;
       margin-left: 0;
@@ -460,7 +433,7 @@
   position: absolute;
   left: calc(50% + 15px);
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       order: 2;
       position: absolute;
@@ -485,16 +458,14 @@
   background: var(--color-dead-pixel-100);
   padding: var(--size-6);
   border-radius: var(--border-radius-5);
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%);
   border: 1px solid var(--color-dead-pixel-400);
   position: relative;
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       max-width: none;
       background: var(--color-white);
       border: 1px solid var(--color-dead-pixel-300);
-      box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
       padding: var(--size-6) var(--size-5) var(--size-5) var(--size-5);
       border-radius: var(--border-radius-4);
     }
@@ -507,7 +478,7 @@
   width: 120px;
   height: 120px;
 
-  @media (width < 768px) {
+  @media (width < 960px) {
     & {
       width: 100px;
       height: 100px;
@@ -523,7 +494,6 @@
   object-fit: cover;
   border-radius: 50%;
   border: 4px solid var(--color-white);
-  box-shadow: var(--shadow-md);
 }
 
 .timeline-connector {
@@ -532,7 +502,6 @@
   background: var(--color-ripe-mango-800);
   border-radius: 50%;
   border: 4px solid var(--color-white);
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 10%);
   flex-shrink: 0;
   position: absolute;
   left: 50%;
@@ -540,7 +509,7 @@
   transform: translate(-50%, -50%);
   z-index: 3;
 
-  @media (width < 1024px) {
+  @media (width < 960px) {
     & {
       width: 24px;
       height: 24px;
@@ -556,7 +525,7 @@
 .timeline-date {
   color: var(--color-ripe-mango-1000);
   margin-bottom: var(--size-2);
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
 }
 
 .timeline-text {
@@ -578,7 +547,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: var(--color-dead-pixel-1300);
+  background: var(--secondary);
+  border-radius: var(--radius-24);
   padding: 2rem;
 }
 
@@ -596,4 +566,227 @@
 
 .main--newsletter .custom-marker:hover {
   transform: scale(1.1);
+}
+
+/* ==========================================
+   NEWSLETTER-AUSGABE IM WEB (templates/newsletter.php)
+   Die Klassen oben gehören zum Mail-Markup (newsletter-email.php).
+   ========================================== */
+
+.c-nl-muted {
+  color: var(--placeholder);
+}
+
+/* Grußwort: Autor links, Text rechts, im hellen Band */
+.c-nl-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.c-nl-avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--radius-100);
+  background: var(--gray20);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.c-nl-editorial__author {
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+
+  & p {
+    margin: 0;
+  }
+}
+
+/* Die Woche: fünf Spalten, je Tag eine Liste ohne Kartenflächen */
+.c-week {
+  display: grid;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (width >= 600px) {
+    & {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 960px) {
+    & {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+
+.c-week__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 2px solid var(--primary);
+}
+
+.c-week__label {
+  margin: 0;
+  color: var(--web-primaryText);
+}
+
+.c-week__events,
+.c-nl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-week__event,
+.c-nl-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: var(--space-12);
+  border-bottom: 1px solid var(--shadowRgba);
+}
+
+.c-week__event:first-child,
+.c-nl-list__item:first-child {
+  padding-top: 0;
+}
+
+.c-week__event:last-child,
+.c-nl-list__item:last-child {
+  border-bottom: 0;
+}
+
+/* Kommende Termine: Monate als Spalten */
+.c-nl-months {
+  --grid-min: 16rem;
+  --grid-gap: var(--web-space-32);
+}
+
+.c-nl-month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+
+  & h3 {
+    margin: 0;
+    padding-bottom: var(--space-8);
+    border-bottom: 2px solid var(--primary);
+  }
+}
+
+/* Jahresrückblick: Einträge je Zeitangabe gruppiert, Bild als Vorschau */
+.c-timeline--grouped .c-timeline__item {
+  max-width: none;
+}
+
+.c-recap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-recap__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.c-recap__text {
+  margin: 0;
+}
+
+.c-recap__image {
+  overflow: hidden;
+  border-radius: var(--radius-12);
+  background: var(--gray20);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Beiträge: Kartenraster */
+.c-nl-entries {
+  --grid-min: 17rem;
+}
+
+/* Abschluss: Text und Kontakt nebeneinander, Karte ohne eigenen Rahmen */
+.c-nl-closing {
+  display: grid;
+  gap: var(--web-space-32);
+
+  @media (width >= 960px) {
+    & {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    }
+  }
+}
+
+.c-nl-map {
+  height: 220px;
+  overflow: hidden;
+  border-radius: var(--radius-12);
+}
+
+/* Abo-Aufruf auf der Übersicht: Band mit Text links, Knopf rechts */
+.c-nl-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  align-items: center;
+  justify-content: space-between;
+
+  & h2,
+  & p {
+    margin: 0;
+  }
+}
+
+/* Cover: Markenfläche mit Logo, kompakt statt bildschirmhoch */
+.c-nl-cover__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24) var(--web-space-48);
+  align-items: center;
+}
+
+.c-nl-cover__logo {
+  width: clamp(120px, 20vw, 200px);
+  height: auto;
+}
+
+.c-nl-cover__title {
+  word-break: keep-all;
+  hyphens: manual;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+
+  & h1,
+  & p {
+    margin: 0;
+  }
+}
+
+.c-nl-cover__eyebrow {
+  color: var(--yellow);
 }

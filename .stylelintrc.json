@@ -15,7 +15,37 @@
     "selector-class-pattern": null,
     "custom-property-pattern": null,
     "block-no-redundant-nested-style-rules": null,
-    "media-feature-name-value-no-unknown": null
+    "media-feature-name-value-no-unknown": null,
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(color|background|background-color|border|border-color|border-top|border-right|border-bottom|border-left|outline|outline-color|fill|stroke|box-shadow|text-decoration-color|accent-color|caret-color)$/": [
+          "/#[0-9a-fA-F]{3,8}\\b/",
+          "/\\b(rgba?|hsla?)\\(/",
+          "/^(white|black|red|gray|grey)$/"
+        ]
+      },
+      {
+        "message": "Feste Farbwerte nur in design-system/tokens/. Hier ein Token verwenden (z. B. var(--darkText), var(--surface), var(--shadow-card))."
+      }
+    ],
+    "media-feature-name-value-allowed-list": [
+      {
+        "width": ["/^(600|960|1280)px$/"]
+      },
+      {
+        "severity": "warning",
+        "message": "Umbrüche nur bei 600, 960 oder 1280 px (tokens/web.css). Dazwischen clamp() oder l-grid verwenden."
+      }
+    ],
+    "declaration-property-value-allowed-list": [
+      {
+        "box-shadow": ["none", "/^var\\(--web-elevation-overlay\\)$/"]
+      },
+      {
+        "severity": "warning",
+        "message": "Schatten nur für Ebenen über der Seite: var(--web-elevation-overlay). Karten sind flach (Rand oder Tonfläche)."
+      }
+    ]
   },
   "ignoreFiles": [
     "node_modules/**/*",
@@ -25,5 +55,42 @@
     "**/*.min.css",
     "public/media/**",
     "site/plugins/**"
+  ],
+  "overrides": [
+    {
+      "files": ["public/assets/css/design-system/tokens/**/*.css"],
+      "rules": {
+        "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": ["public/assets/css/design-system/layout/primitives.css"],
+      "rules": {
+        "media-feature-name-value-allowed-list": [
+          {
+            "width": ["/^(600|960|1280)px$/"]
+          },
+          {
+            "message": "Umbrüche nur bei 600, 960 oder 1280 px."
+          }
+        ],
+        "declaration-property-value-allowed-list": [
+          {
+            "box-shadow": ["none", "/^var\\(--web-elevation-overlay\\)$/"]
+          },
+          {
+            "message": "Primitive haben keinen Schatten."
+          }
+        ],
+        "declaration-property-unit-disallowed-list": [
+          {
+            "/^margin(-top|-bottom|-block.*)?$/": ["px", "rem", "em"]
+          },
+          {
+            "message": "Primitive setzen Abstände über gap oder Tokens, nie mit festen Werten."
+          }
+        ]
+      }
+    }
   ]
 }

@@ -1,9 +1,12 @@
 label: Hervorhebung
 type: select
 default: none
+help: Hinterlegt die Zeile als Band über die ganze Seitenbreite. Auf kräftigen Bändern stehen Karten ohne eigene Fläche.
 options:
   none: Normal
-  dark: Dark (wie Newsletter-Teaser)
-  primary: Primary
-  project: Projektfarbe (Fallback Primary)
-  light: Hellgrau
+  light: Hell – Grau
+  project-light: Hell – Projektfarbe
+  gold: Kräftig – Gold
+  primary: Kräftig – Bernstein
+  project: Kräftig – Projektfarbe
+  dark: Kräftig – Dunkel

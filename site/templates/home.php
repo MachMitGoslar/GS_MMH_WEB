@@ -9,13 +9,11 @@
 <?php snippet('layout/header'); ?>
 
 
-<main class="main">
+<main class="l-page main" data-template="overview">
 
-    <div class="mb-4">
-        <?=snippet('sections/hero')?>
-    </div>
+    <?php snippet('sections/hero') ?>
 
-    <section class="grid content mb-7">
+    <section class="grid content">
 
         <?php //Welcome Text?>
 
@@ -31,7 +29,7 @@
         <div class="divider grid-item" data-span="1/1"></div>
         <?php //Events List?>
         <section class="grid-item" data-span="1/1">
-            <h2 class="font-title mb-3">Termine</h2>
+            <h2 class="type-headline-biggest mb-3">Termine</h2>
             <ul class="grid mb-4">
                 <?php foreach ($events as $event) : ?>
                     <?php snippet('content-types/events/eventsListItem', compact('event')) ?>
@@ -43,7 +41,7 @@
         <div class="divider grid-item" data-span="1/1"></div>
         <?php //Project Updates List?>
         <section class="grid-item" data-span="1/1">
-            <h2 class="font-title mb-3">Projektupdates</h2>
+            <h2 class="type-headline-biggest mb-3">Projektupdates</h2>
 
             <ul class="grid mb-4">
                 <?php foreach ($kirby->collection('project-updates')->paginate(6) as $project_step) : ?>
@@ -57,7 +55,7 @@
     </section>
 
     <?php if ($blocks = $page->blocks()?->toBlocks()) : ?>
-        <section class="grid content mb-7">
+        <section class="grid content">
             <?php foreach ($blocks as $block) : ?>
                 <div class="grid-item" data-span="full"><?php snippet('blocks/' . $block->type(), compact('block')) ?></div>
             <?php endforeach ?>

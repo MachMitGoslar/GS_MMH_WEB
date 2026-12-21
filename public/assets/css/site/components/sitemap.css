@@ -1,0 +1,63 @@
+/*
+ * Seitenübersicht (sections/page-section): Blöcke in Spalten, Titel mit
+ * goldener Linie darüber, Unterseiten als ruhige Linkliste. Spaltensatz statt
+ * Raster: lange und kurze Blöcke füllen die Spalten gleichmäßig.
+ */
+.c-sitemap {
+  columns: 16rem 4;
+  column-gap: var(--web-space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-sitemap__group {
+  break-inside: avoid;
+  margin-bottom: var(--web-space-48);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 2px solid var(--primary);
+}
+
+.c-sitemap__title {
+  margin: 0;
+
+  & a {
+    color: var(--darkText);
+    text-decoration: none;
+  }
+
+  & a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 4px;
+  }
+}
+
+.c-sitemap__text {
+  margin: 0;
+  color: var(--placeholder);
+}
+
+.c-sitemap__links {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li + li {
+    border-top: 1px solid var(--shadowRgba);
+  }
+
+  & a {
+    display: block;
+    padding-block: var(--space-8);
+    color: var(--darkText);
+    text-decoration: none;
+  }
+
+  & a:hover {
+    color: var(--web-primaryText);
+  }
+}

@@ -1,865 +1,116 @@
-/* Standard Timeline Container */
-.timeline-block--standard.c-project-timeline {
-  --timeline-accent: var(
-    --color-ripe-mango-1000,
-    var(--color-fg-brand-primary)
-  );
+/* Zeitleiste (Design System, Timeline) und Projektschritte (ProjectSteps).
+   Beide sind eine senkrechte Folge an einer grauen Linie; es gibt nur noch
+   eine Variante, kein Abwechseln links/rechts. Die Zeitleiste im Newsletter
+   hat eigene Regeln (newsletter.css), weil die Mail sie mitliest. */
+
+/* ---------- Timeline (Block) ---------- */
+
+.c-timeline {
+  --_rail: 6px; /* Mitte der Linie = Mitte des Punkts */
 
   position: relative;
-  margin: 20px auto;
-  padding: 20px 0;
-}
-
-.timeline-block--standard.c-project-timeline::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 4px;
-  transform: translateX(-50%);
-  background: var(--timeline-accent);
-  border-radius: 999px;
-}
-
-/* Standard card container */
-.timeline-block--standard .c-project-timeline-card {
-  position: relative;
-  display: flex;
-  width: 100%;
-  margin-bottom: -20px;
-}
-
-.timeline-block--standard .c-project-timeline-card:last-child {
-  margin-bottom: 0;
-}
-
-.timeline-block--standard .c-project-timeline-card:nth-child(odd) {
-  justify-content: flex-start;
-  padding-right: calc(50% + 32px);
-}
-
-.timeline-block--standard .c-project-timeline-card:nth-child(even) {
-  justify-content: flex-end;
-  padding-left: calc(50% + 32px);
-}
-
-.timeline-block--standard .c-project-timeline-card::before {
-  content: '';
-  position: absolute;
-  top: 28px;
-  left: 50%;
-  width: 18px;
-  height: 18px;
-  transform: translateX(-50%);
-  background: var(--color-bg-default, white);
-  border: 4px solid var(--timeline-accent);
-  border-radius: 50%;
-  z-index: 2;
-}
-
-.timeline-block--standard .c-project-timeline-card::after {
-  content: '';
-  position: absolute;
-  top: 36px;
-  height: 2px;
-  width: 32px;
-  background: var(--timeline-accent);
-}
-
-.timeline-block--standard .c-project-timeline-card:nth-child(odd)::after {
-  left: calc(50% - 32px);
-}
-
-.timeline-block--standard .c-project-timeline-card:nth-child(even)::after {
-  left: 50%;
-}
-
-/* Information about the timeline */
-.info {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 100%;
-  background: var(--color-dead-pixel-100);
-  color: var(--color-dead-pixel-1300);
-  border: 1px solid var(--color-dead-pixel-400);
-  border-radius: var(--border-radius-5, 10px);
-  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%);
-  padding: 16px;
-}
-
-.c-project-timeline-card .image {
-  margin-top: 1rem;
-}
-
-/* Headline area */
-.c-project-timeline-card .headline {
-  display: flex;
-  justify-content: space-between;
-}
-
-/* Title of the card */
-.c-project-timeline-card .title {
-  color: var(--timeline-accent);
-  position: relative;
+  display: grid;
+  gap: var(--web-space-32);
   margin: 0;
-}
+  padding: 0 0 0 var(--web-space-32);
+  list-style: none;
 
-.c-project-timeline-card .text ul,
-.c-project-timeline-card .text ol {
-  margin: 0.75rem 0 0;
-  padding-left: 1.5rem;
-  list-style-position: outside;
-}
-
-.c-project-timeline-card .text ul {
-  list-style-type: disc;
-}
-
-.c-project-timeline-card .text ol {
-  list-style-type: decimal;
-}
-
-.c-project-timeline-card .text li + li {
-  margin-top: 0.35rem;
-}
-
-.timeline-block--standard .c-project-timeline-card .info {
-  position: relative;
-  overflow: visible;
-  min-height: 150px;
-}
-
-.timeline-block--standard
-  .c-project-timeline-card--has-image:nth-child(odd)
-  .info {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px;
-  grid-template-areas:
-    'headline image'
-    'text image';
-  column-gap: 1rem;
-  align-items: end;
-}
-
-.timeline-block--standard
-  .c-project-timeline-card--has-image:nth-child(even)
-  .info {
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  grid-template-areas:
-    'image headline'
-    'image text';
-  column-gap: 1rem;
-  align-items: end;
-}
-
-.timeline-block--standard .c-project-timeline-card .headline,
-.timeline-block--standard .c-project-timeline-card .text {
-  width: 100%;
-}
-
-.timeline-block--standard .c-project-timeline-card--has-image .headline {
-  grid-area: headline;
-}
-
-.timeline-block--standard .c-project-timeline-card--has-image .text {
-  grid-area: text;
-}
-
-.timeline-block--standard .c-project-timeline-card .info,
-.timeline-block--standard .c-project-timeline-card .headline,
-.timeline-block--standard .c-project-timeline-card .text,
-.timeline-block--standard .c-project-timeline-card .text p,
-.timeline-block--standard .c-project-timeline-card .text ul,
-.timeline-block--standard .c-project-timeline-card .text ol,
-.timeline-block--standard .c-project-timeline-card .text li {
-  text-align: left;
-  align-items: flex-start;
-}
-
-.timeline-block--standard .c-project-timeline-card .headline {
-  justify-content: flex-start;
-}
-
-.timeline-block--standard .c-project-timeline-card .image {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  margin-top: 1rem;
-  z-index: 3;
-}
-
-.timeline-block--standard .c-project-timeline-card--has-image .image {
-  grid-area: image;
-  align-self: end;
-  margin-top: 0;
-}
-
-.timeline-block--standard .c-project-timeline-card:nth-child(odd) .image {
-  right: auto;
-}
-
-.timeline-block--standard .c-project-timeline-card:nth-child(even) .image {
-  left: auto;
-}
-
-.timeline-block--standard .c-project-timeline-card .image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid var(--color-white);
-  box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 10%));
-}
-
-@media (width < 768px) {
-  .timeline-block--standard.c-project-timeline {
-    padding: 8px 0;
-  }
-
-  .timeline-block--standard.c-project-timeline::before {
-    left: 20px;
-    transform: none;
-  }
-
-  .timeline-block--standard .c-project-timeline-card,
-  .timeline-block--standard .c-project-timeline-card:nth-child(odd),
-  .timeline-block--standard .c-project-timeline-card:nth-child(even) {
-    justify-content: flex-start;
-    padding-left: 52px;
-    padding-right: 0;
-    margin-bottom: 20px;
-  }
-
-  .timeline-block--standard .c-project-timeline-card::before {
-    left: 20px;
-    top: 24px;
-    transform: translateX(-50%);
-  }
-
-  .timeline-block--standard .c-project-timeline-card::after,
-  .timeline-block--standard .c-project-timeline-card:nth-child(odd)::after,
-  .timeline-block--standard .c-project-timeline-card:nth-child(even)::after {
-    left: 20px;
-    top: 32px;
-    width: 32px;
-  }
-
-  .timeline-block--standard .c-project-timeline-card .info,
-  .timeline-block--standard
-    .c-project-timeline-card--has-image:nth-child(odd)
-    .info,
-  .timeline-block--standard
-    .c-project-timeline-card--has-image:nth-child(even)
-    .info {
-    display: block;
-    min-height: 0;
-    padding: 16px;
-    text-align: left;
-  }
-
-  .timeline-block--standard .c-project-timeline-card .headline,
-  .timeline-block--standard .c-project-timeline-card:nth-child(odd) .headline,
-  .timeline-block--standard .c-project-timeline-card:nth-child(even) .headline {
-    justify-content: flex-start;
-  }
-
-  .timeline-block--standard .c-project-timeline-card .image,
-  .timeline-block--standard .c-project-timeline-card:nth-child(odd) .image,
-  .timeline-block--standard .c-project-timeline-card:nth-child(even) .image {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    width: 96px;
-    height: 96px;
-    margin-top: 1rem;
-    transform: none;
-  }
-}
-
-/* Compact Timeline Container */
-.timeline-block--compact.c-project-timeline {
-  --timeline-accent: var(
-    --color-ripe-mango-1000,
-    var(--color-fg-brand-primary)
-  );
-
-  margin: 20px auto;
-  padding: 20px;
-}
-
-.timeline-block--compact .c-project-timeline-card {
-  position: relative;
-}
-
-.timeline-block--compact .c-project-timeline-card:nth-child(odd) {
-  padding: 30px 0 30px 52px;
-}
-
-.timeline-block--compact .c-project-timeline-card:nth-child(even) {
-  padding: 30px 52px 30px 0;
-}
-
-.timeline-block--compact .c-project-timeline-card::before {
-  content: '';
-  position: absolute;
-  width: 50%;
-  border: solid var(--timeline-accent);
-}
-
-.timeline-block--compact .c-project-timeline-card:nth-child(odd)::before {
-  left: 0;
-  top: -4.5px;
-  bottom: -4.5px;
-  border-width: 5px 0 5px 5px;
-  border-radius: 50px 0 0 50px;
-}
-
-.timeline-block--compact .c-project-timeline-card:nth-child(even)::before {
-  right: 0;
-  top: 0;
-  bottom: 0;
-  border-width: 5px 5px 5px 0;
-  border-radius: 0 50px 50px 0;
-}
-
-.timeline-block--compact .c-project-timeline-card:first-child::before {
-  border-top: 0;
-  border-top-left-radius: 0;
-}
-
-.timeline-block--compact
-  .c-project-timeline-card:last-child:nth-child(odd)::before {
-  border-bottom: 0;
-  border-bottom-left-radius: 0;
-}
-
-.timeline-block--compact
-  .c-project-timeline-card:last-child:nth-child(even)::before {
-  border-bottom: 0;
-  border-bottom-right-radius: 0;
-}
-
-.timeline-block--compact .c-project-timeline-card .headline::before {
-  content: '';
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  background: white;
-  border-radius: 999px;
-  z-index: 2;
-  margin-top: 3px;
-  border: 3px solid var(--timeline-accent);
-}
-
-.timeline-block--compact
-  .c-project-timeline-card:nth-child(even)
-  > .info
-  > .headline {
-  flex-direction: row-reverse;
-}
-
-.timeline-block--compact .c-project-timeline-card .title {
-  color: var(--timeline-accent);
-}
-
-.timeline-block--compact .c-project-timeline-card .info,
-.timeline-block--compact .c-project-timeline-card .headline,
-.timeline-block--compact .c-project-timeline-card .text,
-.timeline-block--compact .c-project-timeline-card .text p,
-.timeline-block--compact .c-project-timeline-card .text ul,
-.timeline-block--compact .c-project-timeline-card .text ol,
-.timeline-block--compact .c-project-timeline-card .text li {
-  text-align: left;
-}
-
-.timeline-block--compact .c-project-timeline-card--has-image > .info {
-  display: grid;
-  align-items: end;
-  column-gap: 1rem;
-}
-
-.timeline-block--compact
-  .c-project-timeline-card--has-image:nth-child(odd)
-  > .info {
-  grid-template-columns: minmax(0, 1fr) 120px;
-  grid-template-areas:
-    'headline image'
-    'text image';
-}
-
-.timeline-block--compact
-  .c-project-timeline-card--has-image:nth-child(even)
-  > .info {
-  grid-template-columns: 120px minmax(0, 1fr);
-  grid-template-areas:
-    'image headline'
-    'image text';
-}
-
-.timeline-block--compact
-  .c-project-timeline-card--has-image
-  > .info
-  > .headline {
-  grid-area: headline;
-  width: 100%;
-}
-
-.timeline-block--compact .c-project-timeline-card--has-image > .info > .text {
-  grid-area: text;
-  width: 100%;
-}
-
-.timeline-block--compact .c-project-timeline-card--has-image > .info > .image {
-  grid-area: image;
-  width: 120px;
-  height: 120px;
-  margin-top: 0;
-  align-self: end;
-}
-
-.timeline-block--compact
-  .c-project-timeline-card--has-image
-  > .info
-  > .image
-  img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid var(--color-white);
-  box-shadow: var(--shadow-md, 0 4px 6px -1px rgb(0 0 0 / 10%));
-}
-
-.timeline-block--compact
-  .c-project-timeline-card:nth-child(odd)
-  > .info
-  > .headline::before {
-  left: -8px;
-}
-
-.timeline-block--compact
-  .c-project-timeline-card:nth-child(even)
-  > .info
-  > .headline::before {
-  right: -8px;
-}
-
-@media only screen and (width <= 400px) {
-  .timeline-block--compact .c-project-timeline-card:nth-child(odd)::before {
-    top: -5px;
-    bottom: -5px;
-  }
-}
-
-@media (width < 768px) {
-  .timeline-block--compact.c-project-timeline {
-    padding: 8px 0;
-  }
-
-  .timeline-block--compact .c-project-timeline-card {
-    margin-bottom: 15px;
-  }
-
-  .timeline-block--compact .c-project-timeline-card:nth-child(odd) {
-    padding-left: 34px;
-    padding-right: 8px;
-  }
-
-  .timeline-block--compact .c-project-timeline-card:nth-child(even) {
-    padding-right: 34px;
-    padding-left: 8px;
-  }
-
-  .timeline-block--compact .c-project-timeline-card:nth-child(odd)::before {
-    inset: -10px auto -10px 0;
-  }
-
-  .timeline-block--compact .c-project-timeline-card:nth-child(even)::before {
-    inset: -10px 0 -10px auto;
-  }
-
-  .timeline-block--compact .c-project-timeline-card:first-child::before {
-    top: 0;
-  }
-
-  .timeline-block--compact
-    .c-project-timeline-card:last-child:nth-child(odd)::before,
-  .timeline-block--compact
-    .c-project-timeline-card:last-child:nth-child(even)::before {
-    bottom: 0;
-  }
-
-  .timeline-block--compact .c-project-timeline-card .headline::before {
-    content: none;
-  }
-
-  .timeline-block--compact .c-project-timeline-card::after {
+  &::before {
     content: '';
     position: absolute;
-    top: 26px;
-    width: 15px;
-    height: 15px;
-    background: white;
-    border: 3px solid var(--timeline-accent);
-    border-radius: 999px;
-    z-index: 3;
-  }
-
-  .timeline-block--compact .c-project-timeline-card:nth-child(odd)::after {
-    left: -5px;
-  }
-
-  .timeline-block--compact .c-project-timeline-card:nth-child(even)::after {
-    right: -5px;
-  }
-
-  .timeline-block--compact .c-project-timeline-card--has-image > .info,
-  .timeline-block--compact
-    .c-project-timeline-card--has-image:nth-child(odd)
-    > .info,
-  .timeline-block--compact
-    .c-project-timeline-card--has-image:nth-child(even)
-    > .info {
-    display: block;
-  }
-
-  .timeline-block--compact
-    .c-project-timeline-card--has-image
-    > .info
-    > .image {
-    width: 96px;
-    height: 96px;
-    margin-top: 1rem;
+    inset: var(--space-12) auto var(--space-12) calc(var(--_rail) - 1px);
+    width: 2px;
+    background: var(--gray40);
   }
 }
 
-/* Constrained Timeline Styles */
-
-/* When timeline is in a constrained width (like 1/3 grid), adapt the layout */
-.timeline-container--constrained {
-  --timeline-constrained-accent: var(--color-fg-muted);
-  --timeline-axis-left: 0;
-
-  margin: 20px auto;
-  padding: 20px;
-  max-width: 340px;
-}
-
-.timeline-container--constrained .timeline-item__container {
+.c-timeline__item {
   position: relative;
+  display: grid;
+  gap: var(--space-8);
+  max-width: var(--web-measure);
 }
 
-.timeline-container--constrained .timeline-item {
-  position: relative;
-}
-
-.timeline-container--constrained .timeline-item:nth-child(odd) {
-  padding: 30px 0 30px 30px;
-}
-
-.timeline-container--constrained .timeline-item:nth-child(even) {
-  padding: 30px 30px 30px 0;
-}
-
-.timeline-container--constrained .timeline-item::before {
-  content: '';
+.c-timeline__dot {
   position: absolute;
-  width: 50%;
-  border: solid var(--timeline-constrained-accent);
-}
-
-.timeline-container--constrained .timeline-item:nth-child(odd)::before {
-  left: 0;
-  top: -4.5px;
-  bottom: -4.5px;
-  border-width: 5px 0 5px 5px;
-  border-radius: 50px 0 0 50px;
-}
-
-@media only screen and (width <= 400px) {
-  .timeline-container--constrained .timeline-item:nth-child(odd)::before {
-    top: -5px;
-    bottom: -5px;
-  }
-}
-
-.timeline-container--constrained .timeline-item:nth-child(even)::before {
-  right: 0;
-  top: 0;
-  bottom: 0;
-  border-width: 5px 5px 5px 0;
-  border-radius: 0 50px 50px 0;
-}
-
-.timeline-container--constrained .timeline-item:first-child::before {
-  border-top: 0;
-  border-top-left-radius: 0;
-}
-
-.timeline-container--constrained
-  .timeline-item:last-child:nth-child(odd)::before {
-  border-bottom: 0;
-  border-bottom-left-radius: 0;
-}
-
-.timeline-container--constrained
-  .timeline-item:last-child:nth-child(even)::before {
-  border-bottom: 0;
-  border-bottom-right-radius: 0;
-}
-
-.timeline-container--constrained .timeline-item__container {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  background: var(--color-dead-pixel-1300);
-  color: var(--color-dead-pixel-10);
-  border-radius: 10px;
-  padding: 16px;
-}
-
-.timeline-container--constrained .timeline-content {
-  width: 100%;
-  position: relative;
-}
-
-.timeline-container--constrained .timeline-date {
-  display: block;
-  color: var(--timeline-constrained-accent);
-  margin: 0 0 0.5rem;
-}
-
-.timeline-container--constrained .timeline-status-pills {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-  flex-wrap: nowrap;
-  min-height: 32px;
-}
-
-.timeline-container--constrained .timeline-status-arrow {
-  color: var(--color-fg-default);
-  width: 16px;
+  top: 14px;
+  left: calc(-1 * var(--web-space-32));
+  width: 12px;
   height: 12px;
-  flex-shrink: 0;
+  border-radius: var(--radius-100);
+  background: var(--primary);
+  outline: 4px solid var(--gray20);
 }
 
-.timeline-container--constrained .timeline-image {
-  width: 100%;
-  max-width: 200px;
-  margin-top: var(--size-2);
-}
-
-.timeline-container--constrained .timeline-image img {
-  width: 100%;
-  height: auto;
-  border-radius: var(--border-radius-4);
-}
-
-.timeline-container--constrained .timeline-connector {
-  position: absolute;
-  top: 19px;
-  width: 15px;
-  height: 15px;
-  background: white;
-  border-radius: 999px;
-  z-index: 2;
-  border: 3px solid var(--timeline-constrained-accent);
-  transform: translateX(-50%);
-}
-
-.timeline-container--constrained
-  .timeline-item:nth-child(odd)
-  .timeline-connector {
-  left: var(--timeline-axis-left);
-}
-
-.timeline-container--constrained
-  .timeline-item:nth-child(even)
-  .timeline-connector {
-  left: var(--timeline-axis-left);
-  right: auto;
-}
-
-.timeline-container--constrained .timeline-title {
+.c-timeline__year {
   margin: 0;
-  color: var(--timeline-constrained-accent);
 }
 
-.timeline-container--constrained .timeline-text {
-  color: var(--color-dead-pixel-10);
-}
-
-.timeline-container--constrained .timeline-text a,
-.c-project-timeline-card .text a {
-  color: var(--timeline-constrained-accent, var(--color-fg-muted));
-  text-decoration: underline;
-  text-underline-offset: 0.12em;
-}
-
-/* Compact block reuses the standard card layout; only the date/link styling stays specific */
-.timeline-block--compact .timeline-item::before,
-.timeline-block--compact .timeline-item:nth-child(odd)::before,
-.timeline-block--compact .timeline-item:nth-child(even)::before {
-  content: none;
-}
-
-.timeline-block--compact .timeline-item__container {
-  position: static;
-}
-
-.timeline-block--compact .timeline-content {
-  width: auto;
-  position: static;
-}
-
-.timeline-block--compact .timeline-connector {
-  display: none;
-}
-
-.timeline-block--compact .timeline-title {
-  color: var(--color-fg-brand-primary);
-}
-
-/* Mobile responsiveness for constrained timeline */
-@media (width < 1024px) and (width >= 768px) {
-  .timeline-container--constrained .timeline-item {
-    margin: 0;
-  }
-
-  .timeline-container--constrained .timeline-item__container {
-    padding: 16px;
+.c-timeline__text {
+  & > * + * {
+    margin-top: var(--space-8);
   }
 }
 
-@media (width < 768px) {
-  .timeline-container--constrained {
-    padding: 8px 0;
-  }
+.c-timeline__image {
+  max-width: 360px;
+  margin-top: var(--space-8);
+  overflow: hidden;
+  border-radius: var(--radius-8);
 
-  .timeline-container--constrained .timeline-item {
-    padding-left: 40px;
-    padding-right: 0;
-    margin: 0;
-  }
-
-  .timeline-container--constrained .timeline-item__container {
-    padding: var(--size-3);
-  }
-
-  .timeline-container--constrained .timeline-connector {
-    left: -8px;
-    right: auto;
-  }
-
-  .timeline-container--constrained .timeline-image {
-    max-width: 150px;
-    margin: var(--size-2) 0;
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
 
-/* Project step timeline is completely isolated from the generic timeline block */
-.project-step-timeline {
-  --project-step-marker-size: 16px;
+/* ---------- Projektschritte ---------- */
 
-  width: 100%;
-}
-
-.project-step-timeline-container {
+.c-steps {
   position: relative;
-  margin: 20px auto;
-  padding: 20px 0;
+  display: grid;
+  gap: var(--space-16);
+  max-width: var(--web-measure);
+  margin: 0;
+  padding: 0 0 0 48px;
+  list-style: none;
+
+  /* Linie durch die Mitte der 32px-Punkte */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: var(--space-24) auto var(--space-24) 15px;
+    width: 2px;
+    background: var(--gray40);
+  }
 }
 
-.project-step-timeline-container::before {
-  content: '';
+.c-steps__item {
+  position: relative;
+
+  & > .c-card {
+    height: auto;
+  }
+}
+
+.c-steps__dot {
   position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    180deg,
-    var(--color-ripe-mango-800) 0%,
-    var(--color-ripe-mango-600) 100%
-  );
-  z-index: 0;
-}
-
-.project-step-timeline-item {
-  position: relative;
-  display: flex;
-  width: 100%;
-  margin: 0 0 var(--size-7);
+  top: var(--space-16);
+  left: -48px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding-top: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-100);
+  background: var(--gray20);
+  color: var(--primary);
+  outline: 4px solid var(--surface-bg, var(--color-page-background));
 }
 
-/* The step itself is the shared card (snippet projectStepCard) */
-.project-step-timeline-item > .c-card {
-  width: 100%;
-}
-
-.project-step-timeline-connector {
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  width: var(--project-step-marker-size);
-  height: var(--project-step-marker-size);
-  background: var(--color-ripe-mango-600);
-  border: 3px solid white;
-  border-radius: 999px;
-  transform: translateX(-50%);
-  z-index: 2;
-  box-shadow: 0 0 0 1px var(--color-border-default);
-}
-
-@media (width < 1024px) and (width >= 768px) {
-  .project-step-timeline-item {
-    margin: 0 0 var(--size-6);
-  }
-}
-
-@media (width < 768px) {
-  .project-step-timeline-container {
-    padding: var(--size-3) 0;
-  }
-
-  .project-step-timeline-item {
-    margin: 0 0 var(--size-5);
-    justify-content: center;
-    padding-top: 12px;
-  }
-
-  .project-step-timeline-connector {
-    left: 50%;
-    top: 4px;
-  }
-}
-
-/* Project color accents (project pages with a project color, see
-   templates/project.php). Without it the mango defaults above stay in place. */
-.has-project-accent .timeline-block--standard.c-project-timeline,
-.has-project-accent .timeline-block--compact.c-project-timeline {
-  --timeline-accent: var(--color-project-ink);
-}
-
-.has-project-accent .project-step-timeline-container::before {
-  background: linear-gradient(
-    180deg,
-    var(--color-project) 0%,
-    color-mix(in srgb, var(--color-project) 55%, white) 100%
-  );
-}
-
-.has-project-accent .project-step-timeline-connector {
-  background: var(--color-project);
+/* Der aktuelle (neueste) Schritt ist gefüllt */
+.c-steps__item[aria-current='step'] .c-steps__dot {
+  background: var(--primary);
+  color: var(--lightestText);
 }

@@ -8,89 +8,54 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main class="main">
+<main class="l-page main" data-template="overview">
 
   <!-- Hero Section -->
-  <div class="mb-7">
-    <?= snippet('sections/hero') ?>
-  </div>
+  <?php snippet('layout/page-head', ['title' => $page->headline()->or($page->title())->html()]) ?>
 
-  <!-- Content Section -->
-  <section class="grid content mb-7">
-    
-    <!-- Header with Title and Description -->
-    <div class="grid-item mb-6" data-span="1/1">
-      <div class="newsletter-listing__intro">
-        <div class="mb-4">
-          <?php snippet('utilities/page-title', ['title' => $page->headline()->or($page->title())->html()]) ?>
-        </div>
-        
-        <?php if ($page->description()->isNotEmpty()) : ?>
-          <p class="font-body">
-            <?= $page->description()->html() ?>
-          </p>
-        <?php endif ?>
-      </div>
-    </div>
+  <?php
+    // Neueste Ausgabe zuerst: publish_date, sonst das Feld published.
+    // published() ist eine Page-Methode, deshalb über content() lesen.
+    $newsletters = $page->children()->listed()->sortBy(function ($newsletter) {
+        foreach (['publish_date', 'published'] as $field) {
+            $value = $newsletter->content()->get($field);
+            if ($value->isNotEmpty()) {
+                return mmhTimestampValue($value);
+            }
+        }
 
-    <!-- Newsletter Grid -->
-    <?php if ($page->children()->listed()->count() > 0) : ?>
-      <div class="grid-item" data-span="1/1">
-        <h2 class="font-title mb-6">Alle Newsletter-Ausgaben</h2>
-        
-        <?php
-            $newsletters = $page->children()->listed();
-        // Sort by publish_date, then fallback to published date, modified date, or folder number
-        $sortedNewsletters = $newsletters->sortBy(function ($newsletter) {
-            // Primary: use publish_date field if available
-            if ($newsletter->publish_date()->isNotEmpty()) {
-                return mmhTimestampValue($newsletter->publish_date());
-            }
-            // Secondary: use published date if available
-            $published = $newsletter->published();
-            if ($published && !$published->isEmpty()) {
-                return mmhTimestampValue($published);
-            }
-            // Tertiary: use modified date
-            $modified = $newsletter->modified();
-            if ($modified) {
-                return mmhTimestampValue($modified);
-            }
-
-            // Final fallback: reverse folder number for manual ordering
-            return -(int) ($newsletter->num());
-        }, 'desc');
-        ?>
-        <?php snippet('utilities/card-list', ['pages' => $sortedNewsletters, 'columns' => 4, 'featured' => 'first']) ?>
-      </div>
-    <?php else : ?>
-      <div class="grid-item" data-span="1/1">
-        <div class="newsletter-empty">
-          <p class="font-body">
-            Noch keine Newsletter veröffentlicht.
-          </p>
-        </div>
-      </div>
+        return mmhTimestampValue($newsletter->modified());
+    }, 'desc');
+  ?>
+  <section class="l-container l-stack" aria-label="Newsletter-Ausgaben">
+    <?php if ($page->description()->isNotEmpty()) : ?>
+    <p class="type-text l-prose"><?= $page->description()->html() ?></p>
     <?php endif ?>
 
-    <!-- Newsletter Subscription CTA -->
-     <?php if ($page->cta_text()->isNotEmpty() || $page->cta_button_text()->isNotEmpty()) : ?>
-    <div class="grid-item mt-7" data-span="1/1">
-      <div class="newsletter-cta">
-        <h3 class="font-title mb-4">Newsletter abonnieren</h3>
-        <p class="font-body newsletter-cta__text mb-6">
-            <?= $page->cta_text() ?>
-        </p>
-            <?php snippet('utilities/button', [
-            'label' => $page->cta_button_text(),
-            'class' => 'newsletter-subscribe-open',
-            'attrs' => ['aria-haspopup' => 'dialog', 'aria-controls' => 'newsletter-subscribe-modal', 'data-modal-open' => 'newsletter-subscribe-modal'],
-        ]) ?>
-      </div>
-    </div>
-     <?php endif ?>
-    
+    <?php if ($newsletters->count() > 0) : ?>
+      <?php snippet('utilities/card-list', ['pages' => $newsletters, 'columns' => 3]) ?>
+    <?php else : ?>
+    <p class="type-text c-nl-muted">Noch keine Newsletter veröffentlicht.</p>
+    <?php endif ?>
   </section>
+
+  <?php if ($page->cta_text()->isNotEmpty() || $page->cta_button_text()->isNotEmpty()) : ?>
+  <section class="c-band" data-band="strong" data-theme="brand" aria-labelledby="nl-abo">
+    <div class="l-container c-nl-cta">
+      <div class="l-stack l-stack--tight">
+        <h2 class="type-headline" id="nl-abo">Newsletter abonnieren</h2>
+        <?php if ($page->cta_text()->isNotEmpty()) : ?>
+        <p class="type-text"><?= $page->cta_text()->html() ?></p>
+        <?php endif ?>
+      </div>
+      <?php snippet('utilities/button', [
+          'label' => $page->cta_button_text()->or('Jetzt abonnieren'),
+          'class' => 'newsletter-subscribe-open',
+          'attrs' => ['aria-haspopup' => 'dialog', 'aria-controls' => 'newsletter-subscribe-modal', 'data-modal-open' => 'newsletter-subscribe-modal'],
+      ]) ?>
+    </div>
+  </section>
+  <?php endif ?>
 
   <?= snippet('content-types/newsletter/newsletterTeaser', ['showTeaser' => false]) ?>
 

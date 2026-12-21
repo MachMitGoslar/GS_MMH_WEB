@@ -17,7 +17,7 @@
   border-radius: 50%;
 
   /* same colors as the icon of a fact (design-system/components/fact.css) */
-  background: var(--color-fg-brand-primary);
+  background: var(--web-primaryText);
   color: var(--color-white);
   transition: all 0.2s ease;
 
@@ -27,38 +27,32 @@
   }
 }
 
-/* Team Gallery Section */
+/* Team Gallery Section: Kopf links, Karten im l-grid */
 .c-teamGallery {
-  margin: 3rem 0;
+  --stack: var(--space-24);
+}
 
-  .section-title {
-    /* font-size: var(--typo-size-140);
-    font-weight: var(--font-weight-semiBold);
-    color: var(--color-black); */
-    margin-bottom: 1rem;
-    text-align: center;
+.c-teamGallery__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: var(--web-measure);
+
+  & > * {
+    margin: 0;
   }
 
-  .section-subtitle {
-    /* font-size: var(--typo-size-100);
-    color: var(--color-black-70); */
-    text-align: center;
-    margin-bottom: 2rem;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
+  & p {
+    color: var(--placeholder);
   }
 }
 
+.c-teamGallery .team-grid {
+  --grid-min: 15rem;
+}
+
 /* Responsive adjustments */
-@media (width <= 768px) {
+@media (width < 960px) {
   .c-teamMemberCard {
     padding: 1rem;
 
@@ -95,7 +89,7 @@
     }
   }
 
-  @media (width <= 1120px) {
+  @media (width < 1280px) {
     .member-hero {
       padding: 2.25rem 0;
 
@@ -106,7 +100,7 @@
     }
   }
 
-  @media (width <= 940px) {
+  @media (width < 960px) {
     .member-hero {
       .member-hero-content {
         flex-direction: column;
@@ -116,11 +110,10 @@
 
   .contact-section-grid {
     .contact-card {
-      background: white;
-      border-radius: 0.75rem;
-      border: 1px solid var(--color-ripe-mango-200);
-      padding: 1.5rem;
-      box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+      background: var(--surface);
+      border-radius: var(--radius-24);
+      border: 1px solid var(--shadowRgba);
+      padding: var(--space-24);
 
       .contact-card-header {
         display: flex;
@@ -128,7 +121,7 @@
         gap: 0.75rem;
         margin-bottom: 1rem;
         padding-bottom: 1rem;
-        border-bottom: 1px solid var(--color-grey-200);
+        border-bottom: 1px solid var(--color-dead-pixel-200);
 
         svg {
           color: var(--color-ripe-mango-800);
@@ -136,7 +129,7 @@
 
         h3 {
           font-size: var(--typo-size-200);
-          font-weight: var(--font-weight-semiBold);
+          font-weight: var(--font-weight-bold);
           margin: 0;
           color: var(--color-black);
         }
@@ -171,14 +164,14 @@
   .description-content {
     font-size: var(--typo-size-100);
     line-height: var(--typo-line-height-regular);
-    color: var(--color-black-85);
+    color: var(--color-dead-pixel-1400);
 
     p {
       margin-bottom: 1rem;
     }
   }
 
-  @media (width <= 768px) {
+  @media (width < 960px) {
     .member-hero {
       padding: 2rem 0;
       margin-bottom: 2rem;

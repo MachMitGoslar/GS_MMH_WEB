@@ -13,32 +13,19 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-    <main>
-        <div class="mb-4">
-            <?= snippet('sections/hero') ?>
+    <main class="l-page" data-template="overview">
+        <?php snippet('layout/page-head', [
+            'title' => $page->title(),
+            'subtitle' => $page->subtitle()->isNotEmpty() ? $page->subtitle() : null,
+        ]) ?>
+
+        <?php if ($page->intro_text()->isNotEmpty()) : ?>
+        <div class="l-container">
+            <div class="type-text l-prose"><?= $page->intro_text() ?></div>
         </div>
+        <?php endif ?>
 
-        <section>
-            <div class="grid content">
-                <div class="grid-item" data-span="1/1">
-                    <?php snippet('utilities/page-title', [
-                        'title' => $page->title(),
-                        'subtitle' => $page->subtitle()->isNotEmpty() ? $page->subtitle() : null,
-                    ]) ?>
-                </div>
-
-                <?php if ($page->intro_text()->isNotEmpty()) : ?>
-                <div class="font-body grid-item" data-span="1/1">
-                    <?= $page->intro_text() ?>
-                </div>
-                <?php endif ?>
-            </div>
-
-            <?= snippet('sections/page-section', [
-                'pages' => $page->pages()->toPages(),
-            ]) ?>
-
-        </section>
+        <?php snippet('sections/page-section', ['pages' => $page->pages()->toPages()]) ?>
     </main>
 
 <?php snippet('layout/footer'); ?>

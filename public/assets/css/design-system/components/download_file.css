@@ -6,7 +6,6 @@
   border: 1px solid var(--color-dead-pixel-300);
   border-radius: 0.5rem;
   background-color: var(--color-dead-pixel-10);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -16,14 +15,14 @@
 
 .c-downloadBlock:hover {
   background-color: var(--color-dead-pixel-100);
-  box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
+  border-color: var(--web-card-border-hover);
 }
 
 /* Icon links */
 .c-downloadBlock__icon svg {
   width: 2rem;
   height: 2rem;
-  color: var(--color-dead-pixel-1500);
+  color: var(--primary);
 }
 
 /* Textbereich */

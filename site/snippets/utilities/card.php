@@ -32,6 +32,9 @@
  * @var callable|null $body Further markup below the text
  * @var array|null $action Call to action: ['label' => string, 'href' => string]
  * @var callable|null $actions Several actions (buttons) instead of $action
+ * @var string|false|null $typeIcon Icon of the content type, top right on the card
+ *      (null: from the variant, false: none)
+ * @var string|null $typeLabel Name of the content type (title of the icon)
  */
 
 $variant ??= null;
@@ -55,6 +58,23 @@ $text ??= null;
 $body ??= null;
 $action ??= null;
 $actions ??= null;
+$typeIcon ??= null;
+$typeLabel ??= null;
+
+/* Inhaltstyp oben rechts (App-Vorbild): Kreis mit Material-Icon */
+$types = [
+    'project' => ['lightbulb', 'Projekt'],
+    'update' => ['update', 'Projektupdate'],
+    'theme' => ['category', 'Themenfeld'],
+    'note' => ['edit-note', 'Notiz'],
+    'newsletter' => ['mail', 'Newsletter'],
+    'entry' => ['mail', 'Newsletter'],
+    'event' => ['calendar', 'Termin'],
+];
+if ($typeIcon === null && isset($types[$variant])) {
+    [$typeIcon, $defaultLabel] = $types[$variant];
+    $typeLabel ??= $defaultLabel;
+}
 
 $classes = trim('c-card ' . ($class ?? ''));
 $attrHtml = '';
@@ -63,9 +83,12 @@ foreach ($attrs as $name => $value) {
 }
 $hasMedia = $media || $image || $placeholder;
 $imageTag = $imageHref ? 'a' : 'div';
-$titleClass = $size === 'featured' ? 'font-titleXL' : 'font-headline';
+$titleClass = $size === 'featured' ? 'type-headline-big' : 'type-title';
 ?>
 <<?= $tag ?> class="<?= esc($classes) ?>"<?= $variant ? ' data-variant="' . esc($variant) . '"' : '' ?> data-orientation="<?= esc($orientation) ?>" data-size="<?= esc($size) ?>"<?= $attrHtml ?>>
+  <?php if ($typeIcon) : ?>
+    <span class="c-card__type" title="<?= esc($typeLabel ?? '') ?>"><?php snippet('utilities/icon', ['name' => $typeIcon, 'size' => 18, 'label' => $typeLabel]) ?></span>
+  <?php endif ?>
   <div class="c-card__inner">
     <?php if ($hasMedia) : ?>
       <div class="c-card__media">
@@ -99,10 +122,10 @@ $titleClass = $size === 'featured' ? 'font-titleXL' : 'font-headline';
             endif ?></h3>
       <?php endif ?>
       <?php if ($subtitle) : ?>
-        <p class="c-card__subtitle font-footnote"><?= $subtitle ?></p>
+        <p class="c-card__subtitle type-text-small"><?= $subtitle ?></p>
       <?php endif ?>
       <?php if ($text) : ?>
-        <div class="c-card__text font-footnote"><?= $text ?></div>
+        <div class="c-card__text type-text-small"><?= $text ?></div>
       <?php endif ?>
       <?php if ($body) :
           $body();
@@ -111,7 +134,7 @@ $titleClass = $size === 'featured' ? 'font-titleXL' : 'font-headline';
         <div class="c-card__actions"><?php $actions() ?></div>
       <?php elseif ($action) : ?>
         <div class="c-card__actions">
-          <?php snippet('utilities/button', ['label' => $action['label'], 'href' => $action['href'], 'variant' => 'secondary']) ?>
+          <?php snippet('utilities/button', ['label' => $action['label'], 'href' => $action['href'], 'variant' => 'tertiary', 'iconEnd' => 'arrow-right']) ?>
         </div>
       <?php endif ?>
     </div>

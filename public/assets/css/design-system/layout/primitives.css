@@ -1,0 +1,109 @@
+/*
+ * Layout-Primitive (Phase 7): kleine Klassen ohne Inhalt und ohne Farbe,
+ * die nur Anordnung regeln. Komponenten setzen keinen eigenen Außenabstand;
+ * den Abstand zwischen Dingen bestimmt immer das Elternteil.
+ *
+ *   l-container  Inhaltsbreite mit Seitenrand
+ *   l-prose      Lesebreite für Fließtext
+ *   l-stack      untereinander, fester Abstand (--stack)
+ *   l-cluster    nebeneinander, umbrechend (--cluster)
+ *   l-grid       automatisches Raster (--grid-min)
+ *   l-split      Inhalt | Seitenleiste, ab 960 px nebeneinander
+ *   l-section    Abschnitt mit Abstand oben und unten
+ *   l-scroller   waagrechte Leiste, wischbar, rastet ein
+ *
+ * Umbrüche nur 600, 960, 1280 px (tokens/web.css).
+ */
+
+.l-container {
+  width: 100%;
+  max-width: calc(var(--web-content-max) + 2 * var(--web-gutter));
+  margin-inline: auto;
+  padding-inline: var(--web-gutter);
+}
+
+.l-prose {
+  max-width: var(--web-measure);
+}
+
+.l-prose--center {
+  margin-inline: auto;
+}
+
+.l-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack, var(--web-stack));
+}
+
+.l-stack > * {
+  margin-block: 0;
+}
+
+.l-stack--tight {
+  --stack: var(--space-8);
+}
+
+.l-stack--loose {
+  --stack: var(--web-space-32);
+}
+
+.l-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster, var(--space-8));
+}
+
+.l-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--grid-min, 18rem), 100%), 1fr)
+  );
+  gap: var(--grid-gap, var(--space-24));
+}
+
+.l-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--web-space-48);
+}
+
+@media (width >= 960px) {
+  .l-split {
+    grid-template-columns: minmax(0, 1fr) minmax(
+        18rem,
+        var(--split-aside, 24rem)
+      );
+    align-items: start;
+  }
+}
+
+.l-section {
+  padding-block: var(--web-section);
+}
+
+.l-section + .l-section {
+  padding-block-start: 0;
+}
+
+.l-scroller {
+  display: flex;
+  gap: var(--scroller-gap, var(--space-8));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--web-gutter);
+  scrollbar-width: none;
+  padding-block: var(--space-4);
+}
+
+.l-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.l-scroller > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}

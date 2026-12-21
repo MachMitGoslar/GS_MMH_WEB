@@ -1,6 +1,15 @@
+/* ==========================================
+   Fußzeile (Organismus)
+   Flache Tonfläche, drei Spalten über l-grid, darunter eine Zeile mit
+   Copyright, Rechtlichem und Kirby-Hinweis. Kein Schatten, keine Karten.
+   ========================================== */
+
 footer.footer {
+  margin-top: var(--web-section);
+  padding: var(--web-section) 0 var(--space-24);
   background: var(--color-dead-pixel-100);
-  padding: 2rem 0 4rem;
+  border-top: 1px solid var(--web-card-border);
+  color: var(--darkText);
 }
 
 body > footer {
@@ -8,8 +17,108 @@ body > footer {
   top: 100vh;
 }
 
-.footer-credit__logo {
+.footer__columns {
+  --grid-min: 14rem;
+  --grid-gap: var(--space-24) var(--web-gutter);
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.footer__title {
+  margin: 0;
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--darkText);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--web-primaryText);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+.footer__list--inline {
+  flex-flow: row wrap;
+  column-gap: var(--space-16);
+}
+
+.footer__address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+
+  & span,
+  & a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--darkText);
+  }
+
+  & a {
+    text-decoration: none;
+
+    &:hover {
+      color: var(--web-primaryText);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+.footer__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 2rem;
+}
+
+.footer__bottom {
+  margin-top: var(--web-section);
+  padding-top: var(--space-16);
+  border-top: 1px solid var(--web-card-border);
+  font-size: 0.8125rem;
+  color: var(--placeholder);
+
+  & .footer__list a,
+  & .footer__credit {
+    color: var(--placeholder);
+  }
+}
+
+.footer__credit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 2rem;
+  margin-left: auto;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--darkText);
+  }
+}
+
+.footer__credit img {
   display: block;
-  height: 3rem;
-  width: auto;
+  width: 14px;
+  height: auto;
 }

@@ -1,34 +1,71 @@
+/*
+ * Suche nach App-Search: Feld 52px mit radius-8, der Suchknopf in primary
+ * sitzt im Feld (4px Rand, 44px = touch-target). Sein Radius ist der des
+ * Felds minus Rand, damit die Ecken parallel laufen.
+ */
 .searchbar {
+  --_inset: 4px;
+
+  position: relative;
   display: flex;
   width: 100%;
-  gap: 0.5rem;
+  max-width: 36rem;
+  margin-inline: auto;
   align-items: center;
 }
 
 .searchbar input[type='search'] {
   flex-grow: 1;
   min-width: 0;
-  padding: var(--_padding-vertical, 0.5rem) var(--_padding-horizontal, 1rem);
-  font-size: var(--_font-size, 0.875rem);
-  font-weight: var(--_font-weight, 600);
-  color: var(--_foreground, var(--color-ripe-mango-1400));
-  border: var(
-    --_border-primary-enabled,
-    1px solid var(--color-dead-pixel-1200)
-  );
-  border-radius: var(--_border-radius, var(--border-radius-pill));
-  background: var(--_background, none);
-  transition: border-color 0.3s ease;
-  height: var(--_height, 2.25rem);
-  box-sizing: border-box;
+  height: var(--search-height);
+  padding: 0 calc(var(--search-height) + var(--space-4)) 0 var(--space-16);
+  border: 1px solid var(--gray40);
+  border-radius: var(--radius-8);
+  background: var(--surface);
+  color: var(--darkText);
+  font-family: var(--font-family-sans);
+  font-size: var(--typo-size-90);
+  font-weight: var(--font-weight-regular);
+  transition: border-color 200ms ease-in-out;
+
+  @media (width < 960px) {
+    & {
+      font-size: var(--typo-size-100);
+    }
+  }
 }
 
 .searchbar input[type='search']::placeholder {
-  color: var(--color-dead-pixel-400);
+  color: var(--placeholder);
 }
 
-.searchbar input[type='search']:hover,
+.searchbar input[type='search']:hover {
+  border-color: var(--gray60);
+}
+
 .searchbar input[type='search']:focus {
-  border-color: var(--color-dead-pixel-800, var(--color-dead-pixel-25));
-  outline: none;
+  border-color: var(--primary);
+}
+
+.searchbar__submit {
+  position: absolute;
+  top: var(--_inset);
+  right: var(--_inset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--search-height) - 2 * var(--_inset));
+  height: calc(var(--search-height) - 2 * var(--_inset));
+  border-radius: calc(var(--radius-8) - var(--_inset));
+  background: var(--primary);
+  color: var(--lightestText);
+  transition: background-color 200ms ease-in-out;
+
+  &:hover {
+    background: var(--web-primaryText);
+  }
+
+  &:active {
+    opacity: var(--opacity-press);
+  }
 }

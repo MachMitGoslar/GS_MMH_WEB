@@ -39,7 +39,7 @@
       color:
         window
           .getComputedStyle(document.documentElement)
-          .getPropertyValue('--color-fg-brand-primary')
+          .getPropertyValue('--web-primaryText')
           .trim() || '#866811',
     }).setLngLat([lng, lat]);
 

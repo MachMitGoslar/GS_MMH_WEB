@@ -44,14 +44,36 @@
   }
 }
 
-.c-blog-heading {
+/* Prose (Design System): h2 headline-biggest, h3 headline-big, h4
+   headline-small; Überschriften im Text bekommen Luft nach oben. */
+.c-blog-heading,
+.c-blog-text {
   & h2 {
-    font-size: var(--typo-size-300);
+    font-size: 2.0625rem;
+    line-height: 2.5625rem;
   }
 
   & h3 {
-    font-size: var(--typo-size-100);
+    font-size: 1.6875rem;
+    line-height: 2.125rem;
   }
+
+  & h4 {
+    font-size: 1.3125rem;
+    line-height: 1.75rem;
+  }
+}
+
+.c-blog-text :is(h2, h3, h4):not(:first-child) {
+  margin-top: var(--web-space-32);
+}
+
+.c-blog-text :is(h2, h3, h4) + p {
+  margin-top: var(--space-8);
+}
+
+.grid-item > .c-blog-heading:not(:first-child) {
+  margin-top: var(--space-16);
 }
 
 .c-blog-image {

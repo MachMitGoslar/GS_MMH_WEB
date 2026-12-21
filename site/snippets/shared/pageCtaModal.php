@@ -30,13 +30,13 @@ snippet('shared/modal', [
 
     'slotTitle' => function () use ($headline, $titleId) {
         ?>
-        <h2 class="font-title page-cta-modal__title" id="<?= esc($titleId, 'attr') ?>"><?= esc($headline) ?></h2>
+        <h2 class="type-headline-biggest page-cta-modal__title" id="<?= esc($titleId, 'attr') ?>"><?= esc($headline) ?></h2>
         <?php
     },
 
     'slotContent' => function () use ($text) {
         ?>
-        <div class="font-body page-cta-modal__text">
+        <div class="type-text page-cta-modal__text">
           <?= $text->kirbytext() ?>
         </div>
         <?php

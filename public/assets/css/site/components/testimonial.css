@@ -2,7 +2,7 @@
    The card keeps its own white fill and text color on highlighted rows. */
 
 .c-testimonial {
-  --testimonial-ink: var(--color-fg-default);
+  --testimonial-ink: var(--darkText);
 
   display: flex;
   flex-direction: column;
@@ -10,14 +10,14 @@
   height: 100%;
   margin: 0;
   padding: 1.5rem 1rem 2rem;
-  border: 1px solid rgb(0 0 0 / 10%);
+  border: 1px solid var(--shadowRgba);
   border-radius: 0.5rem;
-  background: #fff;
-  color: var(--color-fg-default);
+  background: var(--surface);
+  color: var(--darkText);
   overflow: hidden;
   overflow-wrap: anywhere;
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       padding: 2rem;
     }
@@ -41,7 +41,7 @@
   font-family: var(--font-family-sans);
   font-size: 1.25rem;
   font-style: italic;
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-regular);
   line-height: 1.45;
   color: var(--testimonial-ink);
 
@@ -60,7 +60,7 @@
     margin-top: 0.75rem;
   }
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       font-size: 1.5rem;
     }
@@ -83,7 +83,7 @@
   height: 3rem;
   border-radius: 50%;
   overflow: hidden;
-  background: #fff;
+  background: var(--surface);
 
   & img {
     width: 100%;
@@ -104,10 +104,10 @@
 }
 
 .c-testimonial__name {
-  font-weight: var(--font-weight-semiBold);
+  font-weight: var(--font-weight-bold);
   font-size: 1rem;
 }
 
 .c-testimonial__role {
-  color: var(--color-fg-muted);
+  color: var(--placeholder);
 }

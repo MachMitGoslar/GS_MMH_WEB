@@ -3,14 +3,14 @@
 
 .c-glance {
   --glance-gap: 1.5rem;
-  --glance-radius: 0.75rem;
-  --glance-border: 1px solid rgb(0 0 0 / 10%);
+  --glance-radius: var(--radius-24);
+  --glance-border: 1px solid var(--shadowRgba);
 
   display: grid;
   gap: var(--glance-gap);
   grid-template-columns: 1fr;
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -22,7 +22,7 @@
 /* Beside the map the facts sit in the vertical middle when they are shorter than
    the map; with more facts than that the row grows and the map stretches along */
 .c-glance__facts {
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       grid-column: span 2;
       align-content: space-evenly;
@@ -32,7 +32,7 @@
 
 /* Without a map the facts use the full row */
 .c-glance[data-has-map='false'] .c-glance__facts {
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       grid-column: span 3;
     }
@@ -54,7 +54,7 @@
   background: var(--color-dead-pixel-100);
 
   /* Next to the facts the map fills the row instead of keeping its ratio */
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       flex: 1;
       aspect-ratio: auto;
@@ -69,7 +69,7 @@
   gap: 0.25rem;
   align-self: flex-start;
   font-size: var(--typo-size-80);
-  color: var(--color-fg-brand-primary);
+  color: var(--web-primaryText);
 
   &:hover {
     text-decoration: underline;

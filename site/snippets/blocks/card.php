@@ -38,7 +38,7 @@ snippet('utilities/card', [
     'body' => function () use ($subheadline, $text) {
         ?>
         <?php if ($subheadline->isNotEmpty()) : ?>
-          <h4 class="font-subheadline font-line-height-narrow"><?= $subheadline ?></h4>
+          <h4 class="type-title-small font-line-height-narrow"><?= $subheadline ?></h4>
         <?php endif ?>
         <?php if ($text) : ?>
           <div class="c-card__richtext">

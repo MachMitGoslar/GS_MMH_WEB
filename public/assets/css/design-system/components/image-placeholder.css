@@ -9,7 +9,7 @@
   height: 100%;
 
   /* ueberschreibbarer Hook, mit Default aus der Markenpalette */
-  background: var(--color-dead-pixel-100);
+  background: var(--gray20);
 }
 
 .c-image-placeholder img {
@@ -17,4 +17,16 @@
   max-width: 10rem;
   height: auto;
   opacity: 0.7;
+}
+
+/* Dunkle Variante (Hero ohne Bild): secondary mit dem inversen Zeichen */
+.c-image-placeholder--inverse {
+  background: var(--secondary);
+
+  & img {
+    width: auto;
+    height: 40%;
+    max-width: none;
+    opacity: 1;
+  }
 }

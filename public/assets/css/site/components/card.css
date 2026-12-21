@@ -6,7 +6,7 @@
 
 /* Width in a 12-column grid: 4 columns, unless the caller sets data-span */
 .grid > .c-card:not([data-span]) {
-  @media (width >= 768px) {
+  @media (width >= 960px) {
     & {
       grid-column: span 4;
     }
@@ -19,24 +19,33 @@
   height: 100%;
   flex-direction: column;
   flex-shrink: 0;
-  border-radius: 0.5rem;
-  border: 1px solid rgb(0 0 0 / 10%);
-  background: var(--surface-bg, #fff);
-  color: var(--surface-fg, inherit);
+  position: relative;
+  border-radius: var(--radius-24);
+  border: 1px solid var(--shadowRgba);
+  background: var(--surface-bg, var(--surface));
+  color: var(--surface-fg, var(--darkText));
   overflow: hidden;
   contain: content;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: border-color 200ms ease-in-out;
 
+  /* Hover: dunklerer Rand und goldene Unterstreichung, kein Anheben, kein Schatten */
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgb(0 0 0 / 15%);
+    border-color: var(--web-card-border-hover);
   }
 
   & .c-card__title {
     overflow-wrap: anywhere;
     hyphens: auto;
+
+    /* Nur lange Wörter trennen (ab 10 Zeichen, je Teil mindestens 4) */
+    hyphenate-limit-chars: 10 4 4;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 200ms ease-in-out;
+  }
+
+  &:hover .c-card__title {
+    text-decoration-color: var(--primary);
   }
 
   & a:not(.gs-c-btn) {
@@ -75,24 +84,44 @@
   }
 }
 
+/* Inhaltstyp oben rechts (App-Widget-Icon): 32px-Kreis in primary mit
+   weißem Icon, auf dem Bild wie im Kartenkörper. */
+.c-card__type {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-100);
+  background: var(--primary);
+  color: var(--lightestText);
+  pointer-events: none;
+}
+
+/* Ohne Bild: die erste Zeile macht dem Icon Platz */
+.c-card:has(.c-card__type)
+  .c-card__inner:not(:has(.c-card__media))
+  .c-card__body
+  > :first-child {
+  padding-right: 40px;
+}
+
 /* Media */
 .c-card__media {
   position: relative;
 }
 
 .c-card__image {
-  --aspected-ration: 24/9;
+  --aspected-ration: 2/1;
 
   display: block;
   width: 100%;
   aspect-ratio: var(--aspected-ration);
   overflow: hidden;
-
-  @media (width > 489px) {
-    & {
-      --aspected-ration: 21/9;
-    }
-  }
 
   /* the brand logo of the placeholder keeps its own size */
   & img:not(.c-image-placeholder img) {
@@ -109,15 +138,6 @@
 
 .c-card[data-size='featured'] .c-card__image {
   --aspected-ration: 21/9;
-
-  /* darken the lower edge of a large image */
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgb(0 0 0 / 40%) 0%, transparent 50%);
-    pointer-events: none;
-  }
 }
 
 /* Overlay sits on the lower edge of the image, half outside (avatars) */
@@ -129,11 +149,9 @@
   transform: translateY(50%);
 }
 
-/* Badge laid on the image, top right */
+/* Status-Pille auf dem Bild, oben links */
 .c-card__overlay:has(.c-badge) {
-  top: 0.75rem;
-  right: 0.75rem;
-  bottom: auto;
+  inset: var(--space-12) auto auto var(--space-12);
   transform: none;
 }
 
@@ -143,23 +161,18 @@
   min-width: 0;
   flex: 1;
   flex-direction: column;
-  padding: 0 1rem 1.25rem;
+  padding: 0 var(--space-16) var(--space-20);
 
   & > * + * {
     margin-top: 0.5rem;
   }
 
-  /* Title and text */
-  & .c-card__title a:hover {
-    color: var(--color-fg-brand-primary);
-  }
-
   & .c-card__subtitle {
-    color: var(--color-fg-muted);
+    color: var(--placeholder);
   }
 
   & .c-card__text {
-    color: var(--color-gray-700);
+    color: var(--gray90);
   }
 
   /* Call to action stays on the bottom edge so buttons line up across a row */
@@ -234,7 +247,7 @@
     height: 5rem;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: #fff;
+    background: var(--surface);
   }
 
   & .c-card__body {
@@ -246,13 +259,13 @@
 
   & .c-card__title {
     font-size: var(--typo-size-200);
-    font-weight: var(--font-weight-semiBold);
-    color: var(--color-black);
+    font-weight: var(--font-weight-bold);
+    color: var(--darkText);
   }
 
   & .c-card__subtitle {
     font-size: var(--typo-size-90);
-    color: var(--color-cornflower-1000);
+    color: var(--placeholder);
   }
 
   & .c-card__text {
@@ -268,7 +281,7 @@
   }
 }
 
-@media (width <= 640px) {
+@media (width < 960px) {
   .c-card {
     & .c-card__body {
       padding-inline: 0.75rem;
@@ -326,13 +339,13 @@
 /* Card list block: 2 to 4 cards per row. One column on mobile, 8 columns
    from 768px (2 per row), 12 columns from 1040px (data-columns decides). */
 .grid.c-card-list > .c-card:not([data-span]) {
-  @media (width >= 768px) {
+  @media (width >= 960px) {
     & {
       grid-column: span 4;
     }
   }
 
-  @media (width >= 1040px) {
+  @media (width >= 960px) {
     & {
       grid-column: span 4;
     }
@@ -347,11 +360,63 @@
   }
 }
 
-/* A featured card (e.g. a note) takes the whole row on wider screens */
-.grid.c-card-list > .c-card[data-size='featured']:not([data-span]) {
-  @media (width > 767px) {
-    & {
+/* Hervorgehobene Karten (Tagebuch): im selben Raster wie die anderen, aber
+   doppelt breit (8 von 12 Spalten) mit Bild links und Text rechts, und auf
+   einer hellen Goldfläche mit goldenem Rand. dense füllt Lücken auf. */
+.grid.c-card-list:has(> .c-card[data-size='featured']) {
+  grid-auto-flow: dense;
+}
+
+.c-card-list > .c-card[data-size='featured'] {
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  background: color-mix(in srgb, var(--yellow) 18%, var(--surface));
+
+  &:hover {
+    border-color: var(--primary);
+  }
+}
+
+@media (width >= 960px) {
+  .grid.c-card-list > .c-card[data-size='featured']:not([data-span]) {
+    grid-column: span 8;
+
+    .c-card-list[data-columns='2'] > & {
       grid-column: span 12;
+    }
+
+    & > .c-card__inner {
+      flex-direction: row;
+      gap: 0;
+    }
+
+    & .c-card__media {
+      position: relative;
+      flex: 0 0 50%;
+    }
+
+    & .c-card__media .c-card__image {
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+
+    & .c-card__body {
+      justify-content: center;
+      padding: var(--web-space-32);
+    }
+
+    & .c-card__media:has(.c-avatar-stack) + .c-card__body {
+      padding-top: var(--web-space-32);
+    }
+
+    /* Avatare und Typ-Icon liegen im Bild statt auf seiner Unterkante */
+    & .c-card__overlay {
+      bottom: var(--space-16);
+      transform: none;
+    }
+
+    & .c-card__type {
+      right: calc(50% + var(--space-12));
     }
   }
 }

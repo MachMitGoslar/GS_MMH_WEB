@@ -111,6 +111,14 @@ if (!function_exists('mmhTimestampValue')) {
             return (int) $value->toTimestamp();
         }
 
+        // Kirby-Felder haben kein toTimestamp(), toDate() ohne Format liefert ihn
+        if ($value instanceof \Kirby\Content\Field && $value->isNotEmpty()) {
+            $timestamp = $value->toDate();
+            if (is_int($timestamp)) {
+                return $timestamp;
+            }
+        }
+
         return time();
     }
 }

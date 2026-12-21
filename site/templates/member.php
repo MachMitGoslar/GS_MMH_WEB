@@ -14,7 +14,7 @@
 <?php endsnippet() ?>
 <?php snippet('layout/header'); ?>
 
-<main>
+<main class="l-page" data-template="profile">
   <?php
     $memberCover = $page->cover();
 $memberTeam = $page->teams()->isNotEmpty() ? ($page->teams()->split()[0] ?? null) : null;
@@ -92,7 +92,7 @@ $memberTeam = $page->teams()->isNotEmpty() ? ($page->teams()->split()[0] ?? null
       <!-- Description Section -->
       <?php if ($page->description()->isNotEmpty()) : ?>
         <div class="grid-item member-description" data-span="1/1">
-          <h2>Über <?= $page->name()->html() ?></h2>
+          <h2 class="type-headline-big">Über <?= $page->name()->html() ?></h2>
           <div class="description-content">
             <?= $page->description()->kirbytext() ?>
           </div>
@@ -102,8 +102,7 @@ $memberTeam = $page->teams()->isNotEmpty() ? ($page->teams()->split()[0] ?? null
       <!-- Projects Section -->
       <?php if ($memberProjects->count() > 0) : ?>
         <div class="grid-item member-projects" data-span="1/1">
-          <?php snippet('utilities/divider') ?>
-          <h2>Aktuelle Projekte</h2>
+          <?php snippet('utilities/section-header', ['title' => 'Aktuelle Projekte', 'size' => 'big']) ?>
             <?php snippet('utilities/card-list', ['pages' => $memberProjects]) ?>
         </div>
       <?php endif ?>
@@ -111,8 +110,7 @@ $memberTeam = $page->teams()->isNotEmpty() ? ($page->teams()->split()[0] ?? null
       <!-- Newsletter Section -->
       <?php if ($memberNewsletters->count() > 0) : ?>
         <div class="grid-item member-newsletters" data-span="1/1">
-          <?php snippet('utilities/divider') ?>
-          <h2>Newsletter-Ausgaben</h2>
+          <?php snippet('utilities/section-header', ['title' => 'Newsletter-Ausgaben', 'size' => 'big']) ?>
             <?php snippet('utilities/card-list', ['pages' => $memberNewsletters]) ?>
         </div>
       <?php endif ?>
@@ -120,8 +118,7 @@ $memberTeam = $page->teams()->isNotEmpty() ? ($page->teams()->split()[0] ?? null
       <!-- Notes/Blog Articles Section -->
       <?php if ($memberNotes->count() > 0) : ?>
         <div class="grid-item member-notes" data-span="1/1">
-          <?php snippet('utilities/divider') ?>
-          <h2>Blog-Artikel</h2>
+          <?php snippet('utilities/section-header', ['title' => 'Blog-Artikel', 'size' => 'big']) ?>
             <?php snippet('utilities/card-list', ['pages' => $memberNotes]) ?>
         </div>
       <?php endif ?>

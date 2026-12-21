@@ -40,11 +40,11 @@
 }
 
 .c-divider[data-color='brand'] {
-  --_color: var(--color-fg-brand-primary);
+  --_color: var(--web-primaryText);
 }
 
 .c-divider[data-color='project'] {
-  --_color: var(--color-project-ink, var(--color-fg-brand-primary));
+  --_color: var(--color-project-ink, var(--web-primaryText));
 }
 
 /* Spacing */

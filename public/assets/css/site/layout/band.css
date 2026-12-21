@@ -1,0 +1,127 @@
+/* Band (snippet utilities/layouts mit band: true): eine Layout-Zeile als
+   Hintergrund über die ganze Seitenbreite, ohne Ecken und ohne Rand. So liest
+   sich die Farbe als Grund, nicht als Kasten: weiße Karten auf einem hellen
+   Band sind Karten auf der Seite, keine Karte in einer Karte.
+
+   data-band = none | light | strong
+     light  = Grau oder Projektfarbe hell, Karten bleiben Karten
+     strong = Gold, Bernstein, Projektfarbe, Dunkel: Karten werden Kacheln
+              ohne Fläche
+   data-tone = der Panel-Wert, damit gleiche Bänder zu einem verschmelzen
+   data-theme = Farbwelt (components/theme.css) */
+
+.c-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Normale Zeilen am Anfang und Ende brauchen keinen eigenen Rand: den
+   Abstand zur Nachbarschaft setzt l-page */
+.c-bands > .c-band[data-band='none']:first-child {
+  padding-top: 0;
+}
+
+.c-bands > .c-band[data-band='none']:last-child {
+  padding-bottom: 0;
+}
+
+.c-band {
+  padding-block: var(--space-24);
+  background: var(--surface-bg, transparent);
+  color: var(--surface-fg, inherit);
+
+  & .project-layout-grid + .project-layout-grid {
+    margin-top: 0;
+  }
+
+  /* Fließtext in voller Breite bleibt lesbar */
+  & .c-blog-text,
+  & .c-blog-heading,
+  & .c-blog-list {
+    max-width: var(--web-measure);
+  }
+}
+
+.c-band:not([data-band='none']) {
+  padding-block: var(--web-space-48);
+}
+
+/* Gleiche Bänder hintereinander sind ein Band */
+.c-band[data-tone='light'] + .c-band[data-tone='light'],
+.c-band[data-tone='project-light'] + .c-band[data-tone='project-light'],
+.c-band[data-tone='project'] + .c-band[data-tone='project'],
+.c-band[data-tone='gold'] + .c-band[data-tone='gold'],
+.c-band[data-tone='dark'] + .c-band[data-tone='dark'],
+.c-band[data-tone='primary'] + .c-band[data-tone='primary'] {
+  padding-top: 0;
+}
+
+/* Projektfarbe hell: die Farbe stark aufgehellt, Schrift bleibt dunkel */
+[data-theme='project-light'] {
+  --surface-bg: color-mix(
+    in srgb,
+    var(--color-project, var(--primary)) 12%,
+    var(--surface)
+  );
+  --surface-fg: var(--darkText);
+}
+
+/* Helles Band: Karten behalten ihre eigene weiße Fläche */
+.c-band[data-band='light'] .c-card {
+  background: var(--surface);
+  color: var(--darkText);
+}
+
+/* Kräftiges Band: keine Karte in der Karte. Karten werden Kacheln ohne
+   Fläche, getrennt durch eine feine Linie in Schriftfarbe. */
+.c-band[data-band='strong'] {
+  --web-focus: var(--surface-fg);
+
+  & .c-card {
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, currentcolor 30%, transparent);
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    overflow: visible;
+  }
+
+  & .c-card:hover {
+    border-color: color-mix(in srgb, currentcolor 60%, transparent);
+  }
+
+  & .c-card__inner {
+    gap: var(--space-16);
+    padding-top: var(--space-20);
+
+    @container card (width >= 642px) {
+      & {
+        gap: var(--space-24);
+      }
+    }
+  }
+
+  & .c-card__image {
+    border-radius: var(--radius-12);
+  }
+
+  & .c-card__body {
+    padding: 0;
+  }
+
+  & .c-card__inner:not(:has(.c-card__media)) .c-card__body {
+    padding-top: 0;
+  }
+
+  & .c-card__title,
+  & .c-card__text,
+  & .c-card__subtitle,
+  & .c-card__richtext {
+    color: inherit;
+  }
+
+  & .c-card:hover .c-card__title {
+    text-decoration-color: currentcolor;
+  }
+}

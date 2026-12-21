@@ -79,9 +79,9 @@
     return `
       <li class="eventsListItem">
         <a href="${escapeHtml(event.url)}">
-          <time class="font-footnote mb-2">${escapeHtml(event.list_time_label)}</time>
-          <h3 class="font-subheadline mb-2">${escapeHtml(event.title)}</h3>
-          <p class="font-footnote mb-2">${escapeHtml(event.description)}</p>
+          <time class="type-text-small mb-2">${escapeHtml(event.list_time_label)}</time>
+          <h3 class="type-title-small mb-2">${escapeHtml(event.title)}</h3>
+          <p class="type-text-small mb-2">${escapeHtml(event.description)}</p>
         </a>
       </li>
     `;
@@ -95,8 +95,8 @@
     emptyState.className = 'events-empty-state';
     emptyState.setAttribute('data-events-empty', '');
     emptyState.innerHTML = [
-      '<h3 class="font-headline mb-2" data-events-empty-title>Keine passenden Termine gefunden</h3>',
-      '<p class="font-body mb-3" data-events-empty-message>Passe Suchbegriff, Datum oder Kategorie an, um wieder mehr Veranstaltungen zu sehen.</p>',
+      '<h3 class="type-title mb-2" data-events-empty-title>Keine passenden Termine gefunden</h3>',
+      '<p class="type-text mb-3" data-events-empty-message>Passe Suchbegriff, Datum oder Kategorie an, um wieder mehr Veranstaltungen zu sehen.</p>',
     ].join('');
 
     resultsList?.insertAdjacentElement('afterend', emptyState);
@@ -190,7 +190,7 @@
 
         return `
           <a
-            class="events-filter-pill gs-c-btn"
+            class="events-filter-pill c-chip-filter gs-c-btn"
             data-active="${isActive}"
             data-category-slug="${escapeHtml(slug)}"
             data-type="${isActive ? 'primary' : 'secondary'}"

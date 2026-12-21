@@ -44,17 +44,13 @@ if ($social !== '') {
 <?php endsnippet() ?>
 <?php snippet('layout/header'); ?>
 
-<main class="main main--contact">
-  <div class="mb-4">
-    <?= snippet('sections/hero') ?>
-  </div>
+<main class="l-page main main--contact" data-template="text">
+  <?php snippet('layout/page-head', [
+      'title' => $page->title()->html(),
+      'after' => $page->intro()->isNotEmpty() ? fn () => print ('<div class="type-text">' . $page->intro()->kt() . '</div>') : null,
+  ]) ?>
 
   <div class="c-contact content">
-
-    <?php snippet('utilities/page-title', [
-        'title' => $page->title()->html(),
-        'after' => $page->intro()->isNotEmpty() ? fn () => print ('<div class="font-body">' . $page->intro()->kt() . '</div>') : null,
-    ]) ?>
 
     <?php snippet('sections/glance', [
         'label' => 'Kontakt',

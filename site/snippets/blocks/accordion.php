@@ -9,7 +9,7 @@ $answer = $block->answer()->isNotEmpty() ? $block->answer() : $block->details();
     <summary class="accordion-summary"><?= $question ?></summary>
     <?php if ($answer->isNotEmpty()) :
         ?>
-      <div class="accordion-text font-caption"><?= $answer->kirbytext() ?></div>
+      <div class="accordion-text type-text-smallest"><?= $answer->kirbytext() ?></div>
         <?php
     endif; ?>
   </details>

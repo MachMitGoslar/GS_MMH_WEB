@@ -7,7 +7,7 @@
   --events-accent: #162034;
   --events-highlight: #ff4d4f;
   --events-free: #16c768;
-  --events-gold: var(--color-ripe-mango-1000);
+  --events-gold: var(--web-primaryText);
 }
 
 /* Basis-Kachel. Lag frueher global in newsletter.css und hat von dort
@@ -15,24 +15,19 @@
    das das Grid-Stretch aushebelte und die Kacheln einer Reihe
    unterschiedlich hoch machte. */
 .eventsListItem {
+  position: relative;
   grid-column: span 4;
   display: flex;
   flex-direction: column;
-  padding: var(--size-5);
-  border: 1px solid var(--color-dead-pixel-300);
-  border-left: 4px solid var(--color-ripe-mango-800);
-  border-radius: var(--border-radius-4);
-  background: var(--color-white);
-  box-shadow: var(--shadow-sm);
-  transition-property: transform, box-shadow, border-color;
-  transition-duration: 0.2s;
-  transition-timing-function: ease;
+  padding: var(--space-20);
+  border: 1px solid var(--shadowRgba);
+  border-radius: var(--radius-24);
+  background: var(--surface);
+  transition: border-color 200ms ease-in-out;
 }
 
 .eventsListItem:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-ripe-mango-600);
+  border-color: var(--web-card-border-hover);
 }
 
 /* Der Link fuellt die Kachel, damit der Inhalt bei gleicher Zeilenhoehe
@@ -45,24 +40,44 @@
   min-height: 100%;
 }
 
+.eventsListItem > a {
+  gap: var(--space-8);
+}
+
+/* Inhaltstyp oben rechts wie bei den Karten */
+.eventsListItem__type {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-100);
+  background: var(--primary);
+  color: var(--lightestText);
+}
+
+/* Datum über dem Titel in placeholder (App: Overtitle), nicht in Gold */
 .eventsListItem time {
   display: block;
-  color: var(--color-ripe-mango-1000);
-  font-weight: var(--font-weight-semiBold);
+  padding-right: 40px;
+  color: var(--placeholder);
 }
 
 .eventsListItem h3,
 .eventsListItem h4 {
-  color: var(--color-dead-pixel-1400);
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--darkText);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .eventsListItem p {
-  color: var(--color-dead-pixel-1000);
-}
-
-.eventsListItem p:last-child {
-  margin-top: auto;
-  margin-bottom: 0;
+  margin: 0;
+  color: var(--gray90);
 }
 
 .main--events .events-toolbar {
@@ -105,13 +120,6 @@
   display: none;
 }
 
-.events-toolbar-chip:hover,
-.events-filter-pill:hover,
-.events-day-chip:hover,
-.eventsListItem__link:hover {
-  transform: translateY(-2px);
-}
-
 .events-toolbar-chip__count,
 .events-filter-pill__count {
   font-weight: 700;
@@ -122,15 +130,11 @@
   gap: 0.6rem;
 }
 
+/* Tagesleiste ohne eigene Karte: die Tageskacheln sind schon Flächen */
 .main--events .events-calendar-shell {
-  padding: 1.4rem;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  border: 1px solid var(--events-border);
-  border-radius: 1.8rem;
-  background: var(--events-surface);
-  box-shadow: 0 20px 45px rgb(20 30 50 / 6%);
 }
 
 .main--events .events-calendar-shell__header,
@@ -150,14 +154,14 @@
 
 .main--events .events-calendar-shell__reset {
   color: var(--events-gold);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
 .main--events .events-calendar-picker__toggle {
   color: var(--events-gold);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -172,6 +176,8 @@
 }
 
 .events-day-chip {
+  --_radius: var(--radius-16);
+
   flex: 0 0 auto;
   display: grid;
   justify-items: center;
@@ -244,7 +250,7 @@
   padding: 2rem;
   border: 1px dashed var(--events-border);
   border-radius: 1.45rem;
-  background: linear-gradient(180deg, #fff 0%, #f7f9fc 100%);
+  background: var(--gray20);
 }
 
 .main--events .events-calendar-modal {
@@ -263,7 +269,7 @@
 .main--events .events-calendar-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(14 18 28 / 58%);
+  background: var(--overlayRgba);
   backdrop-filter: blur(6px);
 }
 
@@ -273,8 +279,8 @@
   width: min(100%, 26rem);
   padding: 1.35rem;
   border-radius: 1.6rem;
-  background: #fff;
-  box-shadow: 0 26px 60px rgb(8 14 26 / 24%);
+  background: var(--surface);
+  box-shadow: var(--web-elevation-overlay);
 }
 
 .main--events .events-calendar-modal__header {
@@ -298,7 +304,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  background: #f2f4f8;
+  background: var(--gray20);
   color: var(--events-ink-soft);
   font-size: 1.45rem;
   font-weight: 700;
@@ -316,7 +322,7 @@
 }
 
 .main--events .events-calendar-modal__weekdays span {
-  color: #9aa3b5;
+  color: var(--gray60);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -334,7 +340,7 @@
 }
 
 .main--events .events-calendar-modal__day[data-current-month='false'] {
-  color: #c5cbd7;
+  color: var(--gray50);
 }
 
 .main--events .events-calendar-modal__day[data-selected='true'] span {
@@ -344,7 +350,7 @@
   height: 2.3rem;
   border-radius: 0.8rem;
   background: var(--events-accent);
-  color: #fff;
+  color: var(--lightestText);
   font-weight: 700;
 }
 
@@ -354,7 +360,7 @@
   width: 0.22rem;
   height: 0.22rem;
   border-radius: 999px;
-  background: #ff6b6b;
+  background: var(--negative);
   font-style: normal;
 }
 
@@ -366,7 +372,7 @@
   padding: 0.85rem 1rem;
   border-radius: 999px;
   background: var(--events-accent);
-  color: #fff;
+  color: var(--lightestText);
   font-weight: 700;
   text-decoration: none;
 }
@@ -381,7 +387,7 @@
   display: none !important;
 }
 
-@media (width <= 1100px) {
+@media (width < 1280px) {
   .main--events .events-toolbar {
     grid-template-columns: 1fr;
   }
@@ -392,17 +398,13 @@
   }
 }
 
-@media (width <= 800px) {
+@media (width < 960px) {
   .main--events .events-toolbar {
     gap: 1.25rem;
   }
 
   .main--events .events-toolbar > * {
     min-width: 0;
-  }
-
-  .main--events .events-toolbar .searchbar {
-    flex-wrap: wrap;
   }
 
   .main--events .events-toolbar .searchbar > * {
@@ -470,7 +472,7 @@
   }
 }
 
-@media (width <= 560px) {
+@media (width < 600px) {
   .main--events .events-filter-row {
     gap: 0.55rem;
   }

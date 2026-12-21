@@ -1,36 +1,27 @@
-:root {
-}
+/* ==========================================
+   Kopfzeile (Organismus)
+   Desktop: Logo | Navigation | Platzhalter, fester Platz von
+   --web-header-height, sticky ohne Schatten.
+   Mobil (< 960px): Zurück, Logo, Menü-Knopf. Das geöffnete Menü ist ein
+   Vollbild-Blatt: Kopfzeile bleibt oben, Schließen-Knopf an derselben
+   Stelle, Einträge groß und untereinander, der aktive Punkt markiert.
+   ========================================== */
 
-header,
 .header {
-  --header-mobile-breakpoint: 960px;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-direction: row;
-  padding: 0 2rem;
-  height: 3rem;
-  overflow: hidden;
-  background-color: var(--color-dead-pixel-10);
+  gap: var(--space-16);
+  padding: 0 var(--web-gutter);
+  height: var(--web-header-height);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--web-card-border);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow:
-    0 8px 32px 0 rgb(0 0 0 / 8%),
-    0 4px 8px 0 rgb(0 0 0 / 4%),
-    0 2px 4px 0 rgb(0 0 0 / 2%);
-  transition: all 0.25s ease;
-
-  @media (width < 960px) {
-    & {
-      padding: 0.5rem 1rem 0;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-  }
 
   & .logo {
+    display: block;
     height: 2rem;
 
     & svg {
@@ -40,104 +31,48 @@ header,
 
   & .placeholder {
     width: 7rem;
-
-    @media (width < 960px) {
-      & {
-        display: none;
-      }
-    }
-  }
-
-  & .mainNav {
-    display: block;
-
-    @media (width < 960px) {
-      & {
-        display: none;
-      }
-    }
   }
 
   & .mainNav-list {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
-    flex-wrap: nowrap;
-
-    & .mainNav-list-item {
-      flex-grow: 0;
-
-      &:hover {
-        text-decoration: underline var(--color-fg-brand-primary) 2px;
-      }
-
-      & a:focus {
-        opacity: 0.3;
-      }
-
-      @media (width < 960px) {
-        & {
-          font-size: var(--typo-size-500);
-          font-weight: var(--font-weight-bold);
-        }
-      }
-
-      & a.active {
-        color: var(--color-fg-brand-primary);
-        font-weight: var(--font-weight-medium);
-      }
-    }
-
-    @media (width < 960px) {
-      & {
-        padding-top: 3rem;
-        flex-direction: column;
-        align-items: flex-start;
-        padding-left: 1rem;
-      }
-    }
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  & .hamburger {
-    display: none;
-    height: 2rem;
-
-    & svg {
-      height: 100%;
-    }
-
-    @media (width < 960px) {
-      & {
-        display: block;
-      }
-    }
-  }
-
-  & .mobileMenuWrapper__start {
-    display: flex;
+  & .mainNav-list-item a {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-  }
+    min-height: var(--touch-target);
+    padding: 0 var(--space-12);
+    border-radius: var(--radius-100);
+    color: var(--darkText);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+    transition: background-color 200ms ease-in-out;
 
-  /* Einheitliche Zurück-Navigation, nur in der mobilen Ansicht */
-  & .header-back {
-    display: none;
-    color: var(--color-dead-pixel-1200);
-
-    @media (width < 960px) {
-      & {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 2.75rem; /* Touch-Ziel; Höhe begrenzt durch die 3rem hohe Headerbar */
-        margin-left: -0.75rem;
-      }
+    &:hover {
+      background: var(--gray20);
     }
 
-    &:hover,
-    &:focus-visible {
-      color: var(--color-fg-brand-primary);
+    /* aktiv: Gold als Text, darunter ein 3px-Balken wie der aktive Tab der App */
+    &.active {
+      color: var(--web-primaryText);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: var(--space-12);
+        right: var(--space-12);
+        bottom: 2px;
+        height: 3px;
+        border-radius: var(--radius-100);
+        background: var(--primary);
+      }
     }
   }
 
@@ -145,27 +80,130 @@ header,
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
 
-    @media (width < 960px) {
-      & {
-        width: 100%;
-      }
+  & .mobileMenuWrapper__start {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  & .hamburger,
+  & .header-back {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-100);
+    background: transparent;
+    color: var(--darkText);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--gray20);
+    }
+
+    &:focus-visible {
+      color: var(--web-primaryText);
+    }
+  }
+
+  & .header-back {
+    margin-left: calc(-1 * var(--space-12));
+  }
+
+  & .hamburger__open,
+  & .hamburger__close {
+    display: inline-flex;
+  }
+
+  & .hamburger__close {
+    display: none;
+  }
+
+  @media (width < 960px) {
+    & {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    & .mobileMenuWrapper {
+      height: var(--web-header-height);
+      flex-shrink: 0;
+    }
+
+    & .hamburger,
+    & .header-back {
+      display: inline-flex;
+    }
+
+    & .hamburger {
+      margin-right: calc(-1 * var(--space-12));
+    }
+
+    & .mainNav,
+    & .placeholder {
+      display: none;
     }
   }
 }
 
-.mainNav.is-active {
-  display: block;
-  width: 100%;
-}
+/* Geöffnetes Menü (nur mobil): Blatt über der ganzen Seite */
+@media (width < 960px) {
+  .header.is-active {
+    position: fixed;
+    inset: 0;
+    height: 100dvh;
+    overflow-y: auto;
+    border-bottom: 0;
+    padding-bottom: var(--space-24);
 
-.header.is-active .header-back {
-  display: none;
-}
+    & .header-back,
+    & .hamburger__open {
+      display: none;
+    }
 
-.header.is-active {
-  height: 100vh;
-  width: 100%;
-  position: absolute;
-  padding: 0.5rem 1rem 0;
+    & .hamburger__close {
+      display: inline-flex;
+    }
+
+    & .mainNav {
+      display: block;
+      border-top: 1px solid var(--web-card-border);
+      margin: 0 calc(-1 * var(--web-gutter));
+      padding: var(--space-8) var(--web-gutter) 0;
+    }
+
+    & .mainNav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    & .mainNav-list-item a {
+      display: flex;
+      min-height: 3.5rem;
+      padding: var(--space-8) var(--space-16);
+      line-height: 1.2;
+      border-radius: var(--radius-12);
+      font-size: var(--typo-size-500);
+
+      /* aktiv mobil: Balken links statt unten */
+      &.active::after {
+        inset: var(--space-12) auto var(--space-12) 0;
+        width: 3px;
+        height: auto;
+      }
+    }
+  }
+
+  .menu-open,
+  .menu-open body {
+    overflow: hidden;
+  }
 }

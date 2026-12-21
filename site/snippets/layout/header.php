@@ -12,6 +12,11 @@ $backLink = mmhBackLink($page ?? null, $back ?? null);
 ?>
 
 
+<?php if ($kirby->option('debug')) : ?>
+<div class="debug-warning">
+    Dies ist eine Staging-Umgebung. Die angezeigten Inhalte dienen nur zu Testzwecken!
+</div>
+<?php endif ?>
 <header class="header flex" id="mainNavHeader">
     <div class="mobileMenuWrapper">
         <div class="mobileMenuWrapper__start">
@@ -20,29 +25,25 @@ $backLink = mmhBackLink($page ?? null, $back ?? null);
                     <?php snippet('utilities/icon', ['name' => 'chevron-left', 'size' => 24]) ?>
                 </a>
             <?php endif ?>
-            <a class="logo font-body font-weight-semiBold block" href="<?=$site->url()?>">
+            <a class="logo type-text-bold block" href="<?=$site->url()?>">
                 <?=svg('assets/svg/machmit-logo.svg')?>
             </a>
         </div>
-        <button id="menu-toggle" aria-expanded="false" aria-controls="menu" class="hamburger"><?=svg('assets/svg/hamburger.svg')?></button>
+        <button id="menu-toggle" type="button" class="hamburger" aria-expanded="false" aria-controls="mainNav" aria-label="Menü öffnen" data-label-open="Menü öffnen" data-label-close="Menü schließen">
+            <span class="hamburger__open"><?php snippet('utilities/icon', ['name' => 'menu', 'size' => 24]) ?></span>
+            <span class="hamburger__close"><?php snippet('utilities/icon', ['name' => 'x', 'size' => 24]) ?></span>
+        </button>
     </div>
     <?php if ($navigation) : ?>
-        <nav class="mainNav" id="mainNav">
+        <nav class="mainNav" id="mainNav" aria-label="Hauptnavigation">
             <ul class="mainNav-list">
                 <?php foreach ($navigation as $child) : ?>
-                    <li class="mainNav-list-item font-body">
-                        <a <?php e($child->isOpen(), ' class="active"') ?> href="<?=$child->url()?>"><?=$child->title()?></a>
+                    <li class="mainNav-list-item">
+                        <a <?php e($child->isOpen(), ' class="active" aria-current="page"') ?> href="<?=$child->url()?>"><?=$child->title()?></a>
                     </li>
                 <?php endforeach ?>
             </ul>
         </nav>
     <?php endif; ?>
-    <div class="placeholder">
-
-    </div>
+    <div class="placeholder" aria-hidden="true"></div>
 </header>
-<?php if ($kirby->option('debug')) : ?>
-<div class="debug-warning">
-    Dies ist eine Staging Umgebung. Die angezeigten Inhalte dienen nur zu Testzwecken!
-</div>
-<?php endif ?>

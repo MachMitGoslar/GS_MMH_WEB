@@ -7,12 +7,12 @@
 
 .c-kpis,
 .c-meters {
-  --_good: var(--color-state-success-bg);
-  --_warn: var(--color-state-warning-bg);
-  --_alert: var(--color-state-error-bg);
-  --_accent: var(--color-fg-brand-primary);
-  --_panel: var(--surface-bg, var(--color-dead-pixel-100));
-  --_fg: var(--surface-fg, var(--color-fg-default));
+  --_good: var(--status-abgeschlossen-text);
+  --_warn: var(--status-bearbeitung-text);
+  --_alert: var(--status-pruefung-text);
+  --_accent: var(--primary);
+  --_panel: var(--surface-bg, var(--surface));
+  --_fg: var(--surface-fg, var(--darkText));
   --_muted: color-mix(in srgb, var(--_fg) 72%, transparent);
   --_track: color-mix(in srgb, var(--_fg) 14%, transparent);
 
@@ -29,6 +29,7 @@
   & .c-kpis,
   & .c-meters {
     --_good: var(--color-pastel-green-400);
+    --_warn: var(--yellow);
     --_alert: var(--color-ferocious-500);
   }
 }
@@ -41,11 +42,12 @@
 .c-kpi {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: var(--space-8);
   min-width: 0;
-  padding: 1.25rem 1.25rem 1.125rem;
-  border-top: 0.25rem solid var(--color-ripe-mango-700);
-  border-radius: 0 0 0.75rem 0.75rem;
+  min-height: 160px;
+  padding: var(--space-20);
+  border: 1px solid var(--shadowRgba);
+  border-radius: var(--radius-24);
   background: var(--_panel);
   color: var(--_fg);
 }
@@ -53,11 +55,10 @@
 .c-kpi__label,
 .c-meter__label {
   margin: 0;
-  font-size: var(--typo-size-80);
+  font-size: var(--typo-size-100);
+  line-height: 1.375rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--_muted);
+  color: var(--_fg);
 }
 
 .c-kpi__value {
@@ -65,15 +66,15 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 0.25em;
-  margin: 0;
-  font-size: var(--typo-size-800);
-  font-weight: 800;
-  line-height: 1;
+  margin: auto 0 0;
+  font-size: 2.0625rem;
+  font-weight: 700;
+  line-height: 2.5625rem;
   font-variant-numeric: tabular-nums;
 }
 
 .c-kpi__unit {
-  font-size: var(--typo-size-300);
+  font-size: var(--typo-size-100);
   font-weight: 700;
   color: var(--_muted);
 }
@@ -84,7 +85,7 @@
   gap: 0 0.5em;
   margin: 0;
   font-size: var(--typo-size-90);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--_muted);
 
   &[data-tone='good'] .c-kpi__delta {
@@ -97,7 +98,7 @@
 }
 
 .c-kpi__delta {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 /* Auslastung */
@@ -128,8 +129,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1rem 1.25rem;
-  border-radius: 0.75rem;
+  padding: var(--space-16) var(--space-20);
+  border: 1px solid var(--shadowRgba);
+  border-radius: var(--radius-24);
   background: var(--_panel);
 }
 
@@ -142,7 +144,7 @@
 
 .c-meter__value {
   font-size: var(--typo-size-300);
-  font-weight: 800;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -151,14 +153,14 @@
   position: relative;
   height: 0.75rem;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-100);
   background: var(--_track);
 }
 
 .c-meter__fill {
   position: absolute;
   inset: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-100);
   background: var(--_tone);
   transform: scaleX(var(--ratio, 0));
   transform-origin: left center;
@@ -168,7 +170,7 @@
   display: flex;
   justify-content: space-between;
   font-size: var(--typo-size-80);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--_muted);
 }
 
@@ -181,8 +183,9 @@
   flex-direction: column;
   align-items: center;
   gap: 0.125rem;
-  padding: 1.25rem 1rem 1rem;
-  border-radius: 0.75rem;
+  padding: var(--space-20) var(--space-16) var(--space-16);
+  border: 1px solid var(--shadowRgba);
+  border-radius: var(--radius-24);
   text-align: center;
   background: var(--_panel);
 }
@@ -211,13 +214,13 @@
 .c-meter__gauge-limit {
   fill: var(--_muted);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .c-meter__gauge-value {
   margin: -3.25rem 0 0.75rem;
   font-size: var(--typo-size-600);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 

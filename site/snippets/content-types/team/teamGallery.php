@@ -11,20 +11,21 @@ if (!isset($teamMembers) || $teamMembers->count() === 0) {
 }
 ?>
 
-<section class="c-teamGallery">
-  <?php if (isset($title)) : ?>
-    <h2 class="section-title font-title2"><?= $title ?></h2>
+<section class="c-teamGallery l-stack">
+  <?php if (isset($title) || isset($subtitle)) : ?>
+    <div class="c-teamGallery__head">
+      <?php if (isset($title)) : ?>
+        <h2 class="type-headline-big"><?= $title ?></h2>
+      <?php endif ?>
+      <?php if (isset($subtitle)) : ?>
+        <p class="type-text"><?= $subtitle ?></p>
+      <?php endif ?>
+    </div>
   <?php endif ?>
-  
-  <?php if (isset($subtitle)) : ?>
-    <p class="section-subtitle font-subheadline"><?= $subtitle ?></p>
-  <?php endif ?>
-  
-  <div class="team-grid ">
+
+  <div class="team-grid l-grid">
     <?php foreach ($teamMembers as $member) : ?>
         <?= snippet('content-types/team/teamMemberCard', ['teamMember' => $member]) ?>
     <?php endforeach ?>
   </div>
-
-  <div class="c-divider"></div>
 </section>

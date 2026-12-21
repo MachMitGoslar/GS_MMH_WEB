@@ -29,7 +29,7 @@ $cover = $page ? $page->cover() : null;
         ?>
         <?php snippet('utilities/meta-line', slots: true) ?>
           <?php slot('end') ?>
-            <time class="font-footnote"><?= $page->date()->toDate('d.m.Y') ?></time>
+            <time class="type-text-small"><?= $page->date()->toDate('d.m.Y') ?></time>
           <?php endslot() ?>
         <?php endsnippet() ?>
         <?php

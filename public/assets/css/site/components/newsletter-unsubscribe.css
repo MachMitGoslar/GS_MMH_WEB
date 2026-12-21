@@ -14,17 +14,17 @@
   margin: 0 0 var(--size-6, 1.5rem);
   padding: var(--size-4, 1rem) var(--size-5, 1.25rem);
   border-radius: 0.5rem;
-  font-weight: var(--font-weight-semiBold, 600);
+  font-weight: var(--font-weight-bold);
 }
 
 .newsletter-unsubscribe__notice[data-type='success'] {
-  background: var(--color-state-success-soft-bg);
-  color: var(--color-state-success-soft-fg);
+  background: var(--color-pastel-green-100);
+  color: var(--color-pastel-green-1100);
 }
 
 .newsletter-unsubscribe__notice[data-type='error'] {
-  background: var(--color-state-error-soft-bg);
-  color: var(--color-state-error-soft-fg);
+  background: var(--color-ferocious-100);
+  color: var(--color-ferocious-1100);
 }
 
 .newsletter-unsubscribe__intro {

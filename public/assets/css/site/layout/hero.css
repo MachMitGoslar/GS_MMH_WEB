@@ -1,6 +1,6 @@
 .c-hero {
-  background: var(--color-bg-brand-primary);
-  border-bottom: 1px solid var(--color-bg-brand-primary);
+  background: var(--secondary);
+  border-bottom: 1px solid var(--secondary);
 }
 
 .has-project-accent .c-hero {
@@ -14,25 +14,25 @@
   aspect-ratio: var(--aspected-ration);
   object-fit: cover;
 
-  @media (width > 489px) {
+  @media (width >= 600px) {
     & {
       --grid-colums-count: 1;
     }
   }
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       --aspected-ration: 24/9;
     }
   }
 
-  @media (width > 1039px) {
+  @media (width >= 960px) {
     & {
       --aspected-ration: 28/9;
     }
   }
 
-  @media (width > 1439px) {
+  @media (width >= 1280px) {
     & {
       --aspected-ration: 28/9;
     }
@@ -43,13 +43,13 @@
 .c-hero .c-image-placeholder {
   aspect-ratio: 16/9;
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       aspect-ratio: 24/9;
     }
   }
 
-  @media (width > 1039px) {
+  @media (width >= 960px) {
     & {
       aspect-ratio: 28/9;
     }
@@ -65,7 +65,7 @@
 .c-hero[data-variant='standard'] img {
   --aspected-ration: 16/9;
 
-  @media (width > 767px) {
+  @media (width >= 960px) {
     & {
       --aspected-ration: 16/9;
     }

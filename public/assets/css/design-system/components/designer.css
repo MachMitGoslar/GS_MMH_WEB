@@ -27,7 +27,6 @@
 .accordion-details[open] {
   background-color: var(--color-dead-pixel-200);
   border-color: var(--color-dead-pixel-400);
-  box-shadow: 0 6px 16px rgb(0 0 0 / 6%);
 }
 
 .accordion-summary {
@@ -38,9 +37,9 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  font-weight: 600;
-  color: var(--color-fg-brand-primary);
-  border-bottom: 1px solid var(--color-fg-brand-primary);
+  font-weight: 700;
+  color: var(--web-primaryText);
+  border-bottom: 1px solid var(--web-primaryText);
 }
 
 .accordion-details[open] .accordion-summary {
@@ -68,7 +67,7 @@
 }
 
 .accordion-summary:focus-visible {
-  outline: 2px solid var(--color-fg-brand-primary);
+  outline: 2px solid var(--web-primaryText);
   outline-offset: 2px;
 }
 

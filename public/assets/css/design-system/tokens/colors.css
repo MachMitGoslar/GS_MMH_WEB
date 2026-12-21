@@ -1,7 +1,7 @@
 /* Colors */
 :root {
   --color-black: #000f;
-  --color-transapent: #0000;
+  --color-transparent: #0000;
   --color-white: #ffff;
 
   /* Dead Pixels */
@@ -39,23 +39,6 @@
   --color-ripe-mango-1300: #644e0cff;
   --color-ripe-mango-1400: #433408ff;
   --color-ripe-mango-1500: #221a04ff;
-
-  /* Lager */
-  --color-lager-100: #faf681ff;
-  --color-lager-200: #f7f24bff;
-  --color-lager-300: #e5df16ff;
-  --color-lager-400: #d2cc15ff;
-  --color-lager-500: #beb913ff;
-  --color-lager-600: #aba711ff;
-  --color-lager-700: #99940fff;
-  --color-lager-800: #87830dff;
-  --color-lager-900: #75720bff;
-  --color-lager-1000: #64610aff;
-  --color-lager-1100: #535108ff;
-  --color-lager-1200: #434107ff;
-  --color-lager-1300: #333205ff;
-  --color-lager-1400: #242304ff;
-  --color-lager-1500: #161602ff;
 
   /* Cornflower */
   --color-cornflower-100: #edf0fbff;
@@ -126,63 +109,10 @@
   --color-violaceous-greti-1500: #270728ff;
 }
 
-:root {
-  --color-fg-brand-primary: var(--color-ripe-mango-1200);
-  --color-bg-brand-primary: var(--color-ripe-mango-1300);
-  --color-bg-brand-secondary: var(--color-ripe-mango-200);
-  --color-accent-light: var(--color-ripe-mango-200);
-
-  /* Semantische Rollen */
-  --color-fg-default: var(--color-dead-pixel-1400);
-  --color-fg-emphasis: var(--color-dead-pixel-1500);
-  --color-fg-muted: var(--color-dead-pixel-1000);
-  --color-bg-default: var(--color-white);
-  --color-border-default: var(--color-dead-pixel-300);
-  --color-state-success-bg: var(--color-pastel-green-900);
-  --color-state-success-fg: var(--color-white);
-  --color-state-success-soft-bg: var(--color-pastel-green-100);
-  --color-state-success-soft-fg: var(--color-pastel-green-1100);
-  --color-state-success-border: var(--color-pastel-green-300);
-  --color-state-warning-bg: var(--color-ripe-mango-700);
-  --color-state-warning-fg: var(--color-ripe-mango-1400);
-  --color-state-warning-soft-bg: var(--color-ripe-mango-200);
-  --color-state-warning-soft-fg: var(--color-ripe-mango-1400);
-  --color-state-warning-border: var(--color-ripe-mango-300);
-  --color-state-error-bg: var(--color-ferocious-900);
-  --color-state-error-fg: var(--color-white);
-  --color-state-error-soft-bg: var(--color-ferocious-100);
-  --color-state-error-soft-fg: var(--color-ferocious-1100);
-  --color-state-error-border: var(--color-ferocious-300);
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 10%);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%);
-}
-
-:root {
-  --color-grey-50: var(--color-dead-pixel-25);
-  --color-grey-200: var(--color-dead-pixel-200);
-  --color-grey-300: var(--color-dead-pixel-300);
-  --color-gray-600: var(--color-dead-pixel-1000);
-  --color-gray-700: var(--color-dead-pixel-1100);
-  --color-gray-900: var(--color-dead-pixel-1300);
-  --color-black-60: var(--color-dead-pixel-1000);
-  --color-black-70: var(--color-dead-pixel-1100);
-  --color-black-80: var(--color-dead-pixel-1300);
-  --color-black-85: var(--color-dead-pixel-1400);
-  --color-ripe-mango-50: var(--color-ripe-mango-100);
-}
-
-.color-fg-brand-primary {
-  color: var(--color-fg-brand-primary);
-}
-
-.color-bg-brand-primary {
-  background: var(--color-bg-brand-primary);
-}
-
+/*
+ * Die Rollen (Text, Flächen, Linien, Status, Schatten) liegen in tokens/app.css
+ * und tokens/web.css. Diese Datei hält nur die Palette.
+ */
 .color-fg-light {
-  color: var(--color-dead-pixel-10);
-}
-
-.color-bg-dark {
-  color: var(--color-dead-pixel-1300);
+  color: var(--lightestText);
 }

@@ -1,7 +1,8 @@
 /* Icons - Design System */
 
-/* Line icons rendered by the `utilities/icon` snippet. They inherit the text
-   colour through `currentColor`, so no variant per background is needed. */
+/* Material Icons (gefüllt, wie in der Goslar App), gerendert vom Snippet
+   `utilities/icon`. Sie übernehmen die Textfarbe über `currentColor`, daher
+   braucht es keine Variante pro Fläche. */
 
 .gs-c-icon {
   /* The global reset puts every svg on `display: block`; icons sit in running

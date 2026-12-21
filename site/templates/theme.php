@@ -12,23 +12,15 @@ $archivedProjects = $page->archivedProjects();
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main>
+<main class="l-page" data-template="overview">
 
-    <div class="mb-4">
-        <?= snippet('sections/hero') ?>
-    </div>
-
-    <section class="grid content mb-5">
-        <div class="grid-item" data-span="1/1">
-            <?php snippet('utilities/page-title', [
-                'title' => $page->headline()->or($page->title()),
-                'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
-            ]) ?>
-        </div>
-    </section>
+    <?php snippet('layout/page-head', [
+        'title' => $page->headline()->or($page->title()),
+        'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
+    ]) ?>
 
     <?php if ($page->text()->isNotEmpty()) : ?>
-        <section class="grid content mb-6">
+        <section class="grid content">
             <div class="grid-item" data-span="1/1">
                 <div class="designer">
                     <?php snippet('utilities/layouts', ['layouts' => $page->text()->toLayouts(), 'wrapperClass' => 'grid project-layout-grid']) ?>
@@ -37,25 +29,25 @@ $archivedProjects = $page->archivedProjects();
         </section>
     <?php endif ?>
 
-    <section class="grid content mb-7">
+    <section class="grid content">
         <section class="grid-item projects-listing" data-span="1/1">
 
             <?php if ($activeProjects->count()) : ?>
-                <h2 class="font-title2 section-title">Laufende Projekte</h2>
+                <?php snippet('utilities/section-header', ['title' => 'Laufende Projekte', 'size' => 'big']) ?>
                 <div class="mb-6">
                     <?php snippet('utilities/card-list', ['pages' => $activeProjects]) ?>
                 </div>
             <?php endif ?>
 
             <?php if ($archivedProjects->count()) : ?>
-                <h2 class="font-title2 section-title">Abgeschlossene Projekte</h2>
+                <?php snippet('utilities/section-header', ['title' => 'Abgeschlossene Projekte', 'size' => 'big']) ?>
                 <div class="mb-4">
                     <?php snippet('utilities/card-list', ['pages' => $archivedProjects]) ?>
                 </div>
             <?php endif ?>
 
             <?php if (!$activeProjects->count() && !$archivedProjects->count()) : ?>
-                <p class="font-body">Diesem Themenfeld sind noch keine Projekte zugeordnet.</p>
+                <p class="type-text">Diesem Themenfeld sind noch keine Projekte zugeordnet.</p>
             <?php endif ?>
 
         </section>

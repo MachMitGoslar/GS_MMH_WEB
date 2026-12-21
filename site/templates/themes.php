@@ -10,22 +10,14 @@
 <?php snippet('layout/head'); ?>
 <?php snippet('layout/header'); ?>
 
-<main>
+<main class="l-page" data-template="overview">
 
-    <div class="mb-4">
-        <?= snippet('sections/hero') ?>
-    </div>
+    <?php snippet('layout/page-head', [
+        'title' => $page->headline()->or($page->title()),
+        'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
+    ]) ?>
 
-    <section class="grid content mb-7">
-        <div class="grid-item" data-span="1/1">
-            <?php snippet('utilities/page-title', [
-                'title' => $page->headline()->or($page->title()),
-                'subtitle' => $page->subheadline()->isNotEmpty() ? $page->subheadline() : null,
-            ]) ?>
-        </div>
-    </section>
-
-    <section class="grid content mb-7">
+    <section class="grid content">
         <section class="grid-item" data-span="1/1">
             <div class="mb-4">
                 <?php snippet('utilities/card-list', ['pages' => $page->children()->listed()]) ?>

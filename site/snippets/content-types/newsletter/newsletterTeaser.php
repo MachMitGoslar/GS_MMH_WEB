@@ -17,9 +17,9 @@ $modalForm = $site->registrationForm();
 <?php if ($showTeaser === true) : ?>
 <div class="c-newsletter-teaser grid-item" data-span="1/2">
   <div class="mb-5">
-    <h2 class="font-title2 color-fg-light mb-3"><?= $site->newsletterTeaserHeadline() ?></h2>
-    <p class="font-subheadline color-fg-light mb-3"><?= $site->newsletterTeaserSubheadline() ?></p>
-    <p class="font-body color-fg-light"><?= $site->newsletterTeaserText() ?></p>
+    <h2 class="type-headline-big color-fg-light mb-3"><?= $site->newsletterTeaserHeadline() ?></h2>
+    <p class="type-title-small color-fg-light mb-3"><?= $site->newsletterTeaserSubheadline() ?></p>
+    <p class="type-text color-fg-light"><?= $site->newsletterTeaserText() ?></p>
   </div>
   <div>
     <?php snippet('utilities/button', [
@@ -38,8 +38,8 @@ $modalForm = $site->registrationForm();
 
     'slotTitle' => function () use ($modalHeadline, $modalText) {
         ?>
-        <h2 class="font-title mb-2" id="newsletter-subscribe-title"><?= esc($modalHeadline) ?></h2>
-        <p class="font-body mb-3"><?= esc($modalText) ?></p>
+        <h2 class="type-headline-biggest mb-2" id="newsletter-subscribe-title"><?= esc($modalHeadline) ?></h2>
+        <p class="type-text mb-3"><?= esc($modalText) ?></p>
         <?php
     },
 

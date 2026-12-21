@@ -7,7 +7,8 @@
  *
  * @var \Kirby\Cms\Pages $pages
  * @var int|null $columns Cards per row, 2 to 4 (default 3)
- * @var string|null $featured none (default), first (the first card highlighted) or all.
+ * @var string|null $featured none (default), first (the first card highlighted), all, or
+ *                            field (each page's own featured field decides).
  *                            Cards that know a featured look (note, newsletter) use it.
  */
 
@@ -33,7 +34,9 @@ $cards = [
       snippet($snippet, [
       $name => $page,
       'tag' => 'li',
-      'featured' => $featured === 'all' || ($featured === 'first' && $page === $pages->first()),
+      'featured' => $featured === 'all'
+          || ($featured === 'first' && $page === $pages->first())
+          || ($featured === 'field' && $page->content()->get('featured')->toBool()),
       ]);
       ?>
   <?php endforeach ?>
