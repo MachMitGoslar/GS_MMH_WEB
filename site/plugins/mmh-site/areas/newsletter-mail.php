@@ -5,6 +5,8 @@ use Kirby\Cms\App;
 use Kirby\Cms\Page;
 use Kirby\Exception\Exception;
 use Kirby\Toolkit\V;
+use Kirby\Exception\PermissionException;
+use Mmh\Site\Editorial;
 use Mmh\Site\Newsletter\EmailHtml;
 use Mmh\Site\Url;
 
@@ -71,7 +73,8 @@ return function (App $kirby) {
                 ];
             },
             'page.sendNewsletterToAll' => function (Page $page) {
-                if ($page->intendedTemplate()->name() !== 'newsletter') {
+                // Versand an alle nur Admin (Rolle Redaktion: src/Editorial.php)
+                if ($page->intendedTemplate()->name() !== 'newsletter' || Editorial::isEditor()) {
                     return null;
                 }
 
@@ -240,6 +243,9 @@ return function (App $kirby) {
                     $newsletterText,
                     $mailMeta
                 ) {
+                    if (Editorial::isEditor($kirby)) {
+                        throw new PermissionException('Den Newsletter an alle verschickt nur Admin.');
+                    }
                     $page = $newsletterPage($panelId);
                     $recipients = NewsletterRecipients::all();
 

@@ -13,6 +13,7 @@
 use Kirby\Cms\Page;
 use Mmh\Site\BlockPreview;
 use Mmh\Site\Blocks\CardBlock;
+use Mmh\Site\Editorial;
 use Mmh\Site\Mediathek;
 use Mmh\Site\ProjectStatus;
 use Mmh\Site\PublishDates;
@@ -35,8 +36,22 @@ return [
     ],
     // Hooks of the website: dates, project archive
     'hooks' => [
-        'page.update:before' => function ($newPage, $values, $strings) {
+        'page.update:before' => function ($page, $values, $strings) {
+            Editorial::guard('update', $page, $values);
             PublishDates::assertOrder($values);
+        },
+        // Rolle Redaktion: was die Rollenrechte nicht abdecken (src/Editorial.php)
+        'page.create:before' => function ($page, $input) {
+            Editorial::guard('create', $page, [], $input['template'] ?? null);
+        },
+        'page.delete:before' => function ($page) {
+            Editorial::guard('delete', $page);
+        },
+        'page.changeStatus:before' => function ($page) {
+            Editorial::guard('changeStatus', $page);
+        },
+        'page.changeTitle:before' => function ($page) {
+            Editorial::guard('changeTitle', $page);
         },
         // A finished project moves to the archive, a step can set its project's status
         'page.update:after' => function (Page $newPage, Page $oldPage) {
