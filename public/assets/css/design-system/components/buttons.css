@@ -132,7 +132,8 @@
 }
 
 /* Auf gelber Fläche wird die Hauptaktion dunkel (Gelb auf Gelb verschwindet). */
-[data-theme='brand'] .gs-c-btn[data-type='primary']:not([data-role]) {
+[data-theme='brand'] .gs-c-btn[data-type='primary']:not([data-role]),
+[data-theme='amber'] .gs-c-btn[data-type='primary']:not([data-role]) {
   --_background: var(--darkText);
   --_foreground: var(--lightestText);
   --_background-hover: var(--secondary);

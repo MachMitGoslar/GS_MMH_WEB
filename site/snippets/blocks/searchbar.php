@@ -6,6 +6,6 @@
         value="<?= esc(get('q') ?? '') ?>"
         aria-label="Projekte durchsuchen"
     >
-    <button type="submit" class="searchbar__submit" aria-label="Suchen"><?php snippet('utilities/icon', ['name' => 'search', 'size' => 24]) ?></button>
+    <button type="submit" class="searchbar__submit" aria-label="Suchen"><?php snippet('utilities/icon', ['name' => 'search', 'size' => 20]) ?></button>
 </form>
 

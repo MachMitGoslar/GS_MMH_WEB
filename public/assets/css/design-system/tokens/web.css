@@ -12,6 +12,10 @@
   /* Farben */
   --web-primaryText: var(--color-ripe-mango-1200);
   --web-focus: var(--darkText);
+  --web-amber: var(
+    --color-ripe-mango-1000
+  ); /* kräftiges Band, Schrift darkText (7,2:1) */
+
   --web-status-planung-bg: var(--color-cornflower-100);
   --web-status-planung-text: var(--color-cornflower-1100);
   --web-status-review-bg: var(--color-violaceous-greti-200);

@@ -1,409 +1,253 @@
 <?php
 
 /**
- * Newsletter Template - Redesigned to match PDF layout
- * @var $page \Kirby\Cms\Page
+ * Newsletter-Ausgabe (Web). Aufbau nach den Seitenvorlagen: Seitenkopf,
+ * dann Abschnitte mit Abschnittskopf auf der Seitenfläche, ohne Karte in
+ * einer Karte. Die E-Mail nutzt ein eigenes Markup (newsletter-email).
+ *
+ * @var \Kirby\Cms\Page $page
+ * @var bool|null $email true, wenn EmailHtml die Seite für die Mail rendert
  */
 
+if ($email ?? false) {
+    snippet('content-types/newsletter/newsletter-email');
+    return;
+}
+
+$months = [1 => 'Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+$author = $page->author()->toPage();
+$published = $page->content()->get('published');
+$publishedTs = $published->isNotEmpty() ? $published->toDate() : null;
+
+// Die Woche: Termine je Wochentag
+$days = ['monday' => 'Montag', 'tuesday' => 'Dienstag', 'wednesday' => 'Mittwoch', 'thursday' => 'Donnerstag', 'friday' => 'Freitag'];
+$week = array_fill_keys(array_keys($days), []);
+foreach ($page->weekly_dates()->toStructure() as $event) {
+    $key = $event->day()->value();
+    if (isset($week[$key])) {
+        $week[$key][] = $event;
+    }
+}
+$hasWeek = array_filter($week) !== [];
+
+// Kommende Termine nach Monat
+$eventsByMonth = [];
+foreach ($page->upcomming_dates()->toStructure() as $event) {
+    if (!$event->show_event_date()->toBool() || $event->event_date()->isEmpty()) {
+        continue;
+    }
+    $ts = $event->event_date()->toDate();
+    $key = date('Y-m', $ts);
+    $eventsByMonth[$key] ??= ['name' => $months[(int) date('n', $ts)] . ' ' . date('Y', $ts), 'events' => []];
+    $eventsByMonth[$key]['events'][] = $event;
+}
+ksort($eventsByMonth);
+
+// Jahresrückblick: Einträge mit gleicher Zeitangabe zusammenfassen
+$recap = [];
+foreach ($page->timeline()->toStructure() as $entry) {
+    $label = trim($entry->year()->value());
+    $recap[$label][] = $entry;
+}
+
+// Beitragsgruppen (Karten)
+$entryGroups = [
+    ['field' => 'review_entries', 'title' => 'Rückblicke', 'badge' => 'Rückblick', 'icon' => 'book-open', 'footer' => 'date'],
+    ['field' => 'actual_entries', 'title' => 'Aktuelle Projekte', 'badge' => 'Aktuell', 'icon' => 'zap', 'footer' => 'location'],
+    ['field' => 'upcoming_entries', 'title' => 'Vorschau', 'badge' => 'Vorschau', 'icon' => 'eye', 'footer' => 'date'],
+    ['field' => 'news', 'title' => 'Nachrichten aus dem MachMit!Haus', 'badge' => 'Nachrichten', 'icon' => 'newspaper', 'footer' => null],
+];
 ?>
 <?php snippet('layout/head', slots: true); ?>
-
 <?php slot('head') ?>
 <?php snippet('layout/mapbox') ?>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <?php endslot() ?>
-
 <?php endsnippet() ?>
-
 <?php snippet('layout/header'); ?>
 
 <main class="l-page main main--newsletter" data-template="article">
-  <!-- Newsletter Hero Section -->
-  <section class="newsletter-cover">
-    <div class="newsletter-cover-content">
-      <img class="newsletter-logo" src="/assets/svg/RZ-RGB_MM!2_iv.svg" alt="MachMit!Haus Logo">
-      <?php snippet('utilities/page-title', [
-          'title' => 'Newsletter',
-          'subtitle' => $page->title(),
-          'tone' => 'inverse',
-          'align' => 'center',
-          'subtitleTag' => 'h2',
-      ]) ?>
+  <section class="c-band c-nl-cover" data-band="strong" data-theme="dark">
+    <div class="l-container c-nl-cover__inner">
+      <img class="c-nl-cover__logo" src="/assets/svg/RZ-RGB_MM!2_iv.svg" alt="MachMit!Haus – Bürgerbeteiligung in Goslar" width="220" height="220">
+      <div class="c-nl-cover__title">
+        <p class="type-label c-nl-cover__eyebrow">Newsletter</p>
+        <h1 class="type-headline-biggest"><?= $page->title()->html() ?></h1>
+        <?php if ($publishedTs) : ?>
+        <p class="type-text">Ausgabe vom <?= date('d.m.Y', $publishedTs) ?></p>
+        <?php endif ?>
+      </div>
     </div>
   </section>
 
-  <!-- Author Section -->
-  <?php if ($author = $page->author()->toPage()) : ?>
-    <section class="grid content">
-      <div class="newsletter-author-section grid-item" data-span="1/1">
-        <div class="newsletter-author-content">
-          <div class="newsletter-author-profile">
-            <div class="author-avatar">
-              <?php snippet('utilities/avatar', ['person' => $author, 'size' => 120]) ?>
-            </div>
-            <div class="author-info">
-              <h3 class="type-title author-name"><?= $author->title() ?></h3>
-              <p class="type-text-small author-role">Autor</p>
-            </div>
-          </div>
-          <div class="newsletter-author-message">
-            <?= $page->greeting_text() ? $page->greeting_text()->kt() : 'Willkommen zu unserem Newsletter! Hier erfahren Sie alles über die aktuellen Projekte und Veranstaltungen im MachMit!Haus.' ?>
-          </div>
+  <?php if ($author || $page->greeting_text()->isNotEmpty()) : ?>
+  <section class="c-band" data-band="light" data-theme="soft" aria-labelledby="nl-gruss">
+    <div class="l-container l-stack">
+    <?php snippet('utilities/section-header', ['title' => 'Grußwort', 'size' => 'biggest', 'id' => 'nl-gruss']) ?>
+    <div class="c-nl-editorial">
+      <?php if ($author) : ?>
+      <div class="c-nl-editorial__author">
+        <span class="c-nl-avatar"><?php snippet('utilities/avatar', ['person' => $author, 'size' => 144]) ?></span>
+        <div>
+          <p class="type-title-small"><?= $author->title()->html() ?></p>
+          <p class="type-text-small c-nl-muted"><?= $author->role()->or('Autor')->html() ?></p>
         </div>
       </div>
-    </section>
-  <?php endif ?>    
-  <!-- Weekly Schedule Section -->
-    <?php if ($page->weekly_dates() && $page->weekly_dates()->isNotEmpty()) : ?>
-      <section class="grid content">
-        <div class="grid-item" data-span="1/1">
-          <h2 class="type-headline-biggest mb-3">Die Woche im MachMit!Haus</h2>
-        <div class="weekly-calendar">
-          <div class="calendar-grid">
-            <?php
-            $weeklyEvents = $page->weekly_dates()->toStructure();
-        $daysOfWeek = [
-        'monday' => 0,
-        'tuesday' => 1,
-        'wednesday' => 2,
-        'thursday' => 3,
-        'friday' => 4,
-        ];
-        $dayNames = [
-        'monday' => 'Mo',
-        'tuesday' => 'Di',
-        'wednesday' => 'Mi',
-        'thursday' => 'Do',
-        'friday' => 'Fr',
-        ];
-
-        // Initialize calendar grid for full week
-        $calendar = array_fill(0, 5, []);
-
-        // Group events by day
-        foreach ($weeklyEvents as $event) {
-            $dayKey = $event->day()->value();
-            if (isset($daysOfWeek[$dayKey])) {
-                $calendar[$daysOfWeek[$dayKey]][] = $event;
-            }
-        }
-
-        // Display calendar grid for full week
-        for ($day = 0; $day < 5; $day++) :
-            $dayKeys = array_keys($dayNames);
-            $currentDayKey = $dayKeys[$day] ?? '';
-            $currentDayName = $dayNames[$currentDayKey] ?? '';
-            ?>
-              <div class="calendar-day">
-                <div class="type-title calendar-day-label"><?= $currentDayName ?></div>
-                <div class="calendar-events">
-                  <?php if (!empty($calendar[$day])) : ?>
-                        <?php foreach ($calendar[$day] as $event) : ?>
-                      <div class="calendar-event">
-                        <div class="type-text-small event-time"><?= $event->start_time()->toDate('H:i', $fallback = null) ?></div>
-                        <div class="type-text event-title"><?= $event->activity() ?></div>
-                            <?php if ($event->location() && $event->location()->isNotEmpty()) : ?>
-                          <div class="type-text-smallest event-location"><?= $event->location() ?></div>
-                            <?php endif ?>
-                      </div>
-                        <?php endforeach ?>
-                  <?php else : ?>
-                    <div class="type-text calendar-empty">-</div>
-                  <?php endif ?>
-                </div>
-              </div>
-            <?php endfor; ?>
-          </div>
-        </div>
-      </div>
-    <?php endif ?>
-      </section>
-
-
-    <!-- Upcoming Dates Section -->
-    <?php if ($page->upcomming_dates() && $page->upcomming_dates()->isNotEmpty()) : ?>
-      <section class="grid content">
-        <div class="grid-item" data-span="1/1">
-          <h2 class="type-headline-biggest mb-4">Kommende Termine</h2>
-          
-          <?php
-          // Group events by month
-            $upcomingEvents = $page->upcomming_dates()->toStructure();
-        $eventsByMonth = [];
-
-        foreach ($upcomingEvents as $event) {
-            if ($event->show_event_date()->toBool() && $event->event_date()->isNotEmpty()) {
-                $monthKey = $event->event_date()->toDate('Y-m');
-                $monthName = $event->event_date()->toDate('F Y');
-
-                if (!isset($eventsByMonth[$monthKey])) {
-                    $eventsByMonth[$monthKey] = [
-                      'name' => $monthName,
-                      'events' => [],
-                    ];
-                }
-                $eventsByMonth[$monthKey]['events'][] = $event;
-            }
-        }
-
-        // Sort months chronologically
-        ksort($eventsByMonth);
-        ?>
-          
-          <div class="newsletter-months-grid">
-          <?php foreach ($eventsByMonth as $monthData) : ?>
-            <div class="newsletter-month-item">
-              <h3 class="type-title mb-3"><?= $monthData['name'] ?></h3>
-              <ul class="events-list">
-                <?php foreach ($monthData['events'] as $event) : ?>
-                  <li class="eventsListItem">
-                    <time class="type-text-small mb-2">
-                      <?= $event->event_date()->toDate('d.m.Y') ?>
-                      <?php if ($event->event_date_end()->isNotEmpty()) : ?>
-                        - <?= $event->event_date_end()->toDate('d.m.Y') ?>
-                      <?php endif ?>
-                    </time>
-                    <h4 class="type-title-small mb-1"><?= $event->event_name() ?></h4>
-                    <?php if ($event->event_description()->isNotEmpty()) : ?>
-                      <p class="type-text-small mb-1"><?= $event->event_description() ?></p>
-                    <?php endif ?>
-                    <?php if ($event->event_location()->isNotEmpty()) : ?>
-                      <p class="type-text-small"><?php snippet('utilities/icon', ['name' => 'map-pin', 'size' => 14]) ?> <?= $event->event_location() ?></p>
-                    <?php endif ?>
-                  </li>
-                <?php endforeach; ?>
-              </ul>
-            </div>
-          <?php endforeach; ?>
-          </div>
-          
-        </div>
-      </section>
-    <?php endif ?>
-
-    <!-- Timeline/Year in Review Section -->
-    <?php if ($page->timeline() && $page->timeline()->isNotEmpty()) : ?>
-      <section class="grid content">
-        <div class="grid-item" data-span="1/1">
-          <h2 class="type-headline-biggest mb-3">Jahresrückblick</h2>
-          <div class="timeline-container">
-            <?php
-        $timelineEntries = $page->timeline()->toStructure();
-        $isLeft = true;
-        foreach ($timelineEntries as $entry) :
-            ?>
-              <div class="timeline-item <?= $isLeft ? 'timeline-item--left' : 'timeline-item--right' ?>">
-                <?php if ($isLeft) : ?>
-                  <div class="timeline-item__container">
-                    <!-- Left side: Text | Image | Connector -->
-                    <div class="timeline-content">
-                      <div class="type-title timeline-date"><?= $entry->year() ?></div>
-                      <div class="type-text timeline-text"><?= $entry->summary() ?></div>
-                    </div>
-                    <div class="timeline-image">
-                      <?php if ($entry->image()->isNotEmpty() && $imageFile = $entry->image()->toFile()) : ?>
-                            <?php snippet('utilities/image', [
-                        'file' => $imageFile,
-                        'role' => 'card',
-                        'sizes' => '(min-width: 768px) 320px, 100vw',
-                        'alt' => $entry->year()->value(),
-                    ]) ?>
-                      <?php endif ?>
-                    </div>
-                    <div class="timeline-connector"></div>
-                  </div>
-                <?php else : ?>
-                  <!-- Right side: Connector | Image | Text -->
-                  <div class="timeline-item__container">
-                    <div class="timeline-connector"></div>
-                    <div class="timeline-image">
-                      <?php if ($entry->image()->isNotEmpty() && $imageFile = $entry->image()->toFile()) : ?>
-                            <?php snippet('utilities/image', [
-                        'file' => $imageFile,
-                        'role' => 'card',
-                        'sizes' => '(min-width: 768px) 320px, 100vw',
-                        'alt' => $entry->year()->value(),
-                    ]) ?>
-                      <?php endif ?>
-                    </div>
-                    <div class="timeline-content">
-                      <div class="type-title timeline-date"><?= $entry->year() ?></div>
-                      <div class="type-text timeline-text"><?= $entry->summary() ?></div>
-                    </div>
-                  </div>
-                <?php endif ?>
-              </div>
-                    <?php
-                $isLeft = !$isLeft;
-        endforeach;
-?>
-          </div>
-        </div>
-      </section>
-    <?php endif ?>
-
-
-
-    <!-- Reviews Section -->
-    <?php if ($page->review_entries() && $page->review_entries()->isNotEmpty()) : ?>
-      <section class="grid content">
-        <div class="grid-item" data-span="1/1">
-          <h2 class="type-headline-biggest mb-4">Rückblicke</h2>
-          <ul class="grid newsletter-grid mb-4">
-            <?php foreach ($page->review_entries()->toStructure() as $entry) : ?>
-                <?php snippet('content-types/newsletter/newsletterEntryCard', [
-      'entry' => $entry,
-      'badge' => 'Rückblick',
-      'badgeIcon' => 'book-open',
-      'footerText' => $entry->date()->isNotEmpty() ? $entry->date()->toDate('d.m.Y') : null,
-  ]) ?>
-            <?php endforeach ?>
-          </ul>
-        </div>
-      </section>
-    <?php endif ?>
-
-    <!-- Current Projects Section -->
-    <?php if ($page->actual_entries() && $page->actual_entries()->isNotEmpty()) : ?>
-      <section class="grid content">
-        <div class="grid-item" data-span="1/1">
-          <h2 class="type-headline-biggest mb-4">Aktuelle Projekte</h2>
-          <ul class="grid newsletter-grid mb-4">
-            <?php foreach ($page->actual_entries()->toStructure() as $entry) : ?>
-                <?php snippet('content-types/newsletter/newsletterEntryCard', [
-      'entry' => $entry,
-      'badge' => 'Aktuell',
-      'badgeIcon' => 'zap',
-      'badgeColor' => 'active',
-      'footerText' => $entry->location()->isNotEmpty() ? $entry->location() : null,
-      'footerIcon' => 'map-pin',
-  ]) ?>
-            <?php endforeach ?>
-          </ul>
-        </div>
-      </section>
-    <?php endif ?>
-
-
-    <!-- Previews Section -->
-    <?php if ($page->upcoming_entries() && $page->upcoming_entries()->isNotEmpty()) : ?>
-      <section class="grid content">
-        <div class="grid-item" data-span="1/1">
-          <h2 class="type-headline-biggest mb-4">Vorschau</h2>
-          <ul class="grid newsletter-grid mb-4">
-            <?php foreach ($page->upcoming_entries()->toStructure() as $entry) : ?>
-                <?php snippet('content-types/newsletter/newsletterEntryCard', [
-      'entry' => $entry,
-      'badge' => 'Vorschau',
-      'badgeIcon' => 'eye',
-      'footerText' => $entry->date()->isNotEmpty() ? $entry->date()->toDate('d.m.Y') : null,
-      'footerIcon' => 'calendar',
-  ]) ?>
-            <?php endforeach ?>
-          </ul>
-        </div>
-      </section>
-    <?php endif ?>
-
-    <!-- News Section -->
-    <?php if ($page->news() && $page->news()->isNotEmpty()) : ?>
-      <section class="grid content">
-        <div class="grid-item" data-span="1/1">
-          <h2 class="type-headline-biggest mb-4">Nachrichten aus dem MachMit!Haus</h2>
-          <ul class="grid newsletter-grid mb-4">
-            <?php foreach ($page->news()->toStructure() as $entry) : ?>
-                <?php snippet('content-types/newsletter/newsletterEntryCard', [
-      'entry' => $entry,
-      'badge' => 'Nachrichten',
-      'badgeIcon' => 'newspaper',
-  ]) ?>
-            <?php endforeach ?>
-          </ul>
-        </div>
-      </section>
-    <?php endif ?>
-
-
-    <!-- Contact & Info Footer -->
-    <section class="grid content">
-      <?php if ($page->closingsinfos() && $page->closingsinfos()->isNotEmpty()) : ?>
-        <div class="c-newsletter-teaser grid-item" data-span="1/1">
-          <div class="flex items-center mb-5">
-            <?php if (isset($author) && $author) : ?>
-              <div class="author-avatar">
-                <?php snippet('utilities/avatar', ['person' => $author, 'size' => 120, 'name' => 'Kontakt']) ?>
-              </div>
-            <?php endif ?>
-            <div>
-              <h3 class="type-title color-fg-light mb-1">Mehr Informationen?</h3>
-              <p class="type-text-small color-fg-light">Haben Sie Fragen oder Anregungen?</p>
-            </div>
-          </div>
-          <div class="type-text color-fg-light mb-4">
-            <?= $page->closingsinfos()->kt() ?>
-          </div>
-        </div>
       <?php endif ?>
-      
-      <div class="grid-item" data-span="1/2">
-        <h3 class="type-headline-biggest mb-3">MachMit!Haus Kontakt</h3>
-        <div class="mb-4">
-          <?php snippet('utilities/facts', ['columns' => 1, 'surface' => 'plain'], slots: true) ?>
-            <?php snippet('utilities/fact', ['icon' => 'mail', 'label' => 'E-Mail', 'value' => 'machmit@goslar.de', 'href' => 'mailto:machmit@goslar.de']) ?>
-            <?php snippet('utilities/fact', ['icon' => 'globe', 'label' => 'Web', 'value' => 'machmit.goslar.de', 'href' => 'https://machmit.goslar.de']) ?>
-            <?php snippet('utilities/fact', ['icon' => 'phone', 'label' => 'Telefon', 'value' => '05321 704 525', 'href' => 'tel:05321704525']) ?>
-          <?php endsnippet() ?>
-        </div>
-        <div class="social-info">
-          <p class="type-text-small">Folgen Sie uns: <strong>@machmitgoslar</strong></p>
-        </div>
+      <div class="c-nl-editorial__text type-text l-prose">
+        <?= $page->greeting_text()->kt() ?>
       </div>
-      
-      <div class="grid-item" data-span="1/2">
-        <h3 class="type-headline-biggest mb-3">Standort</h3>
-        <div id="map" class="mb-4"></div>
-        <p class="type-text-small">Markt 7, 38640 Goslar</p>
+    </div>
+    </div>
+  </section>
+  <?php endif ?>
+
+  <?php if ($hasWeek) : ?>
+  <section class="l-container l-stack" aria-labelledby="nl-woche">
+    <?php snippet('utilities/section-header', ['title' => 'Die Woche im MachMit!Haus', 'size' => 'biggest', 'id' => 'nl-woche']) ?>
+    <ol class="c-week">
+      <?php foreach ($days as $key => $dayName) : ?>
+      <li class="c-week__day">
+        <h3 class="c-week__label type-label"><?= $dayName ?></h3>
+        <?php if ($week[$key]) : ?>
+        <ul class="c-week__events">
+          <?php foreach ($week[$key] as $event) : ?>
+          <li class="c-week__event">
+            <?php if ($event->start_time()->isNotEmpty()) : ?>
+            <time class="type-text-bold-small"><?= $event->start_time()->toDate('H:i') ?></time>
+            <?php endif ?>
+            <span class="type-text"><?= $event->activity()->html() ?></span>
+            <?php if ($event->location()->isNotEmpty()) : ?>
+            <span class="type-text-small c-nl-muted"><?= $event->location()->html() ?></span>
+            <?php endif ?>
+          </li>
+          <?php endforeach ?>
+        </ul>
+        <?php else : ?>
+        <p class="type-text-small c-nl-muted">Keine festen Termine</p>
+        <?php endif ?>
+      </li>
+      <?php endforeach ?>
+    </ol>
+  </section>
+  <?php endif ?>
+
+  <?php if ($eventsByMonth) : ?>
+  <section class="l-container l-stack" aria-labelledby="nl-termine">
+    <?php snippet('utilities/section-header', ['title' => 'Kommende Termine', 'size' => 'biggest', 'id' => 'nl-termine']) ?>
+    <div class="l-grid c-nl-months">
+      <?php foreach ($eventsByMonth as $month) : ?>
+      <div class="c-nl-month">
+        <h3 class="type-title"><?= $month['name'] ?></h3>
+        <ul class="c-nl-list">
+          <?php foreach ($month['events'] as $event) : ?>
+          <li class="c-nl-list__item">
+            <time class="type-text-small c-nl-muted"><?= $event->event_date()->toDate('d.m.Y') ?><?= $event->event_date_end()->isNotEmpty() ? ' – ' . $event->event_date_end()->toDate('d.m.Y') : '' ?></time>
+            <span class="type-title-small"><?= $event->event_name()->html() ?></span>
+            <?php if ($event->event_location()->isNotEmpty()) : ?>
+            <span class="type-text-small c-nl-muted"><?= $event->event_location()->html() ?></span>
+            <?php endif ?>
+          </li>
+          <?php endforeach ?>
+        </ul>
       </div>
-    </section>
-        <script>
-            mapboxgl.accessToken = '<?= esc(mmhMapboxToken(), 'js') ?>';
-            const map = new mapboxgl.Map({
-                container: 'map',
-                style: 'mapbox://styles/mapbox/standard', // Use the standard style for the map
-                projection: 'globe', // display the map as a globe
-                attributionControl: false,
-                zoomControl: false,
-                zoom: 15, // initial zoom level, 0 is the world view, higher values zoom in
-                center: [10.429327, 51.906169] // center the map on this longitude and latitude
-            });
+      <?php endforeach ?>
+    </div>
+  </section>
+  <?php endif ?>
 
-            map.scrollZoom.disable();
+  <?php if ($recap) : ?>
+  <section class="l-container l-stack" aria-labelledby="nl-rueckblick">
+    <?php snippet('utilities/section-header', ['title' => 'Jahresrückblick', 'size' => 'biggest', 'id' => 'nl-rueckblick']) ?>
+    <ol class="c-timeline c-timeline--grouped">
+      <?php foreach ($recap as $label => $entries) : ?>
+      <li class="c-timeline__item">
+        <span class="c-timeline__dot" aria-hidden="true"></span>
+        <h3 class="c-timeline__year type-headline"><?= esc($label) ?></h3>
+        <ul class="c-recap">
+          <?php foreach ($entries as $entry) : ?>
+            <?php $image = $entry->image()->toFile(); ?>
+          <li class="c-recap__item">
+            <?php if ($image) : ?>
+            <div class="c-recap__image">
+              <?php snippet('utilities/image', ['file' => $image, 'role' => 'card', 'ratio' => '4:3', 'sizes' => '(min-width: 960px) 300px, (min-width: 600px) 45vw, 100vw', 'alt' => '']) ?>
+            </div>
+            <?php endif ?>
+            <?php /* Nur Inline-Auszeichnung: Überschriften im Text würden die Liste sprengen */ ?>
+            <p class="c-recap__text type-text"><?= strip_tags($entry->summary()->kt()->value(), '<a><strong><em><b><i><br>') ?></p>
+          </li>
+          <?php endforeach ?>
+        </ul>
+      </li>
+      <?php endforeach ?>
+    </ol>
+  </section>
+  <?php endif ?>
 
-            const popup = new mapboxgl.Popup({
-              anchor: "right"
-            })
-  .setHTML('<h3>MachMit!Haus</h3><p>Markt 7 | 38640 Goslar</p>');
+  <?php foreach ($entryGroups as $group) : ?>
+    <?php $items = $page->content()->get($group['field'])->toStructure(); ?>
+    <?php if ($items->count() > 0) : ?>
+  <section class="l-container l-stack" aria-labelledby="nl-<?= $group['field'] ?>">
+      <?php snippet('utilities/section-header', ['title' => $group['title'], 'size' => 'biggest', 'id' => 'nl-' . $group['field']]) ?>
+    <div class="l-grid c-nl-entries">
+      <?php foreach ($items as $entry) : ?>
+        <?php
+          $footerText = match ($group['footer']) {
+              'date' => $entry->date()->isNotEmpty() ? $entry->date()->toDate('d.m.Y') : null,
+              'location' => $entry->location()->isNotEmpty() ? $entry->location()->value() : null,
+              default => null,
+          };
+          snippet('content-types/newsletter/newsletterEntryCard', [
+              'entry' => $entry,
+              'web' => true,
+              'badge' => $group['badge'],
+              'badgeIcon' => $group['icon'],
+              'footerText' => $footerText,
+              'footerIcon' => $group['footer'] === 'location' ? 'map-pin' : ($group['footer'] === 'date' ? 'calendar' : null),
+          ]);
+        ?>
+      <?php endforeach ?>
+    </div>
+  </section>
+    <?php endif ?>
+  <?php endforeach ?>
 
-            const el = document.createElement('div');
-            el.className = 'custom-marker';
-            el.innerHTML = `
-              <img src="/assets/svg/map_pin.svg" alt="Marker" style="width:32px;height:32px;">
-            `;
+  <section class="l-container l-stack" aria-labelledby="nl-kontakt">
+    <?php snippet('utilities/section-header', ['title' => 'Mehr Informationen?', 'size' => 'biggest', 'id' => 'nl-kontakt']) ?>
+    <div class="c-nl-closing">
+      <?php if ($page->closingsinfos()->isNotEmpty()) : ?>
+      <div class="c-nl-closing__text type-text l-prose">
+        <?= $page->closingsinfos()->kt() ?>
+      </div>
+      <?php endif ?>
+      <div class="c-nl-closing__contact l-stack">
+        <?php snippet('utilities/facts', ['columns' => 1, 'surface' => 'plain'], slots: true) ?>
+          <?php snippet('utilities/fact', ['icon' => 'mail', 'label' => 'E-Mail', 'value' => 'machmit@goslar.de', 'href' => 'mailto:machmit@goslar.de']) ?>
+          <?php snippet('utilities/fact', ['icon' => 'phone', 'label' => 'Telefon', 'value' => '05321 704 525', 'href' => 'tel:05321704525']) ?>
+          <?php snippet('utilities/fact', ['icon' => 'map-pin', 'label' => 'Adresse', 'value' => 'Markt 7, 38640 Goslar']) ?>
+        <?php endsnippet() ?>
+        <div id="map" class="c-nl-map" aria-label="Karte: MachMit!Haus, Markt 7, Goslar" role="img"></div>
+      </div>
+    </div>
+  </section>
 
-            const marker = new mapboxgl.Marker({
-              element: el
-              
-            })
-              .setLngLat([10.429327, 51.906169])
-              .addTo(map);
-
-            marker.setPopup(popup);  
-            map.on('style.load', () => {
-                map.setFog({}); // Set the default atmosphere style
-            });
-        </script>
+  <script>
+    mapboxgl.accessToken = '<?= esc(mmhMapboxToken(), 'js') ?>';
+    const map = new mapboxgl.Map({
+      container: 'map',
+      style: 'mapbox://styles/mapbox/standard',
+      attributionControl: false,
+      zoom: 15,
+      center: [10.429327, 51.906169]
+    });
+    map.scrollZoom.disable();
+    const marker = document.createElement('div');
+    marker.className = 'custom-marker';
+    marker.innerHTML = '<img src="/assets/svg/map_pin.svg" alt="" style="width:32px;height:32px;">';
+    new mapboxgl.Marker({ element: marker })
+      .setLngLat([10.429327, 51.906169])
+      .setPopup(new mapboxgl.Popup({ anchor: 'right' }).setHTML('<h3>MachMit!Haus</h3><p>Markt 7 | 38640 Goslar</p>'))
+      .addTo(map);
+  </script>
 </main>
 
 <?php snippet('layout/footer'); ?>

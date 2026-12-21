@@ -10,15 +10,11 @@
  */
 
 $class = trim(($class ?? '') . (($featured ?? false) ? ' newsletter-item--featured' : ''));
-// Use publish_date if available, otherwise fallback to published/modified date
-$publishDate = null;
-if ($newsletter->publish_date()->isNotEmpty()) {
-    $publishDate = $newsletter->publish_date();
-} elseif ($newsletter->published() && !$newsletter->published()->isEmpty()) {
-    $publishDate = $newsletter->published();
-} else {
-    $publishDate = $newsletter->modified();
-}
+// Datum der Ausgabe: publish_date, sonst das Feld published, sonst die
+// Änderung. published() ist eine Page-Methode, deshalb über content() lesen.
+$publishDate = $newsletter->publish_date()->isNotEmpty()
+    ? $newsletter->publish_date()
+    : ($newsletter->content()->get('published')->isNotEmpty() ? $newsletter->content()->get('published') : $newsletter->modified());
 $publishTimestamp = mmhTimestampValue($publishDate);
 
 // Get the first image from the newsletter, or use a fallback
@@ -27,11 +23,14 @@ if ($heroImage && !$heroImage->exists()) {
     // Try to get first image from newsletter content
     $heroImage = $newsletter->images()->last();
 }
+// Bilder ohne lesbare Maße (z. B. HEIC mit .jpg-Endung) zeigt kein Browser an
+if ($heroImage && method_exists($heroImage, 'width') && (int) $heroImage->width() === 0) {
+    $heroImage = null;
+}
 ?>
 <?php snippet('utilities/card', [
     'variant' => 'newsletter',
     'class' => trim('c-newsletterTeaserCard grid-item ' . $class),
-    'attrs' => ['data-span' => '1/4'],
     'image' => $heroImage && $heroImage->isNotEmpty() ? $heroImage : null,
     'imageOptions' => [
         'ratio' => '2:1',
@@ -43,9 +42,6 @@ if ($heroImage && !$heroImage->exists()) {
         ?>
         <?php snippet('utilities/meta-line', slots: true) ?>
           <?php slot('start') ?>
-            <?php snippet('utilities/badge', ['label' => 'Newsletter', 'theme' => 'news', 'icon' => 'mail']) ?>
-          <?php endslot() ?>
-          <?php slot('end') ?>
             <time class="type-text-small" datetime="<?= date('Y-m-d', $publishTimestamp) ?>"><?= date('d.m.Y', $publishTimestamp) ?></time>
           <?php endslot() ?>
         <?php endsnippet() ?>

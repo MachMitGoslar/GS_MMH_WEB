@@ -13,6 +13,12 @@
   --surface-fg: var(--darkText);
 }
 
+/* Bernstein: kräftig, aber hell genug für dunkle Schrift (Bänder) */
+[data-theme='amber'] {
+  --surface-bg: var(--web-amber);
+  --surface-fg: var(--darkText);
+}
+
 /* dunkel = secondary (Goldbraun), Entscheidung 07.12.2026 */
 [data-theme='dark'] {
   --surface-bg: var(--secondary);

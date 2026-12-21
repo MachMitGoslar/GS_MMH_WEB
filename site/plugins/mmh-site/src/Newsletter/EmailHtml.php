@@ -17,7 +17,8 @@ final class EmailHtml
      */
     public static function mobileHtml(Page $page, array $data = []): string
     {
-        $html = $page->render();
+        // email: true wählt im Template das Mail-Markup (newsletter-email).
+        $html = $page->render(['email' => true]);
         $html = self::removeSiteChrome($html);
         $html = self::replaceIconsWithEmoji($html);
         $html = self::prepareSelfContainedNewsletter($html);

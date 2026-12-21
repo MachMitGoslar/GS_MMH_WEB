@@ -1,11 +1,16 @@
 /*
- * Suche nach App-Search: Feld 52px mit radius-8, daneben ein quadratischer
- * Suchknopf in primary (Icon lightestText, 3,74:1 reicht für Icons).
+ * Suche nach App-Search: Feld 52px mit radius-8, der Suchknopf in primary
+ * sitzt im Feld (4px Rand, 44px = touch-target). Sein Radius ist der des
+ * Felds minus Rand, damit die Ecken parallel laufen.
  */
 .searchbar {
+  --_inset: 4px;
+
+  position: relative;
   display: flex;
   width: 100%;
-  gap: var(--space-8);
+  max-width: 36rem;
+  margin-inline: auto;
   align-items: center;
 }
 
@@ -13,7 +18,7 @@
   flex-grow: 1;
   min-width: 0;
   height: var(--search-height);
-  padding: 0 var(--space-16);
+  padding: 0 calc(var(--search-height) + var(--space-4)) 0 var(--space-16);
   border: 1px solid var(--gray40);
   border-radius: var(--radius-8);
   background: var(--surface);
@@ -43,13 +48,15 @@
 }
 
 .searchbar__submit {
-  flex-shrink: 0;
+  position: absolute;
+  top: var(--_inset);
+  right: var(--_inset);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--search-height);
-  height: var(--search-height);
-  border-radius: var(--radius-3);
+  width: calc(var(--search-height) - 2 * var(--_inset));
+  height: calc(var(--search-height) - 2 * var(--_inset));
+  border-radius: calc(var(--radius-8) - var(--_inset));
   background: var(--primary);
   color: var(--lightestText);
   transition: background-color 200ms ease-in-out;

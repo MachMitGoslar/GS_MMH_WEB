@@ -7,6 +7,8 @@
  * @var string|null $badgeTheme  set from $badge, see utilities/badge.php
  * @var string|null $footerText  Footnote line passed from the section (date, location…)
  * @var string|null $footerIcon  Icon key placed in front of $footerText
+ * @var bool|null $web         true: Karte für das Web-Raster (l-grid, hochkant);
+ *                             sonst das Mail-Markup (grid-item, quer)
  */
 
 $badgeThemes = [
@@ -19,6 +21,7 @@ $badgeTheme = $badgeThemes[$badge] ?? 'recap';
 $badgeIcon = $badgeIcon ?? null;
 $footerText = $footerText ?? null;
 $footerIcon = $footerIcon ?? null;
+$web = $web ?? false;
 
 $rawText = $entry->content_text() ? trim($entry->content_text()->value()) : '';
 $excerptLimit = 180;
@@ -54,9 +57,9 @@ $contactButtons = function () use ($entryMailto, $entryLink) {
 ?>
 <?php snippet('utilities/card', [
     'variant' => 'entry',
-    'class' => 'c-newsletterEntryCard grid-item',
-    'attrs' => ['data-span' => '1/3'],
-    'orientation' => 'horizontal',
+    'class' => $web ? 'c-newsletterEntryCard' : 'c-newsletterEntryCard grid-item',
+    'attrs' => $web ? [] : ['data-span' => '1/3'],
+    'orientation' => $web ? 'vertical' : 'horizontal',
     'image' => $imageFile,
     'imageOptions' => ['alt' => $entry->headline()->value()],
     'placeholder' => false,

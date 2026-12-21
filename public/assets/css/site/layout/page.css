@@ -23,3 +23,30 @@
 .c-page-head[data-media='photo'] .c-page-head__title {
   padding-top: var(--web-space-32);
 }
+
+/* Sprungleiste (Projektseite): Filter-Chips zu den Abschnitten, klebt unter
+   der Kopfzeile und lässt sich mobil wischen. Der aktuelle Abschnitt ist
+   gefüllt (data-active, gesetzt von einem kleinen Skript im Template). */
+.c-jumpnav {
+  position: sticky;
+  top: var(--web-header-height);
+  z-index: 20;
+  margin-block: calc(-1 * var(--space-24));
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--shadowRgba);
+  background: var(--color-page-background);
+}
+
+.c-jumpnav__list {
+  margin-block: 0;
+  list-style: none;
+
+  & > li {
+    flex: none;
+  }
+}
+
+/* Sprungziele landen unter Kopfzeile und Sprungleiste */
+html:has(.c-jumpnav) {
+  scroll-padding-top: calc(var(--web-header-height) + 72px);
+}

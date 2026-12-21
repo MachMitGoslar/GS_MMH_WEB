@@ -567,3 +567,226 @@
 .main--newsletter .custom-marker:hover {
   transform: scale(1.1);
 }
+
+/* ==========================================
+   NEWSLETTER-AUSGABE IM WEB (templates/newsletter.php)
+   Die Klassen oben gehören zum Mail-Markup (newsletter-email.php).
+   ========================================== */
+
+.c-nl-muted {
+  color: var(--placeholder);
+}
+
+/* Grußwort: Autor links, Text rechts, im hellen Band */
+.c-nl-editorial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.c-nl-avatar {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: var(--radius-100);
+  background: var(--gray20);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.c-nl-editorial__author {
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+
+  & p {
+    margin: 0;
+  }
+}
+
+/* Die Woche: fünf Spalten, je Tag eine Liste ohne Kartenflächen */
+.c-week {
+  display: grid;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (width >= 600px) {
+    & {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 960px) {
+    & {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+}
+
+.c-week__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  border-top: 2px solid var(--primary);
+}
+
+.c-week__label {
+  margin: 0;
+  color: var(--web-primaryText);
+}
+
+.c-week__events,
+.c-nl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-week__event,
+.c-nl-list__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: var(--space-12);
+  border-bottom: 1px solid var(--shadowRgba);
+}
+
+.c-week__event:first-child,
+.c-nl-list__item:first-child {
+  padding-top: 0;
+}
+
+.c-week__event:last-child,
+.c-nl-list__item:last-child {
+  border-bottom: 0;
+}
+
+/* Kommende Termine: Monate als Spalten */
+.c-nl-months {
+  --grid-min: 16rem;
+  --grid-gap: var(--web-space-32);
+}
+
+.c-nl-month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+
+  & h3 {
+    margin: 0;
+    padding-bottom: var(--space-8);
+    border-bottom: 2px solid var(--primary);
+  }
+}
+
+/* Jahresrückblick: Einträge je Zeitangabe gruppiert, Bild als Vorschau */
+.c-timeline--grouped .c-timeline__item {
+  max-width: none;
+}
+
+.c-recap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-recap__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.c-recap__text {
+  margin: 0;
+}
+
+.c-recap__image {
+  overflow: hidden;
+  border-radius: var(--radius-12);
+  background: var(--gray20);
+
+  & img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Beiträge: Kartenraster */
+.c-nl-entries {
+  --grid-min: 17rem;
+}
+
+/* Abschluss: Text und Kontakt nebeneinander, Karte ohne eigenen Rahmen */
+.c-nl-closing {
+  display: grid;
+  gap: var(--web-space-32);
+
+  @media (width >= 960px) {
+    & {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+    }
+  }
+}
+
+.c-nl-map {
+  height: 220px;
+  overflow: hidden;
+  border-radius: var(--radius-12);
+}
+
+/* Abo-Aufruf auf der Übersicht: Band mit Text links, Knopf rechts */
+.c-nl-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  align-items: center;
+  justify-content: space-between;
+
+  & h2,
+  & p {
+    margin: 0;
+  }
+}
+
+/* Cover: Markenfläche mit Logo, kompakt statt bildschirmhoch */
+.c-nl-cover__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24) var(--web-space-48);
+  align-items: center;
+}
+
+.c-nl-cover__logo {
+  width: clamp(120px, 20vw, 200px);
+  height: auto;
+}
+
+.c-nl-cover__title {
+  word-break: keep-all;
+  hyphens: manual;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+
+  & h1,
+  & p {
+    margin: 0;
+  }
+}
+
+.c-nl-cover__eyebrow {
+  color: var(--yellow);
+}

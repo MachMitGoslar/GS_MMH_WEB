@@ -64,7 +64,7 @@ $typeLabel ??= null;
 /* Inhaltstyp oben rechts (App-Vorbild): Kreis mit Material-Icon */
 $types = [
     'project' => ['lightbulb', 'Projekt'],
-    'update' => ['lightbulb', 'Projektschritt'],
+    'update' => ['update', 'Projektupdate'],
     'theme' => ['category', 'Themenfeld'],
     'note' => ['edit-note', 'Notiz'],
     'newsletter' => ['mail', 'Newsletter'],
@@ -83,7 +83,7 @@ foreach ($attrs as $name => $value) {
 }
 $hasMedia = $media || $image || $placeholder;
 $imageTag = $imageHref ? 'a' : 'div';
-$titleClass = $size === 'featured' ? 'type-web-display-40' : 'type-title';
+$titleClass = $size === 'featured' ? 'type-headline-big' : 'type-title';
 ?>
 <<?= $tag ?> class="<?= esc($classes) ?>"<?= $variant ? ' data-variant="' . esc($variant) . '"' : '' ?> data-orientation="<?= esc($orientation) ?>" data-size="<?= esc($size) ?>"<?= $attrHtml ?>>
   <?php if ($typeIcon) : ?>

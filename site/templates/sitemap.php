@@ -19,21 +19,13 @@
             'subtitle' => $page->subtitle()->isNotEmpty() ? $page->subtitle() : null,
         ]) ?>
 
-        <section>
-            <div class="grid content">
+        <?php if ($page->intro_text()->isNotEmpty()) : ?>
+        <div class="l-container">
+            <div class="type-text l-prose"><?= $page->intro_text() ?></div>
+        </div>
+        <?php endif ?>
 
-                <?php if ($page->intro_text()->isNotEmpty()) : ?>
-                <div class="type-text grid-item" data-span="1/1">
-                    <?= $page->intro_text() ?>
-                </div>
-                <?php endif ?>
-            </div>
-
-            <?= snippet('sections/page-section', [
-                'pages' => $page->pages()->toPages(),
-            ]) ?>
-
-        </section>
+        <?php snippet('sections/page-section', ['pages' => $page->pages()->toPages()]) ?>
     </main>
 
 <?php snippet('layout/footer'); ?>

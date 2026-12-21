@@ -40,6 +40,7 @@ final class TokenContrastTest extends TestCase
             'Gold-Text auf Seitengrund' => ['--web-primaryText', '--gray20'],
             'Hauptaktion' => ['--darkText', '--yellow'],
             'Text auf dunkler Fläche' => ['--lightestText', '--secondary'],
+            'Text auf Bernstein-Band' => ['--darkText', '--web-amber'],
             'Fehlertext' => ['--error', '--surface'],
             'Status Prüfung' => ['--status-pruefung-text', '--status-pruefung-bg'],
             'Status Warnung' => ['--status-bearbeitung-text', '--status-bearbeitung-bg'],

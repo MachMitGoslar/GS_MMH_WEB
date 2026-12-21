@@ -23,6 +23,8 @@
 
 [data-theme='brand'] :is(p, li, td, dd, blockquote) > a:not([class]),
 [data-theme='brand'] .c-text-link,
+[data-theme='amber'] :is(p, li, td, dd, blockquote) > a:not([class]),
+[data-theme='amber'] .c-text-link,
 [data-theme='project'] :is(p, li, td, dd, blockquote) > a:not([class]),
 [data-theme='project'] .c-text-link {
   color: inherit;

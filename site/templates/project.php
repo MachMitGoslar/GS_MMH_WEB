@@ -69,12 +69,63 @@
         },
     ]) ?>
 
+  <?php
+    /* Sprungleiste: ein Ziel je Layout-Zeile, die mit einer Überschrift
+       beginnt (Überschriften-Block oder h1–h3 im Text), dazu Bilder und
+       Projektentwicklung. */
+    $layouts = $page->text()->toLayouts()->filter(fn ($layout) => $layout->isVisible());
+    $anchors = [];
+    $jumps = [];
+    $usedIds = [];
+    foreach ($layouts as $layout) {
+        $label = null;
+        foreach ($layout->columns() as $column) {
+            foreach ($column->blocks() as $block) {
+                if ($block->type() === 'heading') {
+                    $label = trim(strip_tags($block->text()->value()));
+                } elseif ($block->type() === 'text' && preg_match('/<h[1-3][^>]*>(.*?)<\/h[1-3]>/is', $block->text()->value(), $m)) {
+                    $label = trim(strip_tags($m[1]));
+                }
+                if ($label) {
+                    break 2;
+                }
+            }
+        }
+        if (!$label) {
+            continue;
+        }
+        $id = 'abschnitt-' . Kirby\Toolkit\Str::slug($label);
+        if (isset($usedIds[$id])) {
+            continue;
+        }
+        $usedIds[$id] = true;
+        $anchors[$layout->id()] = $id;
+        $jumps[] = ['id' => $id, 'label' => Kirby\Toolkit\Str::short($label, 40, '…')];
+    }
+    $hasGallery = $page->show_project_step_pictures() == 'true' && count($page->projectUpdatePictures()) > 0;
+    if ($hasGallery) {
+        $jumps[] = ['id' => 'bilder', 'label' => 'Bilder'];
+    }
+    if ($page->project_steps()->isNotEmpty()) {
+        $jumps[] = ['id' => 'timeline', 'label' => 'Projektentwicklung'];
+    }
+    ?>
+  <?php if (count($jumps) >= 2) : ?>
+  <nav class="c-jumpnav" aria-label="Auf dieser Seite">
+    <ul class="l-container l-scroller c-jumpnav__list">
+      <?php foreach ($jumps as $jump) : ?>
+      <li><a class="c-chip-filter gs-c-btn" data-active="false" href="#<?= esc($jump['id'], 'attr') ?>"><?= esc($jump['label']) ?></a></li>
+      <?php endforeach ?>
+    </ul>
+  </nav>
+  <?php endif ?>
+
   <div id="project-description" class="c-bands" aria-label="Projektbeschreibung" role="region">
-    <?php snippet('utilities/layouts', ['layouts' => $page->text()->toLayouts(), 'wrapperClass' => 'grid project-layout-grid designer', 'highlight' => true, 'band' => true]) ?>
+    <?php snippet('utilities/layouts', ['layouts' => $layouts, 'wrapperClass' => 'grid project-layout-grid designer', 'highlight' => true, 'band' => true, 'anchors' => $anchors]) ?>
   </div>
 
-  <?php if ($page->show_project_step_pictures() == 'true' && count($page->projectUpdatePictures()) > 0) : ?>
-  <section class="l-container l-stack project-update-gallery">
+  <?php if ($hasGallery) : ?>
+  <section id="bilder" class="l-container l-stack project-update-gallery">
       <?php snippet('utilities/section-header', ['title' => 'Bilder aus dem Projekt', 'size' => 'biggest']) ?>
       <?php
         $block = new Kirby\Cms\Block([
@@ -101,5 +152,53 @@
   <?php endif ?>
   </main>
   <?php snippet('content-types/projects/formModals') ?>
+<?php if (count($jumps) >= 2) : ?>
+<script>
+  // Sprungleiste: markiert den Abschnitt, der gerade oben im Bild ist.
+  (() => {
+    const links = [...document.querySelectorAll('.c-jumpnav a')];
+    const targets = links.map(link => document.querySelector(link.hash)).filter(Boolean);
+    if (targets.length === 0) return;
+    // Nur die Leiste selbst waagrecht nachführen: scrollIntoView würde auch
+    // die Seite bewegen und einen laufenden Sprung abbrechen.
+    const list = document.querySelector('.c-jumpnav__list');
+    let current = null;
+    const setActive = id => {
+      if (id === current) return;
+      current = id;
+      links.forEach(link => {
+        const active = link.hash === '#' + id;
+        link.dataset.active = active ? 'true' : 'false';
+        if (active) {
+          link.setAttribute('aria-current', 'true');
+          const item = link.parentElement;
+          const left = item.offsetLeft - list.offsetLeft;
+          if (left < list.scrollLeft || left + item.offsetWidth > list.scrollLeft + list.clientWidth) {
+            list.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+          }
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+    // Aktiv ist der letzte Abschnitt, dessen Anfang die Sprungleiste erreicht hat.
+    const offset = () => document.querySelector('.c-jumpnav').getBoundingClientRect().bottom + 24;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = offset();
+      const passed = targets.filter(target => target.getBoundingClientRect().top <= line);
+      setActive(passed.length ? passed[passed.length - 1].id : null);
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+<?php endif ?>
 <?php snippet('layout/footer'); ?>
 <?php snippet('layout/foot'); ?>

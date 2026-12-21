@@ -25,7 +25,7 @@
                 <?php endforeach ?>
               <?php endslot() ?>
               <?php slot('end') ?>
-                <time datetime="<?= $page->published('c') ?>" class="type-text-small"><?= $page->published() ?></time>
+                <time datetime="<?= $page->published('c') ?>" class="type-text-small"><?= $page->published('d.m.Y') ?></time>
               <?php endslot() ?>
             <?php endsnippet() ?>
             <?php
