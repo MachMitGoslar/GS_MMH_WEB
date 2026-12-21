@@ -29,6 +29,7 @@ final class Events
         int $pageNumber = 1,
         string $searchKeyword = '',
         int $perPage = 12,
+        int | null $calendar_id = null,
     ): array {
         $pageNumber = max(1, $pageNumber);
         $perPage = max(1, min(50, $perPage));
@@ -37,6 +38,10 @@ final class Events
             . '?per_page=' . $perPage
             . '&date_from=' . urlencode($dateFrom)
             . '&page=' . $pageNumber;
+
+        if ($calendar_id !== null) {
+            $url .= '&calendar_id=' . urlencode((string)$calendar_id);
+        }
 
         if ($searchKeyword !== '') {
             $url .= '&keyword=' . urlencode($searchKeyword);
