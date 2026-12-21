@@ -88,7 +88,8 @@ final class TokenContrastTest extends TestCase
         self::assertNotNull($value, "Token $token fehlt");
         self::assertLessThan(10, $depth, "Token $token verweist im Kreis");
 
-        if (preg_match('/^var\((--[a-zA-Z0-9-]+)\)$/', $value, $m)) {
+        // Formatierer dürfen var() umbrechen: Leerraum in der Klammer zulassen
+        if (preg_match('/^var\(\s*(--[a-zA-Z0-9-]+)\s*\)$/', $value, $m)) {
             return self::hex($m[1], $depth + 1);
         }
 
