@@ -104,21 +104,85 @@ tabs:
         query: site.find("notes").drafts()
         label: Entwürfe
   footer:
-    label: Footer
+    label: Fußzeile
     icon: text-bottom
-    fields:
-      social:
-        type: structure
-        label: Links
-        fields:
-          link: 
-            type: url
-            required: true
-          title: 
-            type: text
-      general:
-        type: pages
-        label: Generelle Seiten
+    columns:
+      main:
+        width: 2/3
+        sections:
+          footerColumns:
+            type: fields
+            fields:
+              footer_columns:
+                type: structure
+                label: Spalten
+                help: Bis zu vier Spalten, in dieser Reihenfolge. Nur hier ausgewählte Seiten erscheinen in der Fußzeile. Leer = Hauptnavigation, Kontakt und Newsletter.
+                max: 4
+                sortable: true
+                columns:
+                  title:
+                    width: 1/3
+                  type:
+                    width: 1/3
+                  pages:
+                    width: 1/3
+                fields:
+                  title:
+                    type: text
+                    label: Überschrift
+                    required: true
+                    width: 1/2
+                  type:
+                    type: select
+                    label: Inhalt
+                    required: true
+                    default: links
+                    width: 1/2
+                    options:
+                      links: Ausgewählte Seiten
+                      contact: Kontakt und Social Links
+                      newsletter: Neueste Newsletter
+                  pages:
+                    type: pages
+                    label: Seiten
+                    help: Reihenfolge per Ziehen.
+                    query: site.index
+                    when:
+                      type: links
+                  limit:
+                    type: number
+                    label: Anzahl Ausgaben
+                    default: 3
+                    min: 1
+                    max: 6
+                    when:
+                      type: newsletter
+      sidebar:
+        width: 1/3
+        sections:
+          footerMeta:
+            type: fields
+            fields:
+              social:
+                type: structure
+                label: Social Links
+                help: Erscheinen in der Spalte „Kontakt“.
+                fields:
+                  link:
+                    type: url
+                    label: Adresse
+                    required: true
+                  title:
+                    type: text
+                    label: Bezeichnung
+              general:
+                type: pages
+                label: Rechtliche Seiten
+                help: Klein in der untersten Zeile, z. B. Impressum und Datenschutz.
+              footer_copyright:
+                type: text
+                label: Copyright-Zeile
+                placeholder: MachMit!Haus Goslar
   forms:
     label: Formulare
     icon: document
