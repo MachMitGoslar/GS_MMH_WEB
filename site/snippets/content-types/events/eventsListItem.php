@@ -99,7 +99,7 @@ if ($timeLabel === '') {
     </a>
   <?php else : ?>
       <?php
-        $displayTitle = $variant === 'event-list' ? $title : Str::short($title, 50, '…');
+        $displayTitle = $title;
       $listTimeLabel = trim((string) ($event['list_time_label'] ?? ''));
       if ($listTimeLabel === '') {
           $listTimeLabel = ($eventData['allday'] ?? false)
@@ -108,9 +108,12 @@ if ($timeLabel === '') {
       }
       ?>
     <a href="<?= esc($url) ?>">
-      <time class="type-text-small mb-2"><?= esc($listTimeLabel) ?></time>
-      <h3 class="type-title-small mb-2"><?= esc($displayTitle) ?></h3>
-      <p class="type-text-small mb-2"><?= Str::short($description, 120, '…') ?></p>
+      <span class="eventsListItem__type" title="Termin"><?php snippet('utilities/icon', ['name' => 'calendar', 'size' => 18, 'label' => 'Termin']) ?></span>
+      <time class="eventsListItem__time type-text-bold-small"><?= esc($listTimeLabel) ?></time>
+      <h3 class="eventsListItem__title type-title-small"><?= esc($displayTitle) ?></h3>
+      <?php if ($description !== '') : ?>
+      <p class="eventsListItem__text type-text-small"><?= esc(Str::excerpt($description, 120, true, ' …')) ?></p>
+      <?php endif ?>
     </a>
   <?php endif ?>
 </li>

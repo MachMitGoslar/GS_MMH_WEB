@@ -56,6 +56,23 @@ function audit(ignore) {
     }
     return false;
   };
+  // Eine Fläche zählt auch ohne Rand als Karte, wenn ihr Grund sich vom
+  // Grund darüber unterscheidet (z. B. eine dunkle, abgerundete Zeile).
+  const opaque = color => {
+    const m = color.match(/rgba?\(([^)]+)\)/);
+    if (!m) return false;
+    const parts = m[1].split(/[\s,/]+/).filter(Boolean);
+    return parts.length < 4 || parseFloat(parts[3]) > 0;
+  };
+  const backdrop = el => {
+    for (let p = el.parentElement; p; p = p.parentElement) {
+      const bg = getComputedStyle(p).backgroundColor;
+      if (opaque(bg)) return bg;
+    }
+    return 'rgb(255, 255, 255)';
+  };
+  const filled = (el, style) =>
+    opaque(style.backgroundColor) && style.backgroundColor !== backdrop(el);
   const isCard = el => {
     const style = getComputedStyle(el);
     const bordered =
@@ -64,7 +81,7 @@ function audit(ignore) {
       style.borderLeftStyle !== 'none' &&
       parseFloat(style.borderLeftWidth) > 0;
     return (
-      bordered &&
+      (bordered || filled(el, style)) &&
       parseFloat(style.borderTopLeftRadius) >= 12 &&
       parseFloat(style.borderTopLeftRadius) < 100 &&
       el.getBoundingClientRect().height > 80 &&

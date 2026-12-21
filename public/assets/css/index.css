@@ -16,12 +16,9 @@
 
 /* Auf dunklen Flächen ist der Ring hell, auf der Projektfarbe folgt er der Schrift. */
 [data-theme='dark'],
-.project-layout-grid[data-highlight='dark'],
-.project-layout-grid[data-highlight='primary'],
 .c-hero,
 .c-newsletter-teaser,
-.newsletter-author-section,
-.timeline-container--constrained .timeline-item__container {
+.newsletter-author-section {
   --web-focus: var(--lightestText);
 }
 

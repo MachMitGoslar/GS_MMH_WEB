@@ -15,6 +15,7 @@
    das das Grid-Stretch aushebelte und die Kacheln einer Reihe
    unterschiedlich hoch machte. */
 .eventsListItem {
+  position: relative;
   grid-column: span 4;
   display: flex;
   flex-direction: column;
@@ -39,24 +40,44 @@
   min-height: 100%;
 }
 
+.eventsListItem > a {
+  gap: var(--space-8);
+}
+
+/* Inhaltstyp oben rechts wie bei den Karten */
+.eventsListItem__type {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-100);
+  background: var(--gray20);
+  color: var(--primary);
+}
+
+/* Datum über dem Titel in placeholder (App: Overtitle), nicht in Gold */
 .eventsListItem time {
   display: block;
-  color: var(--color-ripe-mango-1000);
-  font-weight: var(--font-weight-bold);
+  padding-right: 40px;
+  color: var(--placeholder);
 }
 
 .eventsListItem h3,
 .eventsListItem h4 {
-  color: var(--color-dead-pixel-1400);
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--darkText);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .eventsListItem p {
-  color: var(--color-dead-pixel-1000);
-}
-
-.eventsListItem p:last-child {
-  margin-top: auto;
-  margin-bottom: 0;
+  margin: 0;
+  color: var(--gray90);
 }
 
 .main--events .events-toolbar {

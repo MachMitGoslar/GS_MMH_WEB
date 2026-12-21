@@ -3,9 +3,9 @@
 /**
  * Badge for a project step's status.
  *
- * A step can carry a start state, an end state, or both. With both set it is
- * a change, not two independent states, so it renders as a single badge with
- * a gradient from the start to the end color and an arrow between the labels.
+ * A step can carry a start state, an end state, or both. With two different
+ * states it is a change: two pills with an arrow between them. The same state
+ * twice is no change and renders as one pill.
  *
  * @var string $from
  * @var string $to
@@ -20,7 +20,7 @@ if ($from === '' && $to === '') {
     return;
 }
 
-if ($from === '' || $to === '') {
+if ($from === '' || $to === '' || mb_strtolower($from) === mb_strtolower($to)) {
     snippet('content-types/projects/statusBadge', ['status' => $from ?: $to, 'size' => $size]);
 
     return;

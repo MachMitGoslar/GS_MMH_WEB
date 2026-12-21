@@ -26,7 +26,59 @@ $sections = [
     'formulare' => 'Formulare',
     'organismen' => 'Organismen',
     'vorlagen' => 'Seitenvorlagen',
+    'abgleich' => 'Abgleich',
     'bloecke' => 'Blöcke',
+];
+
+// Abgleich mit dem Artifact „MachMit!Haus Web“ (Komponenten-Dokus), Stand 21.12.2026.
+// ok = wie beschrieben, teil = umgesetzt mit Abweichung, fehlt = noch Bestand
+$audit = [
+    ['Accordion', 'teil', 'Radius 0,5rem und alte Graustufen statt Karte mit radius-24 und Haarlinien; Pfeil ist ein CSS-Winkel statt expand_more'],
+    ['Avatar', 'ok', 'Stapel höchstens drei, Initiale; das Auffächern beim Hover ist entfernt'],
+    ['BackLink', 'teil', 'Text text-small statt text-bold-small, nennt nicht überall das Ziel'],
+    ['Button', 'ok', 'Gelb, invert, Text-Aktion, Größen'],
+    ['CallToAction', 'fehlt', 'Block cta nutzt noch font-text und keine Fläche'],
+    ['Card', 'ok', 'Rand statt Schatten (Leitlinie 2), Typ-Icon oben rechts'],
+    ['CardList', 'teil', 'Raster ok; „erste hervorgehoben“ nur auf der Tagebuchseite'],
+    ['CardVariants', 'teil', 'Themenfeld-Zähler und Avatar-Stapel bei Notizen fehlen teilweise'],
+    ['Chip', 'ok', 'Filter und Schlagwort'],
+    ['Dialog', 'ok', 'Kopfzeile mit „Schließen“, mobil als Blatt'],
+    ['Divider', 'teil', 'gestrichelt und gepunktet werden noch angeboten'],
+    ['Download', 'teil', 'Icon in primary; Format und Größe fehlen, Dateisymbol-Feld fehlt'],
+    ['EmptyState', 'fehlt', 'kein Snippet; Leerzustände sind einzelne Sätze'],
+    ['EventDetail', 'teil', 'Aufbau ok; Hinweise noch nicht als Notice, weitere Termine ohne Kacheln'],
+    ['EventListItem', 'teil', 'Kachel mit Typ-Icon und grauem Datum; Kartenvariante noch mit Bild-Overlay, Liste ohne Monatsgruppen'],
+    ['Fact', 'ok', 'Kreis-Icon, Beschriftung, Wert'],
+    ['Footer', 'teil', 'drei Spalten, Kirby-Hinweis unten; Öffnungszeiten und BITV-Link fehlen'],
+    ['Gallery', 'teil', 'Radius aus altem Token statt radius-8'],
+    ['Glance', 'teil', 'Karte lädt ohne Zustimmung (Mapbox)'],
+    ['Hero', 'ok', 'Panorama 28:9, ohne Bild secondary mit Zeichen'],
+    ['Icon', 'ok', 'Material Icons gefüllt, Social-Logos eigen'],
+    ['Image', 'teil', 'Bildunterschrift ok; Radius nicht überall radius-8'],
+    ['Input', 'ok', 'Felder, Fehler mit Icon, Spaltenabstand'],
+    ['Kpi', 'teil', 'Kreis-Icon oben rechts fehlt'],
+    ['MetaLine', 'ok', 'Status links, Datum rechts in placeholder'],
+    ['Meters', 'teil', 'Zustand nicht überall als Wort'],
+    ['MobileMenu', 'teil', 'Blatt mit Schließen; chevron_right und Suche unten fehlen'],
+    ['NewsletterSignup', 'ok', 'secondary, radius-24'],
+    ['Notice', 'teil', 'Termin-Hinweise und DreamForm-Meldungen noch eigene Stile'],
+    ['PageTitle', 'ok', 'Overtitle, Titel, Lead, Metas'],
+    ['Pagination', 'teil', 'eigene Pfeil-Buttons, kein gelbes aktuelles Feld'],
+    ['ProfileHeader', 'fehlt', 'verschwommener Hintergrund (profile-backdrop) ist noch da'],
+    ['ProjectSteps', 'ok', 'graue Linie, 32px-Punkte mit Icon, aktueller Schritt gefüllt, zwei Pillen beim Wechsel'],
+    ['ProjectTeamStrip', 'ok', 'Pille unter dem Titel mit Namen, schwebt nicht'],
+    ['Prose', 'teil', 'Überschriften nach Skala; Listenpunkte in primary und Zitat ohne Rand offen'],
+    ['Search', 'ok', 'Feld radius-8, Knopf primary'],
+    ['SectionHeader', 'ok', 'Titel und Aktion „Alle …“'],
+    ['Selection', 'teil', 'Checkbox und Radio ok; Schalter und Upload nicht geprüft'],
+    ['SiteHeader', 'ok', 'Haarlinie, aktiver Balken, Menü als Blatt'],
+    ['Surface', 'ok', 'Band über die volle Breite: hell mit Karten, kräftig mit Kacheln'],
+    ['Table', 'teil', 'Öffnungszeiten ok; Tabelle ohne Rahmen radius-8'],
+    ['TeamMemberCard', 'ok', 'Gruppen mit Kopf, Karten im Raster'],
+    ['Testimonial', 'teil', 'Radius 0,5rem statt radius-24, Zitat kursiv'],
+    ['TextLink', 'ok', 'fett in web-primaryText, Unterstreichung bei Hover'],
+    ['Timeline', 'ok', 'einspaltig, Jahr als Überschrift, Punkte in primary'],
+    ['Video', 'teil', 'Abspielknopf und Hinweis-Platte noch Bestand'],
 ];
 
 // Leitlinien: dieselben Regeln wie im UI/UX-Vorschlag; Prüfung in Klammern
@@ -429,13 +481,31 @@ $code = fn (string $source) => '<pre class="ds-code"><code>' . esc($source) . '<
         <thead><tr><th>Vorlage</th><th>Aufbau</th><th>Templates</th></tr></thead>
         <tbody>
           <tr><td><code>overview</code></td><td>Seitenkopf, Filter, Kartenraster</td><td>home, projects, theme, themes, events, notes, newsletters, team, sitemap</td></tr>
-          <tr><td><code>detail</code></td><td>Seitenkopf, <code>l-split</code>: Inhalt | Seitenleiste</td><td>project, event</td></tr>
+          <tr><td><code>detail</code></td><td>Seitenkopf; Projekt: Bänder (<code>c-band</code>) über die volle Breite, darunter Projektentwicklung; Termin: <code>l-split</code> Inhalt | Seitenleiste</td><td>project, event</td></tr>
           <tr><td><code>article</code></td><td>Seitenkopf, Text, Autor, Teilen</td><td>note, newsletter</td></tr>
           <tr><td><code>profile</code></td><td>Profilkopf mit Avatar, Kontaktblock, Text, verknüpfte Inhalte</td><td>member, about</td></tr>
           <tr><td><code>text</code></td><td>Seitenkopf ohne Foto, Text</td><td>default, contact, error, special, newsletter-unsubscribe, designsystem</td></tr>
         </tbody>
       </table>
       <?= $code("<main class=\"l-page\" data-template=\"overview\">\n  <?php snippet('layout/page-head', ['title' => \$page->title()]) ?>\n  <section class=\"l-container\">…</section>\n</main>") ?>
+    </div>
+
+    <!-- Abgleich mit dem Artifact -->
+    <div class="grid-item ds-section" data-span="1/1" id="abgleich">
+      <h2>Abgleich</h2>
+      <?php $counts = array_count_values(array_column($audit, 1)); ?>
+      <p class="ds-note l-prose">Jede Komponente aus dem Design System (Artifact „MachMit!Haus Web“) mit ihrem Stand auf der Website: <?= $counts['ok'] ?? 0 ?> wie beschrieben, <?= $counts['teil'] ?? 0 ?> mit Abweichung, <?= $counts['fehlt'] ?? 0 ?> noch im alten Stand.</p>
+      <table class="ds-table">
+        <thead><tr><th>Komponente</th><th>Stand</th><th>Anmerkung</th></tr></thead>
+        <tbody>
+          <?php foreach ($audit as [$name, $state, $note]) : ?>
+          <tr><td><strong><?= esc($name) ?></strong></td><td><?php snippet('utilities/badge', [
+              'label' => ['ok' => 'umgesetzt', 'teil' => 'Abweichung', 'fehlt' => 'offen'][$state],
+              'theme' => ['ok' => 'success', 'teil' => 'warning', 'fehlt' => 'error'][$state],
+          ]) ?></td><td><?= esc($note) ?></td></tr>
+          <?php endforeach ?>
+        </tbody>
+      </table>
     </div>
 
     <!-- Blöcke -->

@@ -19,6 +19,7 @@
   height: 100%;
   flex-direction: column;
   flex-shrink: 0;
+  position: relative;
   border-radius: var(--radius-24);
   border: 1px solid var(--shadowRgba);
   background: var(--surface-bg, var(--surface));
@@ -78,6 +79,36 @@
       aspect-ratio: auto;
     }
   }
+}
+
+/* Inhaltstyp oben rechts (App-Vorbild): 32px-Kreis, Icon in primary.
+   Auf dem Bild liegt er auf weißem Grund, ohne Bild im Kartenkörper. */
+.c-card__type {
+  position: absolute;
+  top: var(--space-12);
+  right: var(--space-12);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-100);
+  background: var(--surface);
+  color: var(--primary);
+  pointer-events: none;
+}
+
+.c-card:not(:has(.c-card__media)) .c-card__type {
+  background: var(--gray20);
+}
+
+/* Ohne Bild: die erste Zeile macht dem Icon Platz */
+.c-card:has(.c-card__type)
+  .c-card__inner:not(:has(.c-card__media))
+  .c-card__body
+  > :first-child {
+  padding-right: 40px;
 }
 
 /* Media */

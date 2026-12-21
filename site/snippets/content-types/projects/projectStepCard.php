@@ -39,6 +39,7 @@ $card = [
 if ($isTimeline) {
     $card += [
         'placeholder' => false,
+        'typeIcon' => false,
         'title' => $project_step->title()->html(),
         'text' => $project_step->description()->kt(),
     ];

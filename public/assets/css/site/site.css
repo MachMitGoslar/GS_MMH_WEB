@@ -7,6 +7,7 @@
 @import url('./layout/footer.css');
 @import url('./layout/hero.css');
 @import url('./layout/page.css');
+@import url('./layout/band.css');
 @import url('./components/backLink.css');
 
 /* Content-Type Components */
@@ -37,77 +38,9 @@
   --color-project-ink: var(--web-primaryText); /* text/borders on white */
 }
 
-/* Default (non-highlighted) rows sit flush with the parent column */
-#project-description .project-layout-grid[data-highlight='none'] {
-  margin-left: 0;
-  margin-right: 0;
-  padding-left: 0;
-  padding-right: 0;
-}
-
 /* Vertical rhythm between stacked layout rows */
 .project-layout-grid + .project-layout-grid {
   margin-top: var(--size-6);
 }
 
-/* Opt-in row highlight ("Hervorhebung" row setting in the Panel). */
-.project-layout-grid[data-highlight]:not([data-highlight='none']) {
-  padding: var(--size-5) var(--size-6);
-  border-radius: var(--radius-24);
-}
-
-.project-layout-grid[data-highlight='dark'] {
-  background: var(--secondary);
-  color: var(--lightestText);
-}
-
-.project-layout-grid[data-highlight='primary'] {
-  background: var(--color-ripe-mango-1300);
-  color: var(--color-dead-pixel-10);
-}
-
-.project-layout-grid[data-highlight='project'] {
-  background: var(--color-project);
-  color: var(--color-project-on);
-}
-
-.project-layout-grid[data-highlight='light'] {
-  background: var(--color-dead-pixel-100);
-}
-
-/* Cards keep their white background on dark/primary rows. The row sets a
-   light text color for its own content, but that would land on the
-   card's white fill and become unreadable, so the card resets back to
-   the default (dark) text color for its own content. */
-.project-layout-grid[data-highlight='dark'] .c-card,
-.project-layout-grid[data-highlight='primary'] .c-card,
-.project-layout-grid[data-highlight='project'] .c-card {
-  color: var(--darkText);
-}
-
-/* Consecutive rows sharing the same highlight merge into one continuous
-   block: shared edge loses its radius/gap, only the outer corners stay round. */
-.project-layout-grid[data-highlight='dark']
-  + .project-layout-grid[data-highlight='dark'],
-.project-layout-grid[data-highlight='primary']
-  + .project-layout-grid[data-highlight='primary'],
-.project-layout-grid[data-highlight='project']
-  + .project-layout-grid[data-highlight='project'],
-.project-layout-grid[data-highlight='light']
-  + .project-layout-grid[data-highlight='light'] {
-  margin-top: 0;
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-}
-
-.project-layout-grid[data-highlight='dark']:has(+ [data-highlight='dark']),
-.project-layout-grid[data-highlight='primary']:has(
-    + [data-highlight='primary']
-  ),
-.project-layout-grid[data-highlight='project']:has(
-    + [data-highlight='project']
-  ),
-.project-layout-grid[data-highlight='light']:has(+ [data-highlight='light']) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
+/* Hervorhebung der Layout-Zeilen: siehe layout/band.css */

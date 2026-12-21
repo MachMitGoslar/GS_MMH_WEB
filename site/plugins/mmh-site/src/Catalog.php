@@ -172,21 +172,12 @@ final class Catalog
                 ]],
             ],
             'timeline' => [
-                ['label' => 'Standard, links und rechts abwechselnd', 'content' => [
+                ['label' => 'Einspaltig: Jahr, Text, Bild höchstens 360 px', 'content' => [
                     'title' => 'So ist das MachMit!Haus entstanden',
-                    'layout' => 'standard',
                     'entries' => [
                         ['year' => '2023', 'summary' => 'Die Idee: ein offenes Haus mitten in der Altstadt.', 'image' => isset($images[0]) ? Yaml::encode([$ref($images[0])]) : ''],
                         ['year' => '2024', 'summary' => 'Umbau mit vielen Ehrenamtlichen.', 'image' => isset($images[1]) ? Yaml::encode([$ref($images[1])]) : ''],
                         ['year' => '2025', 'summary' => 'Eröffnung am Markt 7.', 'image' => ''],
-                    ],
-                ]],
-                ['label' => 'Kompakt, für schmale Spalten', 'content' => [
-                    'title' => 'Meilensteine',
-                    'layout' => 'constrained',
-                    'entries' => [
-                        ['year' => 'März', 'summary' => 'Start der Planung', 'image' => ''],
-                        ['year' => 'Juni', 'summary' => 'Erstes Treffen', 'image' => ''],
                     ],
                 ]],
             ],

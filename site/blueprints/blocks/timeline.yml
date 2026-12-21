@@ -7,14 +7,6 @@ fields:
     type: text
     placeholder: z.B. "Jahresrückblick" oder "Projekt Timeline"
   
-  layout:
-    label: Layout
-    type: select
-    options:
-      standard: Standard (Links/Rechts abwechselnd)
-      constrained: Kompakt (für schmale Spalten)
-    default: standard
-  
   entries:
     label: Timeline Einträge
     type: structure
