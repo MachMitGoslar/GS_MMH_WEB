@@ -34,18 +34,98 @@ tabs:
       side:
         width: 1/3
         sections:
+          latestUpdates:
+            type: pages
+            label: Neueste Projektupdates
+            query: site.find("projects").index(true).filterBy("intendedTemplate", "project_step").sortBy("project_start_date", "desc").limit(5)
+            info: "{{ page.parent.title }} · {{ page.project_start_date.toDate('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Projektupdates
+          latestNotes:
+            type: pages
+            label: Neueste Tagebucheinträge
+            query: site.find("notes").childrenAndDrafts.sortBy("publishedTimestamp", "desc").limit(5)
+            info: "{{ page.published('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Einträge
+
+  projects:
+    label: MachMit!
+    icon: bolt
+    columns:
+      main:
+        width: 2/3
+        sections:
+          projectsRunning:
+            type: pages
+            label: Laufende Projekte
+            help: Alles außer „abgeschlossen“. Nach Themenfeld sortiert auf der Seite „MachMit!“.
+            query: site.find("projects").children.filterBy("project_status", "!=", "abgeschlossen")
+            info: "{{ page.project_status }}"
+            layout: list
+            create: false
+            empty: Keine laufenden Projekte
+          projectsDrafts:
+            type: pages
+            label: Projekt-Entwürfe
+            query: site.find("projects").drafts
+            layout: list
+            create: false
+            empty: Keine Entwürfe
+      side:
+        width: 1/3
+        sections:
+          projectsPage:
+            type: pages
+            label: Seite „MachMit!“ und Archiv
+            help: Neues Projekt anlegen, Themenfelder und Einleitung auf der Seite „MachMit!“.
+            query: site.children.filterBy("slug", "in", ["projects", "project-archive"])
+            layout: list
+            create: false
+          projectUpdates:
+            type: pages
+            label: Projektupdates
+            help: Neueste zuerst, inkl. Entwürfe.
+            query: site.find("projects").index(true).filterBy("intendedTemplate", "project_step").sortBy("project_start_date", "desc").limit(10)
+            info: "{{ page.parent.title }} · {{ page.project_start_date.toDate('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Projektupdates
+
+  newsletter:
+    label: Newsletter
+    icon: email
+    columns:
+      main:
+        width: 2/3
+        sections:
+          newsletterDrafts:
+            type: pages
+            label: Ausgaben in Arbeit
+            query: site.find("newsletter").childrenAndDrafts.filterBy("isListed", false)
+            layout: list
+            create: false
+            empty: Keine Ausgabe in Arbeit
+          newsletterIssues:
+            type: pages
+            label: Veröffentlichte Ausgaben
+            query: site.find("newsletter").children.listed.sortBy("published", "desc")
+            info: "{{ page.published.toDate('d.m.Y') }}"
+            layout: list
+            create: false
+            empty: Noch keine Ausgaben
+      side:
+        width: 1/3
+        sections:
           newsletterPage:
             type: pages
-            label: Newsletter
-            help: Ausgaben, Anmeldung und Empfänger auf der Newsletter-Seite.
-            query: site.index.filterBy("id", "newsletter")
+            label: Newsletter-Seite
+            help: Neue Ausgabe anlegen, Anmeldung (Teaser, Formular) und Empfänger.
+            query: site.children.filterBy("slug", "newsletter")
+            layout: list
             create: false
-            templates:
-              - newsletters
-          notesDrafts:
-            extends: sections/notes
-            label: Tagebuch-Entwürfe
-            query: site.find("notes").drafts()
 
   team:
     label: Team & Partner
@@ -83,18 +163,29 @@ tabs:
     label: Navigation & Fußzeile
     icon: menu
     columns:
-      main:
-        width: 2/3
+      nav:
+        width: 1/3
         sections:
-          footerColumns:
+          navInfo:
+            type: info
+            label: Hauptmenü (oben)
+            text: Die Menüpunkte in der Kopfzeile jeder Seite, in dieser Reihenfolge.
+          navFields:
             type: fields
             fields:
               navigation:
                 type: pages
-                label: Hauptmenü
-                help: Seiten im Menü oben, in dieser Reihenfolge.
-              footerLine:
-                type: line
+                label: Menüpunkte
+      footerMain:
+        width: 2/3
+        sections:
+          footerInfo:
+            type: info
+            label: Fußzeile (unten)
+            text: Spalten am Seitenende. Ohne eigene Spalten gilt „MachMit!Haus“ (= Hauptmenü), „Kontakt“ und „Newsletter“.
+          footerFields:
+            type: fields
+            fields:
               footer_columns:
                 type: structure
                 label: Spalten
@@ -139,16 +230,10 @@ tabs:
                     max: 6
                     when:
                       type: newsletter
-      sidebar:
-        width: 1/3
-        sections:
-          footerMeta:
-            type: fields
-            fields:
               social:
                 type: structure
                 label: Social Links
-                help: Erscheinen in der Spalte „Kontakt“.
+                help: Erscheinen nur in einer Spalte mit Inhalt „Kontakt und Social Links“ – im Standard die Spalte „Kontakt“.
                 fields:
                   link:
                     type: url
@@ -161,10 +246,12 @@ tabs:
                 type: pages
                 label: Rechtliche Seiten
                 help: Klein in der untersten Zeile, z. B. Impressum und Datenschutz.
+                width: 1/2
               footer_copyright:
                 type: text
                 label: Copyright-Zeile
                 placeholder: MachMit!Haus Goslar
+                width: 1/2
   forms:
     label: Formulare
     icon: document
